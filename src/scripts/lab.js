@@ -69,6 +69,11 @@ function init() {
       a.querySelectorAll("video").forEach((v) => a !== next && v.pause());
     });
     next.setAttribute("data-active", "");
+    const chip = sec.querySelector(`.lab-ev-btn[data-ev="${next.dataset.ev}"]`);
+    const rail = chip?.closest("ol");
+    if (rail && rail.scrollWidth > rail.clientWidth) {
+      rail.scrollTo({ left: chip.offsetLeft - (rail.clientWidth - chip.offsetWidth) / 2, behavior: instant || reduce ? "auto" : "smooth" });
+    }
     activate(next);
     if (!instant) history.replaceState(null, "", "#" + sec.dataset.sys + "/" + next.dataset.ev);
 
@@ -300,7 +305,8 @@ const DIAGRAMS = {
       const sway = reduce ? 0.3 : 0.3 + Math.sin(time * 1.3) * 0.22;
       g.fillStyle = C.void;
       g.fillRect(0, 0, W, H);
-      const base = [W * 0.5, H * 0.8], hgt = H * 0.62;
+      const narrow = W < 520;
+      const base = [W * 0.5, H * (narrow ? 0.7 : 0.8)], hgt = H * (narrow ? 0.5 : 0.62);
       const p0 = base, p1 = [base[0], base[1] - hgt * 0.55], p2 = [base[0] + hgt * sway, base[1] - hgt * (1 - sway * 0.35)];
       const segs = ((+fig.dataset.mode || 15) - 1) / 2;
       const width = W * 0.07;
@@ -352,7 +358,7 @@ const DIAGRAMS = {
         g.fillText("p" + i, p[0] + 9, p[1] - 8);
       });
       g.font = mono(12);
-      g.fillText("SV_VertexID → t along the curve, side by parity", 14, 62);
+      if (W > 520) g.fillText("SV_VertexID → t along the curve, side by parity", 14, 62);
       if (!reduce) requestAnimationFrame(frame);
     };
     frame();
@@ -364,7 +370,7 @@ const DIAGRAMS = {
     let k = 0.35;
     let bar = fig.querySelector(".lab-controls");
     const unit = Math.min(W / 10, H / 4.2);
-    const cx = W / 2, by = H * 0.74;
+    const cx = W / 2, by = H * (W > 520 ? 0.74 : 0.62);
     const spheres = [
       [-2.6, 0.55, 0.85], [-1.4, 0.75, 1.1], [0, 0.85, 1.25], [1.35, 0.7, 1.05], [2.5, 0.5, 0.8],
       [-0.8, 1.75, 0.9], [0.75, 1.85, 0.95], [0.05, 2.55, 0.6],
