@@ -94,7 +94,10 @@ gsap.registerPlugin(Draggable, InertiaPlugin, ScrollToPlugin);
   }
 
   var drags = cards.map(function (card) {
+    // The whole deck is the handle, so a drag that starts on a card further
+    // back still moves the front one.
     return Draggable.create(card, {
+      trigger: deck,
       type: "x",
       allowNativeTouchScrolling: true,
       minimumMovement: 4,
