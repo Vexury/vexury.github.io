@@ -1,0 +1,99 @@
+---
+layout: base.html
+title: Lab
+description: "Tech art from my VFX workspace in Unity URP: grass, water, clouds and more, each one broken down into the passes of its frame, with measured costs."
+bodyClass: lab
+---
+
+<div class="lab-shell" data-lab>
+  <header class="lab-head">
+    <h1>Lab</h1>
+    <p>Systems from one test island in Unity. Pick one, then step through its frame.</p>
+    <span class="lab-env">{{ lab.env }}</span>
+  </header>
+
+  <ul class="lab-strip" aria-label="Systems">
+    {%- for s in lab.systems %}
+    <li>
+      {%- if s.events.size > 0 %}
+      <a class="lab-sys-btn" href="#{{ s.id }}" data-sys="{{ s.id }}"{% if forloop.first %} aria-current="true"{% endif %}>
+        <img class="lab-thumb" src="{{ s.thumb | thumbUrl: 400 }}" alt="" width="400" height="225" loading="lazy" decoding="async">
+        <span class="lab-cap"><span class="lab-name">{{ s.name }}</span><span class="lab-ms">{{ s.cost | default: "not measured" }}</span></span>
+      </a>
+      {%- else %}
+      <span class="lab-sys-btn is-empty">
+        <span class="lab-thumb lab-thumb-empty">no capture yet</span>
+        <span class="lab-cap"><span class="lab-name">{{ s.name }}</span><span class="lab-ms{% unless s.cost %} is-none{% endunless %}">{{ s.cost | default: "not measured" }}</span></span>
+      </span>
+      {%- endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+  <dl class="lab-readout" aria-label="How the costs were measured">
+    {%- for r in lab.readout %}
+    <div><dt>{{ r[0] }}</dt><dd>{{ r[1] }}</dd></div>
+    {%- endfor %}
+  </dl>
+
+  {%- for s in lab.systems %}
+  {%- if s.events.size > 0 %}
+  <section class="lab-sys" id="{{ s.id }}" data-sys="{{ s.id }}" aria-label="{{ s.name }}">
+    <nav class="lab-events" aria-label="{{ s.name }} events">
+      <h2>{{ s.name }} events</h2>
+      <ol role="listbox" aria-label="{{ s.name }} events">
+        {%- for e in s.events %}
+        <li><button type="button" class="lab-ev-btn" role="option" data-ev="{{ e.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">
+          <span class="lab-dot" aria-hidden="true"></span>
+          <span><span class="lab-ev-name">{{ e.name }}</span><span class="lab-ev-code">{{ e.code }}</span></span>
+        </button></li>
+        {%- endfor %}
+      </ol>
+      {%- if s.post %}
+      <a class="vbtn lab-post" href="{{ s.post }}">blog post</a>
+      {%- endif %}
+    </nav>
+
+    {%- for e in s.events %}
+    <article class="lab-ev" id="{{ s.id }}-{{ e.id }}" data-ev="{{ e.id }}"{% if forloop.first %} data-active{% endif %}>
+      <figure class="lab-view" data-type="{{ e.media.type }}"{% if e.media.diagram %} data-diagram="{{ e.media.diagram }}"{% endif %}{% if e.media.control %} data-control="{{ e.media.control }}"{% endif %}>
+        <figcaption class="lab-hud"><span class="lab-kind">{{ e.kind }}</span><span>{{ e.hud }}</span></figcaption>
+        {%- case e.media.type %}
+        {%- when "video" %}
+        <video class="lab-media" muted loop playsinline preload="none"{% if e.media.poster %} poster="{{ e.media.poster | thumbUrl: 1100 }}"{% endif %} aria-label="{{ e.media.alt }}">
+          <source src="{{ e.media.src }}" type="video/mp4">
+        </video>
+        {%- when "diagram" %}
+        <canvas class="lab-media" role="img" aria-label="{{ e.hud }}, drawn from the rules in the text"></canvas>
+        <p class="lab-fallback">This diagram is drawn with JavaScript.</p>
+        {%- else %}
+        {%- for i in e.media.items %}
+        {%- if i.video %}
+        <video class="lab-media" muted loop playsinline preload="none"{% if i.poster %} poster="{{ i.poster | thumbUrl: 1100 }}"{% endif %}{% if i.label %} data-label="{{ i.label }}"{% endif %} aria-label="{{ i.alt }}">
+          <source src="{{ i.video }}" type="video/mp4">
+        </video>
+        {%- else %}
+        <img class="lab-media" src="{{ i.src | thumbUrl: 1600 }}" alt="{{ i.alt }}" width="1600" height="900" loading="lazy" decoding="async"{% if i.label %} data-label="{{ i.label }}"{% endif %}{% if i.t != nil %} data-t="{{ i.t }}"{% endif %}>
+        {%- endif %}
+        {%- endfor %}
+        {%- endcase %}
+      </figure>
+
+      <aside class="lab-props">
+        <h3>{{ e.title }}</h3>
+        <p class="lab-sub">{{ e.sub }}</p>
+        <dl>
+          {%- for r in e.rows %}
+          <dt>{{ r[0] }}</dt><dd{% if r[2] %} class="is-text"{% endif %}>{{ r[1] }}</dd>
+          {%- endfor %}
+        </dl>
+        <div class="lab-why"><h4>Decision</h4><p>{{ e.why }}</p></div>
+        <p class="lab-note">{{ e.note }}</p>
+      </aside>
+    </article>
+    {%- endfor %}
+  </section>
+  {%- endif %}
+  {%- endfor %}
+</div>
+
+<script type="module" src="/js/lab.js"></script>

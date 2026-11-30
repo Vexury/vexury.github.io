@@ -31,8 +31,6 @@ So I curved the world. The vertex shader moves every vertex down in Y depending 
 Objects close to the player stay at their normal height, and objects further away sink lower and lower until they disappear below the horizon.
 Together with the beach visuals and the camera angle, it looks like you are rolling over a round surface towards the ocean far away.
 
-<a href="/projects/shadergraph/?file=WorldBend" class="sg-post-cta">View Shader Graph</a>
-
 The game logic does not change at all. Obstacles still spawn at a fixed Z distance, move towards Z = 0 at a fixed speed and get despawned once they are behind the player.
 All the bending happens in the vertex stage and the actual world coordinates stay flat, so collisions and movement work without any correction.
 

@@ -1,0 +1,1213 @@
+{
+  "env": "Unity 6000.6 · URP 17.6 · RTX 4070 Ti",
+  "systems": [
+    {
+      "id": "grass",
+      "name": "Grass",
+      "thumb": "/images/Lab/Lab_Grass_Meadow_Final.jpg",
+      "cost": "2.50–2.72 ms",
+      "events": [
+        {
+          "id": "final",
+          "name": "Final frame",
+          "code": "forward · 4x MSAA",
+          "kind": "capture",
+          "hud": "meadow along the path",
+          "media": {
+            "type": "toggle",
+            "control": "pass",
+            "items": [
+              {
+                "label": "final",
+                "video": "/images/Lab/Lab_Grass_Meadow_Final.mp4",
+                "poster": "/images/Lab/Lab_Grass_Meadow_Final.jpg",
+                "alt": "Meadow with cream plumes along a fenced path, the character walking in"
+              },
+              {
+                "label": "wind",
+                "video": "/images/Lab/Lab_Grass_Meadow_Gust.mp4",
+                "poster": "/images/Lab/Lab_Grass_Meadow_Gust.jpg",
+                "alt": "The same shot with gust strength drawn at the root of every blade"
+              }
+            ]
+          },
+          "title": "GPU grass",
+          "sub": "Vexury/Grass · Grass.compute",
+          "rows": [
+            [
+              "GPU, this shot",
+              "2.50–2.72 ms"
+            ],
+            [
+              "GPU, player camera",
+              "0.52–0.85 ms"
+            ],
+            [
+              "Visible blades",
+              "≈ 65,000"
+            ],
+            [
+              "Blade buffer",
+              "800k · 25.6 MB"
+            ],
+            [
+              "Range on the island",
+              "200 m"
+            ]
+          ],
+          "why": "The blades are generated on the GPU every frame. I did not use baked instances, cards or terrain details, because this way density and reach are just sliders and the memory stays the same no matter how big the meadow gets.",
+          "note": "Grass on minus off, two runs, 1920 × 1080. The wind pass shows the gust texture that scrolls downwind."
+        },
+        {
+          "id": "tiles",
+          "name": "Tile select",
+          "code": "GrassTiles.Select",
+          "kind": "capture",
+          "hud": "tiles from above",
+          "media": {
+            "type": "toggle",
+            "control": "pass",
+            "items": [
+              {
+                "label": "tiles",
+                "video": "/images/Lab/Lab_Grass_TileSelect_Tiles.mp4",
+                "poster": "/images/Lab/Lab_Grass_TileSelect_Tiles.jpg",
+                "alt": "Picked tiles from 120 m above, coloured by size from 1.6 m to 51 m, shadow-only tiles hatched"
+              },
+              {
+                "label": "final",
+                "video": "/images/Lab/Lab_Grass_TileSelect_Final.mp4",
+                "poster": "/images/Lab/Lab_Grass_TileSelect_Final.jpg",
+                "alt": "The same view from above as rendered"
+              }
+            ]
+          },
+          "title": "Picking tiles",
+          "sub": "CPU · once per camera",
+          "rows": [
+            [
+              "Largest tile",
+              "51 m"
+            ],
+            [
+              "Smallest tile",
+              "1.6 m"
+            ],
+            [
+              "Blades per tile, max",
+              "1,024"
+            ],
+            [
+              "Tiles per view at 200 m",
+              "550–670"
+            ]
+          ],
+          "why": "A tile keeps splitting as long as blades of a finer rank can still stand in it, judged by its real distance to the camera. Tiles are flagged as visible, or as shadow-only where a blade shadow could reach into view.",
+          "note": "The tiles are picked for a low camera that walks west, and drawn from 120 m above. Hatched tiles only cast shadows."
+        },
+        {
+          "id": "generate",
+          "name": "Generate",
+          "code": "Grass.compute · 32×32",
+          "kind": "capture",
+          "hud": "blade rank",
+          "media": {
+            "type": "toggle",
+            "control": "pass",
+            "items": [
+              {
+                "label": "rank",
+                "video": "/images/Lab/Lab_Grass_Meadow_Rank.mp4",
+                "poster": "/images/Lab/Lab_Grass_Meadow_Rank.jpg",
+                "alt": "The meadow shot with every blade coloured by its rank, from red for rank 0 to purple for rank 5"
+              },
+              {
+                "label": "final",
+                "video": "/images/Lab/Lab_Grass_Meadow_Final.mp4",
+                "poster": "/images/Lab/Lab_Grass_Meadow_Final.jpg",
+                "alt": "The meadow shot as rendered"
+              }
+            ]
+          },
+          "title": "One grid for every level",
+          "sub": "kernel Generate, then WriteArgs",
+          "rows": [
+            [
+              "Grid spacing",
+              "5 cm"
+            ],
+            [
+              "Level 0 reach",
+              "20 m"
+            ],
+            [
+              "Each further level",
+              "2× as far"
+            ],
+            [
+              "Threads per tile",
+              "32 × 32"
+            ]
+          ],
+          "why": "The rank of a blade is how often both of its grid coordinates divide by two. Level L draws rank L and above, so a coarser level is a subset of a finer one. With distance blades only disappear, they never get swapped for other ones, and the ones that are left get wider.",
+          "note": "Rank 0 is red, rank 5 purple. Far from the camera only the high ranks are left."
+        },
+        {
+          "id": "draw",
+          "name": "Draw",
+          "code": "RenderPrimitivesIndexedIndirect",
+          "kind": "capture",
+          "hud": "near and far blades",
+          "media": {
+            "type": "toggle",
+            "control": "pass",
+            "items": [
+              {
+                "label": "near / far",
+                "video": "/images/Lab/Lab_Grass_Meadow_NearFar.mp4",
+                "poster": "/images/Lab/Lab_Grass_Meadow_NearFar.jpg",
+                "alt": "The meadow shot with near blades in orange and far blades in blue"
+              },
+              {
+                "label": "final",
+                "video": "/images/Lab/Lab_Grass_Meadow_Final.mp4",
+                "poster": "/images/Lab/Lab_Grass_Meadow_Final.jpg",
+                "alt": "The meadow shot as rendered"
+              }
+            ]
+          },
+          "title": "Near and far blades",
+          "sub": "one indirect draw, two commands",
+          "rows": [
+            [
+              "Near blade",
+              "15 vertices"
+            ],
+            [
+              "Far blade",
+              "7 vertices"
+            ],
+            [
+              "Switch distance",
+              "20 m"
+            ],
+            [
+              "Passes",
+              "forward, shadow, depth, normals",
+              "text"
+            ]
+          ],
+          "why": "Near blades fill one buffer from the front and far blades from the back, and a last kernel writes the draw arguments. All grass is one indexed indirect draw with two commands.",
+          "note": "Near blades (15 vertices) are orange, far blades (7 vertices) blue."
+        },
+        {
+          "id": "blade",
+          "name": "Blade shape",
+          "code": "GrassBlade.hlsl",
+          "kind": "diagram",
+          "hud": "blade from vertex index",
+          "media": {
+            "type": "diagram",
+            "diagram": "blade"
+          },
+          "title": "A blade from the vertex index",
+          "sub": "Bezier curve, side by vertex parity",
+          "rows": [
+            [
+              "Near blade",
+              "15 vertices"
+            ],
+            [
+              "Far blade",
+              "7 vertices"
+            ],
+            [
+              "Control points",
+              "3"
+            ],
+            [
+              "Per blade in the buffer",
+              "32 bytes"
+            ]
+          ],
+          "why": "There is no blade mesh. The vertex shader turns the vertex index into a point along a Bezier curve and a side, so a blade only takes 32 bytes in the buffer.",
+          "note": "Blades morph before the switch to 7 vertices, so curved blades do not straighten out close to the player."
+        },
+        {
+          "id": "interact",
+          "name": "Interaction",
+          "code": "GrassInteraction.compute · Step",
+          "kind": "capture",
+          "hud": "walking through the meadow",
+          "media": {
+            "type": "toggle",
+            "control": "pass",
+            "items": [
+              {
+                "label": "final",
+                "video": "/images/Lab/Lab_Grass_Interaction_Final.mp4",
+                "poster": "/images/Lab/Lab_Grass_Interaction_Final.jpg",
+                "alt": "The character walking through the meadow"
+              },
+              {
+                "label": "bend",
+                "video": "/images/Lab/Lab_Grass_Interaction_Bend.mp4",
+                "poster": "/images/Lab/Lab_Grass_Interaction_Bend.jpg",
+                "alt": "The bend buffer, direction as hue and strength as brightness"
+              },
+              {
+                "label": "trail",
+                "video": "/images/Lab/Lab_Grass_Interaction_Trail.mp4",
+                "poster": "/images/Lab/Lab_Grass_Interaction_Trail.jpg",
+                "alt": "The trail buffer behind the character"
+              }
+            ]
+          },
+          "title": "Bend and trail",
+          "sub": "two textures in a window around the player",
+          "rows": [
+            [
+              "Press, quick bend",
+              "0.18 s"
+            ],
+            [
+              "Press, trail",
+              "0.3 s"
+            ],
+            [
+              "Trail stands up after",
+              "≈ 3 s"
+            ],
+            [
+              "Quick bend at 1.3 m",
+              "40 %"
+            ]
+          ],
+          "why": "The bend that springs back and the trail that fades are two separate textures. That way running through only leans the grass over, while walking lays it flat.",
+          "note": "The bend pass shows the direction as hue and the strength as brightness."
+        },
+        {
+          "id": "cut",
+          "name": "Cut",
+          "code": "GrassCut.compute · Cut",
+          "kind": "capture",
+          "hud": "one sickle swing",
+          "media": {
+            "type": "toggle",
+            "control": "pass",
+            "items": [
+              {
+                "label": "final",
+                "video": "/images/Lab/Lab_Grass_CutSwing_Final.mp4",
+                "poster": "/images/Lab/Lab_Grass_CutSwing_Final.jpg",
+                "alt": "One sickle swing in front of the character"
+              },
+              {
+                "label": "cut map",
+                "video": "/images/Lab/Lab_Grass_CutSwing_CutMap.mp4",
+                "poster": "/images/Lab/Lab_Grass_CutSwing_CutMap.jpg",
+                "alt": "The cut-height map filling in during the swing"
+              }
+            ]
+          },
+          "title": "Cutting",
+          "sub": "RHalf cut-height map over the whole field",
+          "rows": [
+            [
+              "Map",
+              "2048² · 12.7 cm"
+            ],
+            [
+              "Cut height",
+              "0.12 m"
+            ],
+            [
+              "Swing",
+              "140° in 0.25 s"
+            ],
+            [
+              "Reach",
+              "0.35–1.3 m"
+            ]
+          ],
+          "why": "The cuts live in one map over the whole field. A window around the player would forget a cut after 20 m. Cut blades are capped at the cut height instead of scaled down, because scaled blades looked like tiny grass with a tip.",
+          "note": "The swing starts at 1 s."
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "name": "Water",
+      "thumb": "/images/Lab/Lab_Water_Foam_Final.jpg",
+      "cost": "1.12–1.20 ms",
+      "post": "/posts/013_URPWaterV2/",
+      "events": [
+        {
+          "id": "final",
+          "name": "Final frame",
+          "code": "Vexury/Water · forward",
+          "kind": "capture",
+          "hud": "water / final",
+          "media": {
+            "type": "toggle",
+            "control": "view",
+            "items": [
+              {
+                "label": "lagoon",
+                "src": "/images/URP_Water2/Water2_lagoon.jpg",
+                "alt": "View from the lagoon back to the beach with palms and the waterfall in the distance"
+              },
+              {
+                "label": "lake",
+                "src": "/images/URP_Water2/Water2_fall_reeds.jpg",
+                "alt": "Waterfall pouring into the crater lake, with lily pads and reeds in front"
+              }
+            ]
+          },
+          "title": "Stylized water",
+          "sub": "handwritten HLSL, one shader for all water",
+          "rows": [
+            [
+              "GPU, wading shot",
+              "1.12–1.20 ms"
+            ],
+            [
+              "GPU, player camera",
+              "0.56–1.00 ms"
+            ],
+            [
+              "Sea mesh near the camera",
+              "0.1 m cells"
+            ],
+            [
+              "Sea reaches",
+              "3,000 m"
+            ]
+          ],
+          "why": "The water is handwritten HLSL and not Shader Graph anymore. It samples a compute simulation, sums waves in loops and shares code with the waterfall, the underwater pass and the wet sand. As a graph that turned into a mess of wires.",
+          "note": "Water on minus off, two runs, 1920 × 1080, waterfalls and their foam included."
+        },
+        {
+          "id": "waves",
+          "name": "Waves",
+          "code": "Gerstner · CPU and GPU",
+          "kind": "clip",
+          "hud": "sea with crest foam",
+          "media": {
+            "type": "video",
+            "src": "/images/URP_Water2/Water2_sea.mp4",
+            "alt": "Open sea with Gerstner waves and foam on the crests"
+          },
+          "title": "Gerstner sea",
+          "sub": "one wave set, evaluated twice",
+          "rows": [
+            [
+              "Waves",
+              "sum of Gerstner waves",
+              "text"
+            ],
+            [
+              "Crest foam",
+              "Jacobian of the displacement",
+              "text"
+            ],
+            [
+              "Mesh",
+              "rings around the camera",
+              "text"
+            ],
+            [
+              "Horizon",
+              "waves averaged per pixel",
+              "text"
+            ]
+          ],
+          "why": "The same wave set runs on the CPU too, so things can float on it. Foam goes where the Jacobian of the displacement gets small, and a large noise breaks it up so that not every crest along a wave front turns white at once.",
+          "note": "The sea mesh is a set of rings that move with the camera, so a bigger sea costs nothing extra."
+        },
+        {
+          "id": "map",
+          "name": "Water map",
+          "code": "baked · height and flow",
+          "kind": "capture",
+          "hud": "island from above",
+          "media": {
+            "type": "toggle",
+            "control": "pass",
+            "items": [
+              {
+                "label": "final",
+                "src": "/images/Lab/Lab_Water_Map_Final.jpg",
+                "alt": "Crater lake, river and coast from above as rendered"
+              },
+              {
+                "label": "depth",
+                "src": "/images/Lab/Lab_Water_Map_Depth.jpg",
+                "alt": "Depth to the ground from 0 to 3 m"
+              },
+              {
+                "label": "type",
+                "src": "/images/Lab/Lab_Water_Map_BodyType.jpg",
+                "alt": "Water type: ocean blue, lake green, river orange"
+              },
+              {
+                "label": "flow",
+                "src": "/images/Lab/Lab_Water_Map_Flow.jpg",
+                "alt": "Flow direction as hue, full colour at 3 m/s"
+              }
+            ]
+          },
+          "title": "Sea, lake and river",
+          "sub": "two baked textures over the whole level",
+          "rows": [
+            [
+              "Map",
+              "ground, water, depth, type",
+              "text"
+            ],
+            [
+              "Second map",
+              "flow",
+              "text"
+            ],
+            [
+              "Flow, full colour",
+              "3 m/s"
+            ],
+            [
+              "Read by",
+              "ripples, fish, buoyancy, underwater",
+              "text"
+            ]
+          ],
+          "why": "Sea, crater lake and river sit at different heights and the river slopes. A baked map with ground height, water height and water type lets one shader draw all three, and almost every other part of the system reads it too.",
+          "note": "Shore foam follows the depth to the ground, there is no separate shore distance field."
+        },
+        {
+          "id": "ripples",
+          "name": "Ripples",
+          "code": "wave equation · compute",
+          "kind": "capture",
+          "hud": "wake while wading",
+          "media": {
+            "type": "toggle",
+            "control": "pass",
+            "items": [
+              {
+                "label": "final",
+                "video": "/images/Lab/Lab_Water_Ripples_Final.mp4",
+                "poster": "/images/Lab/Lab_Water_Ripples_Final.jpg",
+                "alt": "Character wading through the lagoon and leaving a wake"
+              },
+              {
+                "label": "height",
+                "video": "/images/Lab/Lab_Water_Ripples_SimHeight.mp4",
+                "poster": "/images/Lab/Lab_Water_Ripples_SimHeight.jpg",
+                "alt": "Height of the ripple simulation, crests warm and troughs cool"
+              },
+              {
+                "label": "foam mask",
+                "video": "/images/Lab/Lab_Water_Ripples_FoamMask.mp4",
+                "poster": "/images/Lab/Lab_Water_Ripples_FoamMask.jpg",
+                "alt": "All foam masks combined, before the noise"
+              }
+            ]
+          },
+          "title": "Ripples and wakes",
+          "sub": "simulation window that follows the player",
+          "rows": [
+            [
+              "Grid",
+              "512 × 512"
+            ],
+            [
+              "Covers",
+              "40 m"
+            ],
+            [
+              "Wave speed",
+              "≈ 1.5 m/s"
+            ],
+            [
+              "Wake half angle",
+              "asin(c / v)",
+              "text"
+            ]
+          ],
+          "why": "Stamped ring sprites do not spread and do not reflect, so a compute shader solves the wave equation instead. The water map gives the simulation its walls, so rings bounce off the beach and the rocks.",
+          "note": "At 2.1 m/s the waves were faster than the walking character and there was no V at all. At 1.5 m/s walking draws a wide V and sprinting a narrow one."
+        },
+        {
+          "id": "foam",
+          "name": "Foam",
+          "code": "one noise, clipped hard",
+          "kind": "capture",
+          "hud": "shore at dawn",
+          "media": {
+            "type": "toggle",
+            "control": "pass",
+            "items": [
+              {
+                "label": "final",
+                "video": "/images/Lab/Lab_Water_Foam_Final.mp4",
+                "poster": "/images/Lab/Lab_Water_Foam_Final.jpg",
+                "alt": "Beach at dawn with swash foam"
+              },
+              {
+                "label": "shore",
+                "video": "/images/Lab/Lab_Water_Foam_Shore.mp4",
+                "poster": "/images/Lab/Lab_Water_Foam_Shore.jpg",
+                "alt": "Shore foam mask"
+              },
+              {
+                "label": "crest",
+                "video": "/images/Lab/Lab_Water_Foam_Crest.mp4",
+                "poster": "/images/Lab/Lab_Water_Foam_Crest.jpg",
+                "alt": "Crest foam mask"
+              },
+              {
+                "label": "sim",
+                "video": "/images/Lab/Lab_Water_Foam_Sim.mp4",
+                "poster": "/images/Lab/Lab_Water_Foam_Sim.jpg",
+                "alt": "Simulation foam mask"
+              },
+              {
+                "label": "white water",
+                "video": "/images/Lab/Lab_Water_Foam_WhiteWater.mp4",
+                "poster": "/images/Lab/Lab_Water_Foam_WhiteWater.jpg",
+                "alt": "White water mask"
+              },
+              {
+                "label": "noise",
+                "video": "/images/Lab/Lab_Water_Foam_Noise.mp4",
+                "poster": "/images/Lab/Lab_Water_Foam_Noise.jpg",
+                "alt": "The shared foam noise"
+              }
+            ]
+          },
+          "title": "One noise for all foam",
+          "sub": "shore, crests, wake and white water",
+          "rows": [
+            [
+              "Foam masks",
+              "4"
+            ],
+            [
+              "Noise",
+              "one, shared",
+              "text"
+            ],
+            [
+              "Edge",
+              "hard clip",
+              "text"
+            ],
+            [
+              "Ripple line",
+              "on the crest",
+              "text"
+            ]
+          ],
+          "why": "Every kind of foam is only a mask, and one shared noise decides where it breaks up. The ripple line was a height contour at first and looked like a hiking map. Now it sits on the crest (slope over curvature) and goes through the same noise.",
+          "note": "Each mask only says how much foam there should be. The noise decides where it breaks up."
+        },
+        {
+          "id": "fall",
+          "name": "Waterfall",
+          "code": "curtain · pool field",
+          "kind": "clip",
+          "hud": "waterfall into the crater lake",
+          "media": {
+            "type": "video",
+            "src": "/images/URP_Water2/Water2_fall.mp4",
+            "alt": "Waterfall with a thick curtain and foam at the impact"
+          },
+          "title": "Waterfall with volume",
+          "sub": "flattened tube, foam mesh, baked pool field",
+          "rows": [
+            [
+              "Curtain thickness",
+              "0.25 → 1 m"
+            ],
+            [
+              "Impact foam",
+              "opaque, alpha clip",
+              "text"
+            ],
+            [
+              "Foam lumps",
+              "instanced icospheres",
+              "text"
+            ],
+            [
+              "Pool field",
+              "Dijkstra around rocks",
+              "text"
+            ]
+          ],
+          "why": "The impact foam is an opaque mesh with a hard alpha clip, so it lands in the depth and color textures and the lake can refract it. Rings and foam in the pool follow a baked path around the rocks instead of the straight distance, so they wrap around them.",
+          "note": "The first waterfall was a flat band and looked like a line from the side."
+        },
+        {
+          "id": "under",
+          "name": "Underwater",
+          "code": "renderer feature",
+          "kind": "clip",
+          "hud": "dive into the lagoon",
+          "media": {
+            "type": "video",
+            "src": "/images/URP_Water2/Water2_dive.mp4",
+            "alt": "Camera dipping under the surface into the lagoon with fish and seaweed"
+          },
+          "title": "Below the surface",
+          "sub": "for shallow water",
+          "rows": [
+            [
+              "Depth",
+              "down to ≈ 6 m"
+            ],
+            [
+              "Waterline",
+              "per pixel on the near plane",
+              "text"
+            ],
+            [
+              "From below",
+              "Snell's window",
+              "text"
+            ],
+            [
+              "Fish",
+              "GPU, opaque meshes",
+              "text"
+            ]
+          ],
+          "why": "Light specks along fish and seaweed came from MSAA: the color was already a blend of fish and seabed, but the depth only knew one of them. A small pass now keeps a near and a far surface per pixel with their coverage, and the water blends the two.",
+          "note": "The fish are drawn opaque, so the water refracts them, tints them with depth and puts caustics on them like on the ground."
+        }
+      ]
+    },
+    {
+      "id": "clouds",
+      "name": "Clouds",
+      "thumb": "/images/Lab/Lab_Clouds_Heaps_Final.jpg",
+      "cost": "2.25–2.34 ms",
+      "post": "/posts/014_URPClouds/",
+      "events": [
+        {
+          "id": "final",
+          "name": "Final frame",
+          "code": "renderer feature · before transparents",
+          "kind": "capture",
+          "hud": "heaps from the lookout",
+          "media": {
+            "type": "toggle",
+            "control": "pass",
+            "items": [
+              {
+                "label": "final",
+                "video": "/images/Lab/Lab_Clouds_Heaps_Final.mp4",
+                "poster": "/images/Lab/Lab_Clouds_Heaps_Final.jpg",
+                "alt": "Cumulus heaps from the lookout at 13:00"
+              },
+              {
+                "label": "boxes",
+                "video": "/images/Lab/Lab_Clouds_Heaps_Boxes.mp4",
+                "poster": "/images/Lab/Lab_Clouds_Heaps_Boxes.jpg",
+                "alt": "The cluster boxes as the trace rasterizes them"
+              },
+              {
+                "label": "half res",
+                "video": "/images/Lab/Lab_Clouds_Heaps_HalfRes.mp4",
+                "poster": "/images/Lab/Lab_Clouds_Heaps_HalfRes.jpg",
+                "alt": "The half-resolution colour buffer before the composite"
+              }
+            ]
+          },
+          "title": "Raymarched cumulus",
+          "sub": "distance fields of merged spheres",
+          "rows": [
+            [
+              "GPU, this shot",
+              "2.25–2.34 ms"
+            ],
+            [
+              "GPU, player camera",
+              "1.23 ms"
+            ],
+            [
+              "Field around the camera",
+              "4 km"
+            ],
+            [
+              "Heaps per cluster",
+              "1–3"
+            ]
+          ],
+          "why": "The flat cloud layer never looked like summer cumulus, so the heaps are real volumes on top of it. The flat layer keeps the high clouds and the rain deck at 700 m.",
+          "note": "Heaps on minus off, two runs, 1920 × 1080."
+        },
+        {
+          "id": "field",
+          "name": "Field",
+          "code": "honeycomb · hashed",
+          "kind": "clip",
+          "hud": "heaps from below",
+          "media": {
+            "type": "video",
+            "src": "/images/Clouds/clouds_overhead.mp4",
+            "poster": "/images/Clouds/clouds_overhead.jpg",
+            "alt": "Looking straight up at cumulus heaps drifting overhead"
+          },
+          "title": "A field of heaps",
+          "sub": "honeycomb grid that drifts with the wind",
+          "rows": [
+            [
+              "Grid",
+              "honeycomb",
+              "text"
+            ],
+            [
+              "Cluster",
+              "1–3 heaps, merged"
+            ],
+            [
+              "Heap height",
+              "≤ half its width",
+              "text"
+            ],
+            [
+              "Pop-in",
+              "none, clusters swell in",
+              "text"
+            ]
+          ],
+          "why": "Clusters always stay inside their own cell. Overlapping clusters are traced as separate boxes, so one gets painted over the other, and that seam flipped in a single frame when the camera crossed the line where their order swapped.",
+          "note": "Everything comes from a hash per cell, so the field is deterministic and gets rebuilt around the camera every frame."
+        },
+        {
+          "id": "shape",
+          "name": "Shape",
+          "code": "SDF · smooth min",
+          "kind": "diagram",
+          "hud": "heap cross-section",
+          "media": {
+            "type": "diagram",
+            "diagram": "sdf"
+          },
+          "title": "Shape of a heap",
+          "sub": "smooth minimum over spheres, cut by a flat base",
+          "rows": [
+            [
+              "Base row",
+              "4–7 spheres + 1"
+            ],
+            [
+              "Domes on top",
+              "2–3"
+            ],
+            [
+              "Detail",
+              "2 layers of Worley"
+            ],
+            [
+              "Noise texture",
+              "64³, tileable"
+            ]
+          ],
+          "why": "The sphere radii follow the height of the heap and not its width, so heaps come out broad and flat. Each cluster also gets its own base height, because one shared base lined all the bottoms up into a flat ceiling.",
+          "note": "Near the base the billows get weaker, so the bottom stays flat like a real cumulus."
+        },
+        {
+          "id": "march",
+          "name": "March",
+          "code": "half res · 2×2 max depth",
+          "kind": "clip",
+          "hud": "heaps at dawn",
+          "media": {
+            "type": "video",
+            "src": "/images/Clouds/clouds_beach_dawn.mp4",
+            "poster": "/images/Clouds/clouds_beach_dawn.jpg",
+            "alt": "Cumulus heaps lit by the rising sun over the beach"
+          },
+          "title": "March and light",
+          "sub": "sphere tracing outside, fixed steps inside",
+          "rows": [
+            [
+              "Step inside a heap",
+              "6.5 m"
+            ],
+            [
+              "Beyond 600 m",
+              "up to 4× longer"
+            ],
+            [
+              "Light march",
+              "5 steps from 12 m, doubling"
+            ],
+            [
+              "Multiple scattering",
+              "3 octaves"
+            ]
+          ],
+          "why": "The heaps are traced at half resolution with no temporal history. The composite only uses half-res samples whose nearest hit lies in front of the pixel's own depth, so thin geometry like palm fronds keeps its silhouette.",
+          "note": "Dual-lobe Henyey-Greenstein phase and a powder term light up the edges towards the sun."
+        },
+        {
+          "id": "reflect",
+          "name": "Reflection",
+          "code": "512 × 128 map",
+          "kind": "capture",
+          "hud": "heaps reflected at dusk",
+          "media": {
+            "type": "toggle",
+            "control": "pass",
+            "items": [
+              {
+                "label": "final",
+                "video": "/images/Lab/Lab_Clouds_Reflection_Final.mp4",
+                "poster": "/images/Lab/Lab_Clouds_Reflection_Final.jpg",
+                "alt": "Heaps over the sea at dusk, reflected in the water"
+              },
+              {
+                "label": "map",
+                "video": "/images/Lab/Lab_Clouds_Reflection_Map.mp4",
+                "poster": "/images/Lab/Lab_Clouds_Reflection_Map.jpg",
+                "alt": "The 512 × 128 reflection map as a band, zenith at the top"
+              }
+            ]
+          },
+          "title": "Reflections and shadows",
+          "sub": "second pass over the upper hemisphere",
+          "rows": [
+            [
+              "Reflection map",
+              "512 × 128"
+            ],
+            [
+              "Traced from",
+              "water level under the camera",
+              "text"
+            ],
+            [
+              "Blur",
+              "mips, sky roughness",
+              "text"
+            ],
+            [
+              "Shadows",
+              "vertical transmittance",
+              "text"
+            ]
+          ],
+          "why": "The water samples the reflection map after the flat clouds and blurs it through the mips with the same roughness as the sky. Shadows go into the cloud shadow texture of the flat layer and fall straight down.",
+          "note": "Clusters do not shadow each other yet."
+        },
+        {
+          "id": "day",
+          "name": "Day cycle",
+          "code": "coverage per mood",
+          "kind": "clip",
+          "hud": "time-lapse, 9 to 19 h",
+          "media": {
+            "type": "video",
+            "src": "/images/Clouds/clouds_timelapse.mp4",
+            "poster": "/images/Clouds/clouds_timelapse.jpg",
+            "alt": "Time-lapse of the heaps from morning to evening"
+          },
+          "title": "Day cycle and weather",
+          "sub": "the look comes from the sky material",
+          "rows": [
+            [
+              "Day",
+              "full coverage",
+              "text"
+            ],
+            [
+              "Dawn and dusk",
+              "about half",
+              "text"
+            ],
+            [
+              "Rain",
+              "zero, heaps dissolve",
+              "text"
+            ],
+            [
+              "Flat layer by day",
+              "off",
+              "text"
+            ]
+          ],
+          "why": "During the day the flat layer is switched off, because it could not keep up with the heaps next to it. When it rains the heaps dissolve under the closed rain deck.",
+          "note": "Dawn also gets a warm tint, and the night a blue tint with less ambient light."
+        }
+      ]
+    },
+    {
+      "id": "footprints",
+      "name": "Footprints",
+      "cost": "within noise",
+      "events": [
+        {
+          "id": "walk",
+          "name": "Walk",
+          "code": "Footprints.compute · Stamp",
+          "kind": "capture",
+          "hud": "walk along the wet beach",
+          "media": {
+            "type": "toggle",
+            "control": "pass",
+            "items": [
+              {
+                "label": "final",
+                "video": "/images/Lab/Lab_Footprints_Walk_Final.mp4",
+                "poster": "/images/Lab/Lab_Footprints_Walk_Final.jpg",
+                "alt": "Character walking along the wet beach above the swash"
+              },
+              {
+                "label": "press",
+                "video": "/images/Lab/Lab_Footprints_Walk_Press.mp4",
+                "poster": "/images/Lab/Lab_Footprints_Walk_Press.jpg",
+                "alt": "The press field, cyan to white over dimmed grey"
+              },
+              {
+                "label": "rim",
+                "video": "/images/Lab/Lab_Footprints_Walk_Rim.mp4",
+                "poster": "/images/Lab/Lab_Footprints_Walk_Rim.jpg",
+                "alt": "The rim field, orange to yellow"
+              },
+              {
+                "label": "no parallax",
+                "video": "/images/Lab/Lab_Footprints_Walk_ParallaxOff.mp4",
+                "poster": "/images/Lab/Lab_Footprints_Walk_ParallaxOff.jpg",
+                "alt": "The prints without the parallax march: normals and darkening, no depth"
+              }
+            ]
+          },
+          "title": "Prints in soft ground",
+          "sub": "a field around the player, drawn by the ground shader",
+          "rows": [
+            [
+              "Field",
+              "32 m · 2048²"
+            ],
+            [
+              "Texel",
+              "1.56 cm"
+            ],
+            [
+              "Textures",
+              "press, rim",
+              "text"
+            ],
+            [
+              "GPU, this shot",
+              "within noise",
+              "text"
+            ]
+          ],
+          "why": "The field only says how hard the ground was pressed, from 0 to 1, plus a rim. How deep that is and how it looks is up to the ground shader, so sand, shallow snow and mud are only material values and the character stamps the same everywhere.",
+          "note": "The hollows are drawn per pixel with parallax occlusion. Shallow prints in sand need no tessellation or decals."
+        },
+        {
+          "id": "fill",
+          "name": "Fill-up",
+          "code": "Footprints.compute · Fade",
+          "kind": "capture",
+          "hud": "time-lapse, 24 s at 4×",
+          "media": {
+            "type": "toggle",
+            "control": "pass",
+            "items": [
+              {
+                "label": "final",
+                "video": "/images/Lab/Lab_Footprints_FillUp_Final.mp4",
+                "poster": "/images/Lab/Lab_Footprints_FillUp_Final.jpg",
+                "alt": "Time-lapse of the prints filling up while the swash wipes them"
+              },
+              {
+                "label": "press",
+                "video": "/images/Lab/Lab_Footprints_FillUp_Press.mp4",
+                "poster": "/images/Lab/Lab_Footprints_FillUp_Press.jpg",
+                "alt": "The press field in the same time-lapse"
+              }
+            ]
+          },
+          "title": "Filling up",
+          "sub": "prints fade, the swash wipes them",
+          "rows": [
+            [
+              "Full print lasts",
+              "20 s"
+            ],
+            [
+              "Rims crumble",
+              "1.5× faster"
+            ],
+            [
+              "Swash",
+              "wipes the prints",
+              "text"
+            ],
+            [
+              "Rain",
+              "softens them",
+              "text"
+            ]
+          ],
+          "why": "Feet stamp from the foot bones of any humanoid figure, with a raycast to the ground per foot. The footstep event of the starter assets knows neither the foot nor the spot.",
+          "note": "The clip runs 24 s at four times the speed."
+        }
+      ],
+      "thumb": "/images/Lab/Lab_Footprints_Walk_Final.jpg"
+    },
+    {
+      "id": "ground",
+      "name": "Ground",
+      "events": [
+        {
+          "id": "layers",
+          "name": "Layers",
+          "code": "GroundLayers.hlsl",
+          "kind": "capture",
+          "hud": "path edge into the meadow",
+          "media": {
+            "type": "toggle",
+            "control": "pass",
+            "items": [
+              {
+                "label": "final",
+                "src": "/images/Lab/Lab_Ground_PathEdge_Final.jpg",
+                "alt": "Edge of the dirt path into the meadow, close up"
+              },
+              {
+                "label": "weights",
+                "src": "/images/Lab/Lab_Ground_PathEdge_Weights.jpg",
+                "alt": "Layer weights after the height blend: sand yellow, meadow soil green, dirt red-brown"
+              },
+              {
+                "label": "painted only",
+                "src": "/images/Lab/Lab_Ground_PathEdge_PaintedOnly.jpg",
+                "alt": "Only the painted albedo with the layers off"
+              }
+            ]
+          },
+          "title": "Detail over a painted ground",
+          "sub": "up to four layers, height blend",
+          "rows": [
+            [
+              "Layers",
+              "up to 4"
+            ],
+            [
+              "Detail",
+              "≈ 2 mm per texel"
+            ],
+            [
+              "Mask",
+              "2048²"
+            ],
+            [
+              "GPU, this shot",
+              "within noise",
+              "text"
+            ]
+          ],
+          "why": "The detail comes as layers over the painted albedo, so the painterly look stays and every painted zone keeps its colour. An 8192 albedo would have needed four times the memory for 3 cm per texel.",
+          "note": "Where two layers meet, the higher detail wins per pixel, so borders fray instead of fading. The path is the exception: its dirt layer brings its own colour."
+        }
+      ],
+      "thumb": "/images/Lab/Lab_Ground_PathEdge_Final.jpg",
+      "cost": "within noise"
+    },
+    {
+      "id": "rocks",
+      "name": "Rocks",
+      "events": [
+        {
+          "id": "mine",
+          "name": "Mining",
+          "code": "RockFracture · Voronoi",
+          "kind": "capture",
+          "hud": "five hits on the meadow rock",
+          "media": {
+            "type": "toggle",
+            "control": "pass",
+            "items": [
+              {
+                "label": "final",
+                "video": "/images/Lab/Lab_Rocks_Mine_Final.mp4",
+                "poster": "/images/Lab/Lab_Rocks_Mine_Final.jpg",
+                "alt": "The meadow rock taking five hits and breaking apart"
+              },
+              {
+                "label": "pieces",
+                "video": "/images/Lab/Lab_Rocks_Mine_Pieces.mp4",
+                "poster": "/images/Lab/Lab_Rocks_Mine_Pieces.jpg",
+                "alt": "Every Voronoi piece in its own colour"
+              },
+              {
+                "label": "inner only",
+                "video": "/images/Lab/Lab_Rocks_Mine_InnerOnly.mp4",
+                "poster": "/images/Lab/Lab_Rocks_Mine_InnerOnly.jpg",
+                "alt": "Only the cut faces, the outer surface hidden"
+              }
+            ]
+          },
+          "title": "Rocks that break into pieces",
+          "sub": "Voronoi cut on the first hit, off the main thread",
+          "rows": [
+            [
+              "Pieces",
+              "64"
+            ],
+            [
+              "Breaks after",
+              "5 hits"
+            ],
+            [
+              "Cut, in the editor",
+              "≈ 160 ms, threaded"
+            ],
+            [
+              "GPU, 64 pieces",
+              "within noise",
+              "text"
+            ]
+          ],
+          "why": "The rock breaks into real pieces. A crack overlay in the pixel shader and connected crack lines on the surface both looked painted on, real gaps give clean edges.",
+          "note": "Every hit loosens more pieces from the point struck outwards. The last one throws them off as physics bodies that sink into the ground."
+        }
+      ],
+      "thumb": "/images/Lab/Lab_Rocks_Mine_Final.jpg",
+      "cost": "within noise"
+    }
+  ],
+  "readout": [
+    [
+      "systems",
+      "6"
+    ],
+    [
+      "cost",
+      "GPU, on minus off"
+    ],
+    [
+      "runs",
+      "2"
+    ],
+    [
+      "build",
+      "development, editor closed"
+    ],
+    [
+      "at",
+      "1920 × 1080 · 4x MSAA"
+    ],
+    [
+      "measured",
+      "2026-11-30"
+    ]
+  ]
+}

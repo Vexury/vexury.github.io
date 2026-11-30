@@ -30,14 +30,14 @@ module.exports = function(eleventyConfig) {
     "node_modules/@fontsource-variable/jost/files/jost-latin-wght-normal.woff2": "fonts/jost-latin-wght-normal.woff2",
   });
 
-  // ── Home page script ──────────────────────────────────────────────────────
-  // three.js and GSAP are bundled and tree-shaken into one file, loaded only
-  // by the home page.
+  // ── Page scripts ──────────────────────────────────────────────────────────
+  // home.js (three.js and GSAP, home page only), ambient.js (WebGL floor on the
+  // other pages) and lab.js (the lab page), each bundled and tree-shaken.
   eleventyConfig.addWatchTarget("./src/scripts/");
   eleventyConfig.on("eleventy.before", async () => {
     const esbuild = require("esbuild");
     await esbuild.build({
-      entryPoints: ["src/scripts/home.js", "src/scripts/ambient.js"],
+      entryPoints: ["src/scripts/home.js", "src/scripts/ambient.js", "src/scripts/lab.js"],
       outdir: "_site/js",
       bundle: true,
       minify: true,

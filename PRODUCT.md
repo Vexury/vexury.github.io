@@ -9,7 +9,7 @@ web
 ## Users
 
 1. **Hiring managers and recruiters** evaluating Moritz Grauer for rendering / graphics engineering roles. They skim on desktop between other candidates and need to judge technical depth quickly.
-2. **Fellow graphics and game developers** who arrive through a post, a Shader Graph link, GitHub or a jam page and read in depth.
+2. **Fellow graphics and game developers** who arrive through a post, the lab, GitHub or a jam page and read in depth.
 3. **Potential clients and partners for Vexury** (shader, lighting and VFX contracting) checking whether the work fits their project.
 
 Players coming from itch.io, game jams or Puzzle Hustle also visit, but they are not the primary audience of the portfolio pages.
@@ -25,7 +25,7 @@ The site shows work rendered by his own engine (VexEngine, Vulkan/C++ path trace
 ## Operating Context
 
 - Static site: Eleventy 3, Liquid templates, GitHub Pages, deployed on push to `main`. No backend, no client-side state.
-- Sections: home (WebGL scroll scene through the featured work, background log), projects (filterable cards with media filmstrips, categories game-jams / games / rendering), posts (technical blog), CV page with PDF export, Shader Graph viewer, show tracker (personal horror/mystery list), Puzzle Hustle pages, legal pages.
+- Sections: home (WebGL scroll scene through the featured work, background log), projects (filterable cards with media filmstrips, categories game-jams / games / rendering), posts (technical blog), CV page with PDF export, lab (frame-debugger breakdowns of the VFX Workspace systems), show tracker (personal horror/mystery list), Puzzle Hustle pages, legal pages.
 - The Puzzle Hustle landing pages (`/get/`, `/puzzlehustle/`) deliberately use the app's own look and are outside the site theme.
 
 ## Capabilities and Constraints
@@ -47,7 +47,7 @@ The site shows work rendered by his own engine (VexEngine, Vulkan/C++ path trace
 
 - VexEngine renders in `src/images/Engine/`.
 - Project cards with images and videos in `src/projects/*.md` and `src/images/`.
-- Technical posts in `src/posts/`, Shader Graph files in `src/files/shaders/`.
+- Technical posts in `src/posts/`, tech-art breakdowns on `/lab/` (`src/_data/lab.json`).
 - CV in `src/cv.html` with PDF export.
 - No testimonials, client logos or press exist. Do not invent any.
 

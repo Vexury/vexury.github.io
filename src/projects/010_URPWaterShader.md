@@ -13,6 +13,4 @@ links:
     url: /posts/013_URPWaterV2/
   - label: v1 Post
     url: /posts/006_URPWaterShader/
-  - label: ShaderGraph
-    url: /projects/shadergraph/?file=StylizedGerstnerWater
 ---

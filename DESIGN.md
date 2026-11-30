@@ -175,7 +175,7 @@ A cold, nearly monochrome blue-grey ramp from void to core light, with one warm 
 - **Hairline** (hairline) and **Strong Hairline** (hairline-strong): the 1px edges. Hairline for dividers and quiet controls, strong hairline for panel and button edges.
 - **Pane** (pane) and **Solid Pane** (pane-solid): glass fill for panels; the solid variant for overlays that must hide what is under them (nav sub-panel, back-to-top).
 
-Scoped exceptions: the ShaderGraph viewer draws Unity's own neutral grey node-editor palette with per-type port colours, because it reproduces an editor. The paper theme (`html[data-paper]`, warm off-white #faf9f8, ink #2d2d2d) exists only for the CV PDF export and never appears on the live site.
+Scoped exception: the paper theme (`html[data-paper]`, warm off-white #faf9f8, ink #2d2d2d) exists only for the CV PDF export and never appears on the live site.
 
 ### Named Rules
 **The One Light Rule.** Amber marks exactly three things: the selected object (including the one under the pointer when pointing is choosing, as in the work stream and project cards), the focus ring, and the primary action. It is never a heading colour, a badge fill, or a hover tint on chrome like icons or the wordmark.
@@ -264,6 +264,15 @@ Quiet glass slabs with tracked uppercase labels; the primary one is lit.
 
 ### Work Stream (signature)
 The home bottom bar: four glass tiles, each a 64px thumbnail, a tracked project name and a dim meta line with a mono year. Hovering a tile or reaching its station turns its edge amber; clicking glides the camera to that station.
+
+### Lab Frame Debugger (signature)
+The `/lab/` page reads like a frame debugger for one island.
+- **System strip:** one glass tile per system (thumbnail, tracked name, mono cost), the selected one with an amber edge and halo. A system without captures shows a hatched "no capture yet" tile. On phones the strip wraps to three columns so every system stays above the fold.
+- **Readout bar:** a single hairline pane of mono label/value pairs that says how the costs were measured. It replaces any prose note about the numbers.
+- **Event rail:** a left pane with one continuous hairline through the event dots. Event names in Jost, kernel and pass names under them in mono. The selected event gets an amber dot with glow, an amber edge and a faint amber tint.
+- **Viewport:** the capture at 16:9 in a strong-hairline frame with a deep shadow, the brightest thing on the page. A HUD chip pair sits top left (mono kind, Jost caption); pass buttons, time scrubbers and the before/after divider sit in one bar along the bottom. Switching events wipes the new viewport in from the left with GSAP (0.55s, expo out); reduced motion swaps instantly.
+- **Properties:** a glass pane with a light Jost title, a dim Jost sub line, hairline rows (numbers in mono, word values in Jost) and the one decision below a hairline, never in a nested box.
+- **Colours:** the page defines `--lab-hud`, `--lab-hover`, `--lab-amber-edge`, `--lab-amber-tint` and `--lab-halo` on `body.lab`; no literals in the rules.
 
 ### Ambient Field (signature)
 A fixed full-viewport canvas behind every page. Home runs the three.js scene (glass monoliths with project art, fog floor, motes, scroll-scrubbed camera, pointer parallax). Other pages run a raw WebGL2 fog-floor grid with dust that fades in over 1.2s, glides forward on scroll, pauses when the tab is hidden and draws one static frame under reduced motion.
