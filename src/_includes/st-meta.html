@@ -1,0 +1,9 @@
+{%- assign months = "Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec" | split: "," -%}
+{%- assign mi = e.releaseMonth | minus: 1 -%}
+{{- months[mi] }} {{ e.releaseYear }} &middot; {% if e.type == 'movie' -%}
+  {%- assign h = e.runtimeMinutes | divided_by: 60 | floor -%}
+  {%- assign m = e.runtimeMinutes | modulo: 60 -%}
+  {%- if h > 0 %}{{ h }}h {% endif %}{{ m }}m
+{%- else -%}
+  {{ e.seasons }} season{% unless e.seasons == 1 %}s{% endunless %} &middot; {{ e.episodes }} ep
+{%- endif -%}

@@ -299,4 +299,4 @@ A fixed full-viewport canvas behind every page. Home runs the three.js scene (gl
 
 ### Recorded exceptions
 - **Emoji in titles.** Post and project titles carry an emoji by brand commitment (PRODUCT.md). It is part of the title text, not an icon system, and stays.
-- **Show tracker amber.** Hall-of-fame poster frames, rating badges and production pills stay amber as defined in the tracker conventions (CLAUDE.md). The tracker is a personal list, and amber there means "chosen", which is the One Light Rule read loosely.
+- **Show tracker amber.** The front card of the hall-of-fame deck, its rating, the poster under the pointer on a shelf and the production labels are amber, as defined in the tracker conventions (CLAUDE.md). The tracker is a personal list, and amber there means "chosen", which is the One Light Rule read loosely.

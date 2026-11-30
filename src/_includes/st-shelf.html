@@ -1,0 +1,16 @@
+{%- if score %}{% capture name %}{{ label }} {{ score }}{% endcapture %}{% else %}{% assign name = label %}{% endif -%}
+<section class="st-shelf" aria-label="{{ name }}">
+  <header class="st-shelf-head">
+    <h2 class="st-shelf-title">
+      {%- if score %}<span class="st-shelf-score">{{ score }}</span><span class="st-shelf-of">/10</span>{% else %}{{ label }}{% endif -%}
+    </h2>
+    <div class="st-shelf-ctrl">
+      <span class="st-shelf-n">{{ items.size }}</span>
+      <button class="st-nav" type="button" data-dir="-1" aria-label="Scroll {{ name }} back">{% render "st-arrow.html", dir: "prev" %}</button>
+      <button class="st-nav" type="button" data-dir="1" aria-label="Scroll {{ name }} forward">{% render "st-arrow.html", dir: "next" %}</button>
+    </div>
+  </header>
+  <div class="st-rail" tabindex="0">
+    {%- for e in items %}{% render "st-card.html", e: e %}{% endfor %}
+  </div>
+</section>
