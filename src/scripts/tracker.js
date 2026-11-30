@@ -22,13 +22,17 @@ gsap.registerPlugin(Draggable, InertiaPlugin, ScrollToPlugin);
 
   function pose(depth) {
     var w = deck.clientWidth;
+    // Hidden cards wait behind the last visible one, so they never widen the page.
+    var k = Math.min(depth, SHOWN - 1);
+    // On a phone the deck spans the screen, so the fan tightens to stay inside it.
+    var narrow = w < 400;
     return {
-      x: depth * w * 0.085,
-      y: depth * -2,
-      rotation: depth * 2.8,
-      scale: 1 - depth * 0.045,
+      x: k * w * (narrow ? 0.04 : 0.085),
+      y: k * -2,
+      rotation: k * (narrow ? 1.8 : 2.8),
+      scale: 1 - k * 0.045,
       zIndex: 50 - depth,
-      "--sink": Math.min(depth * 0.17, 0.75),
+      "--sink": Math.min(k * 0.17, 0.75),
       autoAlpha: depth < SHOWN ? 1 : 0
     };
   }

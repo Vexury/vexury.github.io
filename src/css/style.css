@@ -2765,6 +2765,19 @@ html[data-paper] .cvp-tagline { font-size: 0.85rem; font-weight: 400; color: var
   aspect-ratio: 30 / 31;
   outline: none;
   touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.st-deck:active { cursor: grabbing; }
+
+/* Invisible grab margin: a drag that starts just beside the cards still
+   moves the front one instead of selecting page text. */
+.st-deck::before {
+  content: "";
+  position: absolute;
+  inset: -1rem -1.5rem;
 }
 
 .st-deck:focus-visible { outline: 2px solid var(--accent); outline-offset: 8px; border-radius: 8px; }
@@ -3045,6 +3058,7 @@ html[data-paper] .cvp-tagline { font-size: 0.85rem; font-weight: 400; color: var
   .st-page { --card-w: 8.25rem; --rail-gap: 0.75rem; }
   .st-hof { grid-template-columns: 1fr; gap: 1.25rem; margin-bottom: 3rem; }
   .st-deck { width: min(100%, 22rem); margin: 0 auto; }
+  .st-deck::before { inset: -1rem; }
   .st-deck-card { left: 13%; }
   .st-hof-info { display: contents; }
   .st-hof-label { order: -1; }
