@@ -526,8 +526,8 @@
     "image": "https://image.tmdb.org/t/p/w342/ux2dU1jQ2ACIMShzB3yP93Udpzc.jpg",
     "distributor": "Universal",
     "runtimeMinutes": 116,
-    "rating": null,
-    "status": "watchlist"
+    "rating": 7,
+    "status": "watched"
   },
   {
     "id": "escape-room",
@@ -669,8 +669,8 @@
     "image": "https://image.tmdb.org/t/p/w342/lLbSXLvZIsn77SeHlMZ428bCxoE.jpg",
     "distributor": "Toho",
     "runtimeMinutes": 95,
-    "rating": null,
-    "status": "watchlist"
+    "rating": 7,
+    "status": "watched"
   },
   {
     "id": "the-mist",
@@ -875,9 +875,10 @@
     "releaseYear": 2026,
     "image": "https://image.tmdb.org/t/p/w342/4tTrW9dXCByS5wt2pXVWb58zNjz.jpg",
     "distributor": "Sony",
+    "production": ["Blumhouse"],
     "runtimeMinutes": 106,
-    "rating": null,
-    "status": "watchlist"
+    "rating": 7,
+    "status": "watched"
   },
   {
     "id": "resident-evil-2026",
