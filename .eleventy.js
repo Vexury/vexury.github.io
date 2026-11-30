@@ -37,7 +37,7 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.on("eleventy.before", async () => {
     const esbuild = require("esbuild");
     await esbuild.build({
-      entryPoints: ["src/scripts/home.js", "src/scripts/ambient.js", "src/scripts/lab.js", "src/scripts/tracker.js"],
+      entryPoints: ["src/scripts/home.js", "src/scripts/ambient.js", "src/scripts/lab.js", "src/scripts/tracker.js", "src/scripts/ki.js"],
       outdir: "_site/js",
       bundle: true,
       minify: true,
