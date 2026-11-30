@@ -945,13 +945,63 @@
       ]
     },
     {
-      "id": "footprints",
-      "name": "Footprints",
-      "cost": "within noise",
+      "id": "ground",
+      "name": "Ground",
       "events": [
         {
-          "id": "walk",
-          "name": "Walk",
+          "id": "layers",
+          "name": "Layers",
+          "code": "GroundLayers.hlsl",
+          "kind": "capture",
+          "hud": "path edge into the meadow",
+          "media": {
+            "type": "toggle",
+            "control": "pass",
+            "items": [
+              {
+                "label": "final",
+                "src": "/images/Lab/Lab_Ground_PathEdge_Final.jpg",
+                "alt": "Edge of the dirt path into the meadow, close up"
+              },
+              {
+                "label": "weights",
+                "src": "/images/Lab/Lab_Ground_PathEdge_Weights.jpg",
+                "alt": "Layer weights after the height blend: sand yellow, meadow soil green, dirt red-brown"
+              },
+              {
+                "label": "painted only",
+                "src": "/images/Lab/Lab_Ground_PathEdge_PaintedOnly.jpg",
+                "alt": "Only the painted albedo with the layers off"
+              }
+            ]
+          },
+          "title": "Detail over a painted ground",
+          "sub": "up to four layers, height blend",
+          "rows": [
+            [
+              "Layers",
+              "up to 4"
+            ],
+            [
+              "Detail",
+              "≈ 2 mm per texel"
+            ],
+            [
+              "Mask",
+              "2048²"
+            ],
+            [
+              "GPU, this shot",
+              "within noise",
+              "text"
+            ]
+          ],
+          "why": "The detail comes as layers over the painted albedo, so the painterly look stays and every painted zone keeps its colour. An 8192 albedo would have needed four times the memory for 3 cm per texel.",
+          "note": "Where two layers meet, the higher detail wins per pixel, so borders fray instead of fading. The path is the exception: its dirt layer brings its own colour."
+        },
+        {
+          "id": "prints",
+          "name": "Prints",
           "code": "Footprints.compute · Stamp",
           "kind": "capture",
           "hud": "walk along the wet beach",
@@ -1060,64 +1110,6 @@
           "note": "The clip runs 24 s at four times the speed."
         }
       ],
-      "thumb": "/images/Lab/Lab_Footprints_Walk_Final.jpg"
-    },
-    {
-      "id": "ground",
-      "name": "Ground",
-      "events": [
-        {
-          "id": "layers",
-          "name": "Layers",
-          "code": "GroundLayers.hlsl",
-          "kind": "capture",
-          "hud": "path edge into the meadow",
-          "media": {
-            "type": "toggle",
-            "control": "pass",
-            "items": [
-              {
-                "label": "final",
-                "src": "/images/Lab/Lab_Ground_PathEdge_Final.jpg",
-                "alt": "Edge of the dirt path into the meadow, close up"
-              },
-              {
-                "label": "weights",
-                "src": "/images/Lab/Lab_Ground_PathEdge_Weights.jpg",
-                "alt": "Layer weights after the height blend: sand yellow, meadow soil green, dirt red-brown"
-              },
-              {
-                "label": "painted only",
-                "src": "/images/Lab/Lab_Ground_PathEdge_PaintedOnly.jpg",
-                "alt": "Only the painted albedo with the layers off"
-              }
-            ]
-          },
-          "title": "Detail over a painted ground",
-          "sub": "up to four layers, height blend",
-          "rows": [
-            [
-              "Layers",
-              "up to 4"
-            ],
-            [
-              "Detail",
-              "≈ 2 mm per texel"
-            ],
-            [
-              "Mask",
-              "2048²"
-            ],
-            [
-              "GPU, this shot",
-              "within noise",
-              "text"
-            ]
-          ],
-          "why": "The detail comes as layers over the painted albedo, so the painterly look stays and every painted zone keeps its colour. An 8192 albedo would have needed four times the memory for 3 cm per texel.",
-          "note": "Where two layers meet, the higher detail wins per pixel, so borders fray instead of fading. The path is the exception: its dirt layer brings its own colour."
-        }
-      ],
       "thumb": "/images/Lab/Lab_Ground_PathEdge_Final.jpg",
       "cost": "within noise"
     },
@@ -1187,7 +1179,7 @@
   "readout": [
     [
       "systems",
-      "6"
+      "5"
     ],
     [
       "cost",
