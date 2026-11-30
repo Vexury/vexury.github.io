@@ -966,5 +966,73 @@
     "runtimeMinutes": 135,
     "rating": 7,
     "status": "watched"
+  },
+  {
+    "id": "alien-earth",
+    "title": "Alien: Earth",
+    "type": "show",
+    "releaseMonth": 8,
+    "releaseYear": 2025,
+    "image": "https://image.tmdb.org/t/p/w342/yueXS3q8BtoWekcHOATFHicLl3e.jpg",
+    "distributor": "FX",
+    "seasons": 1,
+    "episodes": 8,
+    "avgEpisodeMinutes": 57,
+    "rating": null,
+    "status": "watchlist"
+  },
+  {
+    "id": "pluribus",
+    "title": "Pluribus",
+    "type": "show",
+    "releaseMonth": 11,
+    "releaseYear": 2025,
+    "image": "https://image.tmdb.org/t/p/w342/z7Nga7Q9IGFWs5OEduY2gGFxnX3.jpg",
+    "distributor": "Apple TV+",
+    "seasons": 1,
+    "episodes": 9,
+    "avgEpisodeMinutes": 50,
+    "rating": null,
+    "status": "watchlist"
+  },
+  {
+    "id": "carrie-2026",
+    "title": "Carrie",
+    "type": "show",
+    "releaseMonth": 10,
+    "releaseYear": 2026,
+    "image": "https://image.tmdb.org/t/p/w342/6mUMquPQBFJGqTACS3Azkwwrx8d.jpg",
+    "distributor": "Prime Video",
+    "seasons": 1,
+    "episodes": 8,
+    "avgEpisodeMinutes": 53,
+    "rating": null,
+    "status": "watchlist"
+  },
+  {
+    "id": "widows-bay",
+    "title": "Widow's Bay",
+    "type": "show",
+    "releaseMonth": 4,
+    "releaseYear": 2026,
+    "image": "https://image.tmdb.org/t/p/w342/5lcxWLVAEICkFpuAiV1aMy7ZZj3.jpg",
+    "distributor": "Apple TV+",
+    "seasons": 1,
+    "episodes": 10,
+    "avgEpisodeMinutes": 39,
+    "rating": null,
+    "status": "watchlist"
+  },
+  {
+    "id": "companion",
+    "title": "Companion",
+    "type": "movie",
+    "releaseMonth": 1,
+    "releaseYear": 2025,
+    "image": "https://image.tmdb.org/t/p/w342/oCoTgC3UyWGfyQ9thE10ulWR7bn.jpg",
+    "distributor": "Warner Bros.",
+    "runtimeMinutes": 97,
+    "rating": null,
+    "status": "watchlist"
   }
 ]
