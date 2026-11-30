@@ -72,16 +72,16 @@ gsap.registerPlugin(Draggable, InertiaPlugin, ScrollToPlugin);
     order.push(card);
     var w = card.offsetWidth;
     var side = dir < 0 ? 1 : -1;
-    gsap.to(card, {
-      x: side * w * 0.75, y: 14, rotation: side * 9,
-      duration: d(0.3), ease: "power2.in", overwrite: "auto",
+    gsap.timeline({
       onComplete: function () {
         var p = pose(order.length - 1);
         gsap.set(card, { zIndex: 0, autoAlpha: 0, x: p.x, y: p.y, rotation: p.rotation, scale: p.scale, "--sink": p["--sink"] });
         layout({ duration: 0.5 });
         busy = false;
       }
-    });
+    })
+      .to(card, { x: side * w * 0.75, y: 14, rotation: side * 9, scale: 0.96, duration: d(0.34), ease: "power2.in", overwrite: "auto" }, 0)
+      .to(card, { autoAlpha: 0, duration: d(0.34), ease: "none" }, 0);
     layout({ skip: card, duration: 0.55 });
   }
 
