@@ -44,6 +44,8 @@ gsap.registerPlugin(Draggable, InertiaPlugin, ScrollToPlugin);
       var p = pose(depth);
       gsap.set(card, { zIndex: p.zIndex });
       delete p.zIndex;
+      // The card in the hand keeps following the pointer.
+      if (drags && drags[cards.indexOf(card)].isPressed) { delete p.x; delete p.rotation; }
       gsap.to(card, Object.assign(p, {
         duration: d(opts.duration || 0.6),
         delay: opts.stagger ? d(depth * opts.stagger) : 0,
@@ -105,6 +107,12 @@ gsap.registerPlugin(Draggable, InertiaPlugin, ScrollToPlugin);
       type: "x",
       allowNativeTouchScrolling: true,
       minimumMovement: 4,
+      // A card grabbed while it is still flying in would otherwise have its
+      // arrival tween and the drag both writing x, so the hand takes over.
+      onPress: function () {
+        gsap.killTweensOf(card, "x,rotation");
+        this.update();
+      },
       onDrag: function () { gsap.set(card, { rotation: this.x * 0.035 }); },
       onRelease: function () {
         if (Math.abs(this.x) > card.offsetWidth * 0.22) next(this.x > 0 ? -1 : 1);
