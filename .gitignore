@@ -7,3 +7,4 @@ node_modules/
 src/cover_letters/
 scripts/export-cover-letters.js
 export
+print/business-card/icc/

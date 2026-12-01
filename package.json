@@ -6,6 +6,7 @@
     "start": "eleventy --serve",
     "build": "eleventy",
     "export-cv": "eleventy && node scripts/export-cv.js",
+    "export-business-card": "node scripts/export-business-card.js",
     "export-cover-letters": "eleventy && node scripts/export-cover-letters.js"
   },
   "repository": {
@@ -19,7 +20,8 @@
     "@11ty/eleventy-img": "^7.0.0",
     "esbuild": "^0.28.2",
     "markdown-it-task-lists": "^2.1.1",
-    "puppeteer": "^25.7.0"
+    "puppeteer": "^25.7.0",
+    "qrcode": "^1.5.4"
   },
   "dependencies": {
     "@fontsource-variable/jost": "^5.3.0",

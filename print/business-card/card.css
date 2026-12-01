@@ -1,0 +1,84 @@
+@font-face {
+  font-family: 'Jost';
+  font-weight: 100 900;
+  src: url('../../node_modules/@fontsource-variable/jost/files/jost-latin-wght-normal.woff2') format('woff2');
+}
+
+/* Print sheet: trim 85 x 55 mm plus --b bleed on every side. Content stays 4 mm or more inside the trim.
+   Everything is opaque on purpose: no rgba, no blurred shadows, so the PDF carries no transparency. */
+:root {
+  --b: 3mm;
+  --void: #070b12;
+  --core: #e6ebf2;
+  --glass: #a7b2c2;
+  --dim: #8e9aab;
+  --panel: #0a0f17;
+  --panel-edge: #2b3442;
+  --amber: #FFA833;
+  --amber-ink: #8A4E00;
+  --halo-dark: #33240f;
+  --halo-light: #FFE3BC;
+  --paper: #F4F6F7;
+  --panel-light: #F8FAFA;
+  --panel-edge-light: #DDE2E6;
+  --ink: #15191E;
+  --wa: #128C7E;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #fff; }
+body { font-family: 'Jost', sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+.page {
+  position: relative;
+  width: calc(85mm + 2 * var(--b));
+  height: calc(55mm + 2 * var(--b));
+  overflow: hidden;
+  break-after: page;
+}
+.page:last-child { break-after: auto; }
+.trim { position: absolute; left: var(--b); top: var(--b); width: 85mm; height: 55mm; }
+.art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ic { width: 2.6mm; height: 2.6mm; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.contact { list-style: none; display: grid; gap: 1.1mm; font-size: 2.35mm; line-height: 1.2; }
+.contact li { display: flex; align-items: center; gap: 1.5mm; }
+.qr svg { display: block; width: 100%; height: 100%; }
+
+/* ---------- Front: games, VFX, graphics (console void) ---------- */
+.front { background: var(--void); color: var(--core); }
+.front .wm { position: absolute; left: 5mm; top: 5mm; font-size: 2.2mm; font-weight: 500; letter-spacing: .32em; text-transform: uppercase; line-height: 1; }
+.front .wm span { color: var(--dim); letter-spacing: .1em; margin-right: .3em; }
+.front .name-block { position: absolute; left: 5mm; top: 15mm; }
+.front .rule { width: 9mm; height: .4mm; background: var(--amber); margin-bottom: 2.4mm; }
+.front .name { font-weight: 300; font-size: 5.1mm; letter-spacing: .12em; text-transform: uppercase; line-height: 1; }
+.front .role { font-size: 2.4mm; color: var(--glass); margin-top: 1.7mm; letter-spacing: .02em; }
+.front .glass { position: absolute; left: 4mm; bottom: 4mm; padding: 1.8mm 2.6mm 1.8mm 2.2mm; background: var(--panel); border: .18mm solid var(--panel-edge); border-radius: 1.4mm; }
+.front .contact { color: var(--glass); }
+.front .contact .ic { color: var(--dim); }
+.front .qr {
+  position: absolute; right: 4.6mm; bottom: 4.6mm; width: 16mm; height: 16mm;
+  border: .25mm solid var(--amber); border-radius: 1.2mm;
+  box-shadow: 0 0 0 .6mm var(--halo-dark);
+  background: var(--void);
+}
+
+/* ---------- Back: AI, tech, IT (light) ---------- */
+.back { background: var(--paper); color: var(--ink); }
+.back .head { position: absolute; left: 5mm; top: 5mm; }
+.back .rule { width: 9mm; height: .4mm; background: var(--amber); margin: .6mm 0 2.4mm; }
+.back .name { font-weight: 600; font-size: 4.6mm; letter-spacing: -.01em; line-height: 1.1; }
+.back .claim { position: absolute; left: 5mm; top: 18.5mm; }
+.back .claim h1 { font-weight: 600; font-size: 6.4mm; letter-spacing: -.02em; line-height: 1.05; }
+.back .svc { list-style: none; display: flex; flex-wrap: wrap; gap: 1mm 3.2mm; font-size: 2.4mm; margin-top: 2mm; }
+.back .svc li { display: flex; align-items: center; gap: 1.2mm; }
+.back .svc .ic { width: 3mm; height: 3mm; stroke-width: 1.6; color: var(--amber-ink); }
+.back .panel { position: absolute; left: 4mm; bottom: 4mm; padding: 1.8mm 2.6mm 1.8mm 2.2mm; background: var(--panel-light); border: .18mm solid var(--panel-edge-light); border-radius: 1.4mm; }
+.back .contact { color: var(--ink); }
+.contact .num { font-variant-numeric: tabular-nums; }
+.back .contact .num { font-weight: 500; }
+.back .wa { width: 2.5mm; height: 2.5mm; fill: var(--wa); stroke: none; }
+.back .qr {
+  position: absolute; right: 4.6mm; bottom: 4.6mm; width: 16mm; height: 16mm;
+  background: #fff; border: .25mm solid var(--amber); border-radius: 1.2mm;
+  box-shadow: 0 0 0 .7mm var(--halo-light);
+}
