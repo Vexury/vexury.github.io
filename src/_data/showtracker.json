@@ -1006,8 +1006,8 @@
     "seasons": 1,
     "episodes": 8,
     "avgEpisodeMinutes": 53,
-    "rating": null,
-    "status": "watchlist"
+    "rating": 8,
+    "status": "watched"
   },
   {
     "id": "widows-bay",
