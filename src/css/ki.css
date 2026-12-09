@@ -464,7 +464,8 @@ section > h2 { font-size: clamp(2rem, 3.4vw, 3rem); margin-bottom: 2.75rem; max-
 .bridge { padding-block: 2rem 8rem; }
 .bridge p { font-size: clamp(1.3rem, 2vw, 1.75rem); line-height: 1.4; max-width: 40ch; }
 
-.about { padding-bottom: 7rem; }
+.about { padding-bottom: 7rem; display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 2.75rem; align-items: center; }
+.about-photo { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); background: var(--line-2); }
 .about h2 { font-size: 1.6rem; margin-bottom: 1.4rem; }
 .facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 2.5rem; }
 .facts li { display: flex; align-items: center; gap: 0.9rem; color: var(--ink-2); font-size: 1.05rem; }
@@ -542,6 +543,7 @@ section > h2 { font-size: clamp(2rem, 3.4vw, 3rem); margin-bottom: 2.75rem; max-
   .offer-steps .ico { grid-row: span 2; margin: 0; }
   .facts { grid-template-columns: 1fr; }
   .bridge, .about { padding-bottom: 5rem; }
+  .about { grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1.75rem; align-items: start; }
   .story-head { padding-top: 4rem; }
 }
 
@@ -558,4 +560,6 @@ section > h2 { font-size: clamp(2rem, 3.4vw, 3rem); margin-bottom: 2.75rem; max-
   .refs > ul > li:not(.refs-tools) > .ico { grid-row: span 2; }
   .refs li strong { grid-column: 2; font-size: 1.8rem; }
   .refs li > span:last-child, .logos { grid-column: 2; }
+  .about { grid-template-columns: 1fr; gap: 1.5rem; }
+  .about-photo { width: 8rem; }
 }
