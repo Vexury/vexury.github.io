@@ -1,0 +1,627 @@
+{
+  "branches": [
+    {
+      "id": "praxis",
+      "label": "Praxis",
+      "person": "Anna Berger",
+      "short": "Frau Berger",
+      "org": "Praxis am Stadtgarten",
+      "address": "a.berger@praxis-stadtgarten.de",
+      "mailCount": 41,
+      "inboxTitle": "41 neue Mails vor der Sprechstunde.",
+      "cats": [
+        {
+          "id": "t",
+          "name": "Termine",
+          "n": 14,
+          "hue": "a"
+        },
+        {
+          "id": "p",
+          "name": "Patienten",
+          "n": 12,
+          "hue": "b"
+        },
+        {
+          "id": "r",
+          "name": "Rechnungen",
+          "n": 7,
+          "hue": "c"
+        },
+        {
+          "id": "v",
+          "name": "Verwaltung",
+          "n": 8,
+          "hue": "d"
+        }
+      ],
+      "mails": [
+        {
+          "from": "Familie Hoffmann",
+          "time": "07:41",
+          "subject": "Termin am Donnerstag verschieben?",
+          "cat": "t"
+        },
+        {
+          "from": "Michael Schreiber",
+          "time": "07:38",
+          "subject": "Termin nächste Woche: muss ich etwas mitbringen?",
+          "cat": "p"
+        },
+        {
+          "from": "Praxisbedarf Nord",
+          "time": "07:33",
+          "subject": "Rechnung 4471",
+          "cat": "r"
+        },
+        {
+          "from": "Online-Terminbuchung",
+          "time": "07:29",
+          "subject": "Neue Anfrage: Erstuntersuchung",
+          "cat": "t"
+        },
+        {
+          "from": "Praxis Dr. Lang",
+          "time": "07:22",
+          "subject": "Überweisung und Befundbericht",
+          "cat": "p"
+        },
+        {
+          "from": "MedTech Service",
+          "time": "07:15",
+          "subject": "Wartung Röntgengerät: Terminvorschlag",
+          "cat": "v"
+        },
+        {
+          "from": "R. Albrecht",
+          "time": "07:09",
+          "subject": "Rezept für die Dauermedikation",
+          "cat": "p"
+        },
+        {
+          "from": "Kassenärztliche Vereinigung",
+          "time": "06:52",
+          "subject": "Rundschreiben Dezember",
+          "cat": "v"
+        }
+      ],
+      "docText": "Gegen Bestellung und Rahmenvertrag.",
+      "flagText": "Laut Vertrag ist der Versand frei, berechnet sind 14,90 €. Frau Berger entscheidet.",
+      "doc": {
+        "vendor": "Praxisbedarf Nord GmbH",
+        "nr": "Nr. 4471 · 25.11.2026",
+        "ref": "Abgeglichen mit Bestellung B-2026-118 und dem Rahmenvertrag",
+        "rows": [
+          {
+            "label": "Untersuchungshandschuhe Nitril, 10 Kartons",
+            "detail": "8,90 € je Karton laut Bestellung",
+            "amount": "89,00"
+          },
+          {
+            "label": "Flächendesinfektion 5 l, 4 Kanister",
+            "detail": "21,50 € je Kanister laut Bestellung",
+            "amount": "86,00"
+          },
+          {
+            "label": "Mundschutz Typ IIR, 6 Boxen",
+            "detail": "7,40 € je Box laut Bestellung",
+            "amount": "44,40"
+          },
+          {
+            "label": "Einmalunterlagen, 3 Rollen",
+            "detail": "12,80 € je Rolle laut Bestellung",
+            "amount": "38,40"
+          },
+          {
+            "label": "Versandkosten",
+            "detail": "frei ab 250 € laut Rahmenvertrag",
+            "amount": "14,90",
+            "flag": true
+          }
+        ],
+        "net": "272,70",
+        "vat": "51,81",
+        "total": "324,51 €",
+        "note": "Position 5 widerspricht dem Rahmenvertrag: Ab 250 € Bestellwert ist der Versand frei, bestellt wurden 257,80 €. Vorschlag: Gutschrift über 14,90 € netto anfragen und die Rechnung bis dahin nicht freigeben.",
+        "status": "Nicht freigegeben, wartet auf Frau Berger"
+      },
+      "askText": "Herr Schreiber fragt nach Termin und Unterlagen.",
+      "ask": {
+        "from": "Michael Schreiber",
+        "meta": "Patient, Anfrage per Mail",
+        "subject": "Termin nächste Woche: muss ich etwas mitbringen?",
+        "body": "Guten Tag, ich habe nächste Woche einen Termin bei Ihnen, weiß aber nicht mehr genau, wann. Muss ich etwas mitbringen? Viele Grüße, Michael Schreiber",
+        "sources": [
+          {
+            "name": "Terminkalender",
+            "detail": "Do, 10.12.2026, 9:30 Uhr, Kontrolle"
+          },
+          {
+            "name": "Praxis-Infoblatt",
+            "detail": "Versichertenkarte beim ersten Besuch im Quartal"
+          },
+          {
+            "name": "Kartei",
+            "detail": "Letzter Besuch am 08.09.2026"
+          }
+        ],
+        "greeting": "Guten Tag Herr Schreiber,",
+        "reply": [
+          "Ihr Termin ist am Donnerstag, 10. Dezember, um 9:30 Uhr. Weil es Ihr erster Besuch in diesem Quartal ist, bringen Sie bitte Ihre Versichertenkarte mit.",
+          "Wenn der Termin nicht passt, melden Sie sich gern, dann suchen wir einen neuen."
+        ],
+        "sign": "Viele Grüße\nAnna Berger",
+        "approved": "Freigegeben 12:04 · Anna Berger"
+      },
+      "stats": [
+        {
+          "label": "Mails sortiert",
+          "n": 41,
+          "detail": "alle mit Etikett, keine gelöscht"
+        },
+        {
+          "label": "Antwortentwürfe",
+          "n": 12,
+          "detail": "11 freigegeben, 1 offen"
+        },
+        {
+          "label": "Rechnungen geprüft",
+          "n": 6,
+          "detail": "1 Abweichung, 14,90 € netto"
+        },
+        {
+          "label": "Rückrufe vorbereitet",
+          "n": 5,
+          "detail": "jeweils mit Notiz zum Anliegen"
+        }
+      ],
+      "hours": [
+        11,
+        8,
+        5,
+        4,
+        3,
+        2,
+        3,
+        2,
+        2,
+        1
+      ],
+      "done": [
+        {
+          "t": "08:10",
+          "text": "Terminverschiebungen bestätigt"
+        },
+        {
+          "t": "12:04",
+          "text": "Antwort an Herrn Schreiber freigegeben"
+        },
+        {
+          "t": "14:00",
+          "text": "Teambesprechung"
+        },
+        {
+          "t": "15:30",
+          "text": "Fünf Rückrufe erledigt"
+        }
+      ],
+      "open": [
+        "Gutschrift von Praxisbedarf Nord abwarten",
+        "Wartungstermin für das Röntgengerät bestätigen",
+        "Rundschreiben der KV durchsehen"
+      ]
+    },
+    {
+      "id": "buero",
+      "label": "Büro",
+      "person": "Thomas Wagner",
+      "short": "Herr Wagner",
+      "org": "Planungsbüro Wagner & Partner",
+      "address": "t.wagner@wagner-planung.de",
+      "mailCount": 37,
+      "inboxTitle": "37 neue Mails vor dem ersten Termin.",
+      "cats": [
+        {
+          "id": "pr",
+          "name": "Projekte",
+          "n": 13,
+          "hue": "a"
+        },
+        {
+          "id": "r",
+          "name": "Rechnungen",
+          "n": 8,
+          "hue": "c"
+        },
+        {
+          "id": "t",
+          "name": "Termine",
+          "n": 9,
+          "hue": "b"
+        },
+        {
+          "id": "b",
+          "name": "Behörden",
+          "n": 7,
+          "hue": "d"
+        }
+      ],
+      "mails": [
+        {
+          "from": "Claudia Brandt",
+          "time": "07:44",
+          "subject": "Wann geht der Bauantrag raus?",
+          "cat": "pr"
+        },
+        {
+          "from": "Vermessung Roth",
+          "time": "07:39",
+          "subject": "Rechnung R-2026-093",
+          "cat": "r"
+        },
+        {
+          "from": "Bauamt Oststadt",
+          "time": "07:31",
+          "subject": "Nachforderung Unterlagen, Az. 63-2026-118",
+          "cat": "b"
+        },
+        {
+          "from": "Architektur Kern",
+          "time": "07:26",
+          "subject": "Abstimmung Grundrisse KW 49",
+          "cat": "t"
+        },
+        {
+          "from": "Statik Fischer",
+          "time": "07:18",
+          "subject": "Statik Kita Oststadt, Revision 3",
+          "cat": "pr"
+        },
+        {
+          "from": "Stadtwerke",
+          "time": "07:10",
+          "subject": "Abschlagsrechnung Büro",
+          "cat": "r"
+        },
+        {
+          "from": "Gemeinde Waldbach",
+          "time": "07:02",
+          "subject": "Anfrage Umbau Rathausplatz",
+          "cat": "pr"
+        },
+        {
+          "from": "Brandschutzbüro Mayer",
+          "time": "06:55",
+          "subject": "Nachweis kommt bis 04.12.",
+          "cat": "t"
+        }
+      ],
+      "docText": "Gegen das Angebot im Projektordner.",
+      "flagText": "Angeboten waren zwei Tage, berechnet sind drei. Herr Wagner entscheidet.",
+      "doc": {
+        "vendor": "Vermessungsbüro Roth",
+        "nr": "Nr. R-2026-093 · 21.11.2026",
+        "ref": "Abgeglichen mit Angebot A-311 vom 02.10.2026 · Neubau Kita Oststadt",
+        "rows": [
+          {
+            "label": "Bestandsaufmessung Gelände",
+            "detail": "Pauschale laut Angebot",
+            "amount": "1.450,00"
+          },
+          {
+            "label": "Außendienst Messtrupp, 3 Tage",
+            "detail": "2 Tage à 680,00 € laut Angebot",
+            "amount": "2.040,00",
+            "flag": true
+          },
+          {
+            "label": "Auswertung und Lageplan",
+            "detail": "laut Angebot",
+            "amount": "920,00"
+          },
+          {
+            "label": "Fahrtkosten",
+            "detail": "Pauschale laut Angebot",
+            "amount": "120,00"
+          }
+        ],
+        "net": "4.530,00",
+        "vat": "860,70",
+        "total": "5.390,70 €",
+        "note": "Position 2 weicht vom Angebot ab: angeboten sind zwei Tage Außendienst, berechnet drei. Differenz 680,00 € netto. Ein Nachtrag liegt im Projektordner nicht vor. Vorschlag: bei Herrn Roth nachfragen, ob ein dritter Tag abgesprochen war.",
+        "status": "Nicht freigegeben, wartet auf Herrn Wagner"
+      },
+      "askText": "Frau Brandt fragt nach dem Bauantrag.",
+      "ask": {
+        "from": "Claudia Brandt",
+        "meta": "Bauherrin, Neubau Einfamilienhaus",
+        "subject": "Wann geht der Bauantrag raus?",
+        "body": "Hallo Herr Wagner, wir hatten besprochen, dass der Bauantrag bald eingereicht wird. Gibt es dafür schon einen Termin? Viele Grüße, Claudia Brandt",
+        "sources": [
+          {
+            "name": "Projektplan",
+            "detail": "Einreichung Bauantrag in KW 50"
+          },
+          {
+            "name": "Protokoll 19.11.2026",
+            "detail": "Statik liegt vor, Brandschutznachweis fehlt"
+          },
+          {
+            "name": "Mail Brandschutzbüro",
+            "detail": "Nachweis kommt bis 04.12."
+          }
+        ],
+        "greeting": "Hallo Frau Brandt,",
+        "reply": [
+          "der Bauantrag ist für die Woche ab dem 7. Dezember geplant. Die Statik liegt schon vor, es fehlt nur noch der Brandschutznachweis. Den liefert das Fachbüro bis zum 4. Dezember.",
+          "Sobald der Antrag eingereicht ist, schicke ich Ihnen die Eingangsbestätigung."
+        ],
+        "sign": "Viele Grüße\nThomas Wagner",
+        "approved": "Freigegeben 12:04 · Thomas Wagner"
+      },
+      "stats": [
+        {
+          "label": "Mails sortiert",
+          "n": 37,
+          "detail": "alle mit Etikett, keine gelöscht"
+        },
+        {
+          "label": "Antwortentwürfe",
+          "n": 9,
+          "detail": "8 freigegeben, 1 offen"
+        },
+        {
+          "label": "Rechnungen geprüft",
+          "n": 8,
+          "detail": "1 Abweichung, 680,00 € netto"
+        },
+        {
+          "label": "Termine vorbereitet",
+          "n": 4,
+          "detail": "mit Unterlagen aus dem Projektordner"
+        }
+      ],
+      "hours": [
+        9,
+        7,
+        5,
+        4,
+        3,
+        2,
+        3,
+        2,
+        1,
+        1
+      ],
+      "done": [
+        {
+          "t": "08:30",
+          "text": "Projektanfragen im Team verteilt"
+        },
+        {
+          "t": "12:04",
+          "text": "Antwort an Frau Brandt freigegeben"
+        },
+        {
+          "t": "14:00",
+          "text": "Baustellentermin Kita Oststadt"
+        },
+        {
+          "t": "16:00",
+          "text": "Angebot Umbau Rathausplatz fertig"
+        }
+      ],
+      "open": [
+        "Rückfrage an Vermessung Roth",
+        "Brandschutznachweis bis 04.12. nachhalten",
+        "Termin mit dem Bauamt bestätigen"
+      ]
+    },
+    {
+      "id": "handwerk",
+      "label": "Handwerk",
+      "person": "Elif Yilmaz",
+      "short": "Frau Yilmaz",
+      "org": "Elektro Lorenz GmbH",
+      "address": "e.yilmaz@elektro-lorenz.de",
+      "mailCount": 33,
+      "inboxTitle": "33 neue Mails, bevor die Monteure losfahren.",
+      "cats": [
+        {
+          "id": "a",
+          "name": "Anfragen",
+          "n": 11,
+          "hue": "a"
+        },
+        {
+          "id": "l",
+          "name": "Lieferanten",
+          "n": 7,
+          "hue": "d"
+        },
+        {
+          "id": "e",
+          "name": "Einsätze",
+          "n": 9,
+          "hue": "b"
+        },
+        {
+          "id": "r",
+          "name": "Rechnungen",
+          "n": 6,
+          "hue": "c"
+        }
+      ],
+      "mails": [
+        {
+          "from": "S. Neumann",
+          "time": "07:43",
+          "subject": "Wann kommen Sie, und bleibt es beim Preis?",
+          "cat": "e"
+        },
+        {
+          "from": "Elektrogroßhandel Süd",
+          "time": "07:37",
+          "subject": "Rechnung 88213",
+          "cat": "r"
+        },
+        {
+          "from": "Bauträger Weber",
+          "time": "07:30",
+          "subject": "Angebot Neubau, sechs Wohnungen",
+          "cat": "a"
+        },
+        {
+          "from": "Monteur Kaya",
+          "time": "07:24",
+          "subject": "Baustelle Hauptstraße: Material fehlt",
+          "cat": "e"
+        },
+        {
+          "from": "Netzbetreiber",
+          "time": "07:16",
+          "subject": "Zählertausch: Terminvorschlag",
+          "cat": "e"
+        },
+        {
+          "from": "Ladetechnik Vertrieb",
+          "time": "07:08",
+          "subject": "Lieferverzug Wallbox 11 kW",
+          "cat": "l"
+        },
+        {
+          "from": "Familie Ortmann",
+          "time": "07:01",
+          "subject": "Steckdosen in der Garage, Angebot?",
+          "cat": "a"
+        },
+        {
+          "from": "Großhandel Nord",
+          "time": "06:50",
+          "subject": "Preisliste 2027",
+          "cat": "l"
+        }
+      ],
+      "docText": "Gegen Bestellung und Lieferschein.",
+      "flagText": "Geliefert wurden 50 m Kabel, berechnet sind 100 m. Frau Yilmaz entscheidet.",
+      "doc": {
+        "vendor": "Elektrogroßhandel Süd",
+        "nr": "Nr. 88213 · 27.11.2026",
+        "ref": "Abgeglichen mit Bestellung 2026-0412 und Lieferschein · Baustelle Hauptstraße 8",
+        "rows": [
+          {
+            "label": "NYM-J 5×2,5 mm², 100 m",
+            "detail": "50 m bestellt und geliefert, 2,10 €/m",
+            "amount": "210,00",
+            "flag": true
+          },
+          {
+            "label": "Wallbox 11 kW, 1 Stück",
+            "detail": "laut Bestellung",
+            "amount": "689,00"
+          },
+          {
+            "label": "FI/LS-Schalter Typ A, 2 Stück",
+            "detail": "48,50 € je Stück laut Bestellung",
+            "amount": "97,00"
+          },
+          {
+            "label": "Installationsmaterial",
+            "detail": "laut Bestellung",
+            "amount": "42,30"
+          }
+        ],
+        "net": "1.038,30",
+        "vat": "197,28",
+        "total": "1.235,58 €",
+        "note": "Position 1 weicht ab: bestellt sind 50 m Kabel, auch der Lieferschein nennt 50 m, berechnet sind 100 m. Differenz 105,00 € netto. Vorschlag: Rechnungskorrektur beim Großhandel anfordern.",
+        "status": "Nicht freigegeben, wartet auf Frau Yilmaz"
+      },
+      "askText": "Frau Neumann fragt nach Termin und Preis.",
+      "ask": {
+        "from": "S. Neumann",
+        "meta": "Kundin, Wallbox-Installation",
+        "subject": "Wann kommen Sie, und bleibt es beim Preis?",
+        "body": "Hallo, wir haben Ihr Angebot für die Wallbox angenommen. Wann kommen Ihre Leute, und bleibt es bei dem Preis aus dem Angebot? Gruß, S. Neumann",
+        "sources": [
+          {
+            "name": "Einsatzplan",
+            "detail": "Mi, 09.12.2026, ab 8 Uhr, Monteur Kaya"
+          },
+          {
+            "name": "Angebot A-2026-217",
+            "detail": "1.890,00 € brutto, Festpreis"
+          },
+          {
+            "name": "Auftragsbestätigung",
+            "detail": "vom 24.11.2026, ohne Änderungen"
+          }
+        ],
+        "greeting": "Hallo Frau Neumann,",
+        "reply": [
+          "unser Monteur Herr Kaya kommt am Mittwoch, 9. Dezember, ab 8 Uhr. Es bleibt beim Festpreis aus dem Angebot, 1.890,00 € brutto.",
+          "Bitte sorgen Sie dafür, dass der Zählerschrank an dem Tag zugänglich ist."
+        ],
+        "sign": "Viele Grüße\nElif Yilmaz",
+        "approved": "Freigegeben 12:04 · Elif Yilmaz"
+      },
+      "stats": [
+        {
+          "label": "Mails sortiert",
+          "n": 33,
+          "detail": "alle mit Etikett, keine gelöscht"
+        },
+        {
+          "label": "Antwortentwürfe",
+          "n": 10,
+          "detail": "9 freigegeben, 1 offen"
+        },
+        {
+          "label": "Rechnungen geprüft",
+          "n": 9,
+          "detail": "1 Abweichung, 105,00 € netto"
+        },
+        {
+          "label": "Einsätze geplant",
+          "n": 6,
+          "detail": "Monteure nach Freigabe informiert"
+        }
+      ],
+      "hours": [
+        8,
+        6,
+        4,
+        4,
+        3,
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "done": [
+        {
+          "t": "07:50",
+          "text": "Einsatzplan für morgen geprüft"
+        },
+        {
+          "t": "12:04",
+          "text": "Antwort an Familie Neumann freigegeben"
+        },
+        {
+          "t": "13:30",
+          "text": "Material für die Hauptstraße bestellt"
+        },
+        {
+          "t": "15:00",
+          "text": "Drei Angebote verschickt"
+        }
+      ],
+      "open": [
+        "Rechnungskorrektur vom Großhandel abwarten",
+        "Zählertausch mit dem Netzbetreiber abstimmen",
+        "Rückruf Bauträger Weber"
+      ]
+    }
+  ]
+}
