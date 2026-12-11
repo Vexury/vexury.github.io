@@ -906,6 +906,10 @@ pre code {
   font-weight: 400;
 }
 
+a.l-role {
+  align-self: flex-start;
+}
+
 .l-meta {
   font-family: var(--font-mono);
   font-size: 0.84rem;
