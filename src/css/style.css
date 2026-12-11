@@ -385,6 +385,8 @@ html[data-paper] .site-header {
   gap: 0.55em;
   padding: 0.34rem 0.85rem 0.36rem;
   border: none;
+  justify-content: center;
+  min-width: 7.75rem;
   border-radius: 999px;
   background: var(--side-light);
   color: var(--side-light-ink);
@@ -415,6 +417,16 @@ html[data-paper] .site-header {
   outline-offset: 3px;
 }
 
+/* Last item of the nav, at the right edge, the same spot as the chip on /ai/:
+   after switching sides the way back sits under the pointer. */
+.site-nav > .nav-links {
+  margin-left: auto;
+}
+
+.site-nav > .side-chip {
+  margin-left: 0.5rem;
+}
+
 .side-veil {
   position: fixed;
   inset: 0;
@@ -440,7 +452,9 @@ html[data-paper] .side-chip {
 }
 
 @media (hover: hover) and (min-width: 641px) and (max-width: 760px) {
+  .site-nav { gap: 0.75rem; }
   .nav-links { gap: 0.75rem; }
+  .side-chip { min-width: 0; }
   .side-chip span { display: none; }
 }
 
@@ -449,7 +463,7 @@ html[data-paper] .side-chip {
 @media (hover: none) and (min-width: 641px) and (max-width: 1100px) {
   .site-header { position: absolute; }
   .site-nav { flex-wrap: wrap; row-gap: 0.7rem; }
-  .nav-links { flex-basis: 100%; }
+  .nav-links { flex-basis: 100%; order: 1; }
   body .site-main { padding-top: 13.5rem; }
 }
 
@@ -2724,6 +2738,17 @@ html[data-paper] .cvp-tagline { font-size: 0.85rem; font-weight: 400; color: var
   .nav-links {
     flex-wrap: wrap;
     gap: 0.6rem 0.9rem;
+  }
+
+  /* Wordmark and chip share the first row, the links take the second. */
+  .site-nav > .nav-links {
+    order: 1;
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+
+  .site-nav > .side-chip {
+    margin-left: auto;
   }
 
   .nav-link {

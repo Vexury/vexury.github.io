@@ -56,7 +56,6 @@ permalink: /ai/
 
   <header class="k-head">
     <a class="k-name" href="#top">Moritz Grauer <span>KI für Ihren Betrieb</span></a>
-    <a class="side-chip" href="/" hreflang="en" data-side-switch>Portfolio <span lang="en">EN</span></a>
     <div class="k-head-switch switch" role="group" aria-label="Beispielbetrieb">
       {%- for b in ki.branches %}
       <button type="button" data-set-branch="{{ b.id }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"><svg aria-hidden="true"><use href="#{% case b.id %}{% when "praxis" %}i-steth{% when "buero" %}i-briefcase{% else %}i-wrench{% endcase %}"/></svg>{{ b.label }}</button>
@@ -66,6 +65,7 @@ permalink: /ai/
       <a class="k-tel" href="tel:+4915233968167"><svg aria-hidden="true"><use href="#i-phone"/></svg>0152 33968167</a>
       <a class="k-wa" href="https://wa.me/4915233968167" aria-label="WhatsApp"><svg class="wa" aria-hidden="true"><use href="#l-whatsapp"/></svg></a>
       <a class="btn btn-primary btn-sm" href="mailto:vexury.dev@gmail.com?subject=Erstgespr%C3%A4ch%20KI">Erstgespräch</a>
+      <a class="side-chip" href="/" hreflang="en" data-side-switch>Portfolio <span lang="en">EN</span></a>
     </nav>
   </header>
 
