@@ -56,6 +56,10 @@
   --amber: #FFA833;
   --amber-glow: rgba(255, 168, 51, 0.35);
   --scrollbar: #2a3546;
+  --side-light: #F4F6F7;
+  --side-light-hi: #FFFFFF;
+  --side-light-ink: #15191E;
+  --side-light-ink-2: #47515B;
 
   --font-ui: 'Jost', system-ui, sans-serif;
   --font-mono: 'Inconsolata', monospace;
@@ -370,6 +374,74 @@ html[data-paper] .site-header {
 .nav-icon-btn:hover {
   color: var(--text);
   background: none;
+}
+
+/* The door to /ai/: a small swatch of that page's light world inside the dark
+   nav, in its type and colours. Clicking it fades the page into that light
+   before leaving (side-switch.js), the veil below. */
+.side-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.55em;
+  padding: 0.34rem 0.85rem 0.36rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--side-light);
+  color: var(--side-light-ink);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 18px rgba(244, 246, 247, 0.08);
+  transition: background-color 0.2s, box-shadow 0.2s, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.side-chip span {
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--side-light-ink-2);
+}
+
+.side-chip:hover {
+  color: var(--side-light-ink);
+  background: var(--side-light-hi);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(244, 246, 247, 0.14);
+  transform: translateY(-1px);
+}
+
+.side-chip:focus-visible {
+  outline-offset: 3px;
+}
+
+.side-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--side-light);
+  opacity: 0;
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.side-veil.is-on {
+  opacity: 1;
+}
+
+html[data-paper] .side-chip {
+  display: none;
+}
+
+/* Small windows: the chip needs the room of the icon row, whose links the
+   footer repeats on every page. */
+@media (hover: hover) and (min-width: 641px) and (max-width: 1000px) {
+  .nav-icons { display: none; }
+  .nav-links { gap: 1.1rem; }
+}
+
+@media (hover: hover) and (min-width: 641px) and (max-width: 760px) {
+  .nav-links { gap: 0.75rem; }
+  .side-chip span { display: none; }
 }
 
 /* Touch tablets: the sub-link row makes the header three lines tall, so it

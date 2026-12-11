@@ -3,6 +3,8 @@
 // Scrolling glides the camera forward over the grid. Without WebGL2 the CSS
 // gradient on body stays as the background.
 
+import "./side-switch.js";
+
 const FOG_DENSITY = 0.032;
 const VOID = srgbToLinear([0x07, 0x0b, 0x12]);
 const HAZE = srgbToLinear([0x16, 0x20, 0x2e]);

@@ -1,6 +1,7 @@
 // Home page: projects as lit monoliths in a fogged void. Scroll glides the
 // camera from station to station; the HTML stays the source of every fact.
 
+import "./side-switch.js";
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Color, Vector3, Vector2, Group,
   PlaneGeometry, BoxGeometry, EdgesGeometry, BufferGeometry, Float32BufferAttribute,
