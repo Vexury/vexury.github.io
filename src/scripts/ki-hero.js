@@ -50,7 +50,7 @@ void main() {
   float core = exp(-dc * dc / (2.0 * pow(240.0 * uDpr, 2.0)));
   float r = uDpr * (0.75 + 0.55 * wave + 1.4 * lens);
   float dotMask = smoothstep(r + 0.8 * uDpr, r - 0.4 * uDpr, length(g));
-  vec3 c = mix(vec3(0.985, 0.988, 0.99), BG, p.y / uRes.y < 0.5 ? 1.0 : 0.6);
+  vec3 c = mix(vec3(0.985, 0.988, 0.99), BG, mix(1.0, 0.6, smoothstep(0.0, 1.0, p.y / uRes.y)));
   c = mix(c, vec3(1.0, 0.9, 0.76), core * 0.55);
   vec3 dotC = mix(INK, AMBER * 0.9, clamp(core * 1.2 + lens * 0.6, 0.0, 1.0));
   c = mix(c, dotC, dotMask * (0.085 + 0.17 * lens + 0.3 * core) * (1.0 - 0.7 * core));
