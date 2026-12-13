@@ -992,8 +992,8 @@
     "seasons": 1,
     "episodes": 9,
     "avgEpisodeMinutes": 50,
-    "rating": null,
-    "status": "watchlist"
+    "rating": 6,
+    "status": "watched"
   },
   {
     "id": "carrie-2026",
