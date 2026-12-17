@@ -59,7 +59,7 @@ export function createIndex(root, { onSelect }) {
       placed = false;
       return;
     }
-    const to = { y: current.offsetTop, height: current.offsetHeight, autoAlpha: 1 };
+    const to = { x: current.offsetLeft, y: current.offsetTop, width: current.offsetWidth, height: current.offsetHeight, autoAlpha: 1 };
     if (animate && placed && !reduced()) gsap.to(mark, { ...to, duration: 0.3, ease: "power2.out", overwrite: true });
     else gsap.set(mark, to);
     placed = true;

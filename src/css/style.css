@@ -3766,7 +3766,6 @@ body.openings .site-footer { max-width: 1100px; margin-inline: auto; }
   position: absolute;
   top: 0;
   left: 0;
-  right: 0;
   border: 1px solid var(--amber);
   border-radius: 6px;
   box-shadow: var(--op-halo);
@@ -3793,6 +3792,7 @@ body.openings .site-footer { max-width: 1100px; margin-inline: auto; }
 .op-row:hover,
 .op-row.is-selected { color: var(--core); }
 .op-row-name { flex: 1; min-width: 0; }
+.op-row-short { display: none; }
 .op-side {
   font-size: 0.66rem;
   font-weight: 500;
@@ -4408,7 +4408,21 @@ body.openings .site-footer { max-width: 1100px; margin-inline: auto; }
   .op-tree-list li { padding-left: calc(var(--depth) * 0.7rem + 0.8rem); }
   .op-tree-list li::before { left: calc(var(--depth) * 0.7rem); }
   .op-tree-row { min-height: 1.9rem; padding-block: 0.2rem; }
-  .op-row { padding-block: 0.4rem; }
+  /* The index turns into a wrap of short tiles so the tree keeps its room. */
+  .op-rows { flex-direction: row; flex-wrap: wrap; gap: 0.35rem; }
+  .op-row {
+    width: auto;
+    gap: 0.4rem;
+    padding: 0.3rem 0.55rem;
+    border: 1px solid var(--hair);
+    border-radius: 6px;
+    font-size: 0.82rem;
+  }
+  .op-row[data-draft] { border-style: dashed; }
+  .op-row-name,
+  .op-draft { display: none; }
+  .op-row-short { display: inline; }
+  .op-side { font-size: 0.6rem; }
   .op-controls { justify-content: center; }
   .op-credit { display: none; }
 }

@@ -55,8 +55,9 @@ bodyClass: openings
       <div class="op-rows">
         <span class="op-rows-mark" aria-hidden="true"></span>
         {%- for o in openings %}
-        <button class="op-row" type="button" data-slug="{{ o.slug }}" data-group="{{ o.group }}" aria-pressed="false">
+        <button class="op-row" type="button" data-slug="{{ o.slug }}" data-group="{{ o.group }}"{% if o.status == "draft" %} data-draft{% endif %} aria-label="{{ o.opening | escape }}{% if o.status == "draft" %} (draft){% endif %}, {% if o.side == "white" %}White{% else %}Black{% endif %}" aria-pressed="false">
           <span class="op-row-name">{{ o.opening | escape }}</span>
+          <span class="op-row-short">{{ o.opening | remove: " Defense" | remove: " Game" | escape }}</span>
           {%- if o.status == "draft" %}<span class="op-draft">draft</span>{% endif %}
           <span class="op-side" title="{% if o.side == 'white' %}White{% else %}Black{% endif %}">{% if o.side == "white" %}W{% else %}B{% endif %}</span>
         </button>
