@@ -195,7 +195,9 @@ export function createTreeView(pane, { onGo }) {
   function placeMark(row, animate) {
     const slow = animate && markPlaced && !reduced();
     if (!row) {
-      gsap.set(mark, { autoAlpha: 0 });
+      // A hidden mark still counts as overflow, so park it at the top or it
+      // keeps a shorter list scrollable past its end.
+      gsap.set(mark, { autoAlpha: 0, x: 0, y: 0, width: 0, height: 0 });
       markPlaced = false;
       return;
     }
@@ -489,6 +491,7 @@ export function createTreeView(pane, { onGo }) {
         if (reduced()) {
           setHead(opening);
           amberPrev = new Set();
+          body.scrollTop = 0;
           draw(false);
           return;
         }
@@ -499,6 +502,7 @@ export function createTreeView(pane, { onGo }) {
             waiting = false;
             setHead(args.opening);
             amberPrev = new Set();
+            body.scrollTop = 0;
             draw(false);
           })
           .to(targets, { autoAlpha: 1, duration: 0.2, ease: "power1.out" });
