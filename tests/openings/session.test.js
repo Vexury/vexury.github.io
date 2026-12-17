@@ -159,3 +159,30 @@ test("no match keeps selection", () => {
   s.play("a3");
   assert.strictEqual(s.selected, "italian");
 });
+
+test("reset clears the manual flip", () => {
+  const s = new Session(make(), "sicilian");
+  s.flip();
+  assert.strictEqual(s.orientation, "white");
+  s.reset();
+  assert.strictEqual(s.orientation, "black");
+  assert.strictEqual(s.userFlipped, false);
+  playAll(s, ["e4", "e5", "f4"]);
+  assert.strictEqual(s.selected, "kings");
+  assert.strictEqual(s.orientation, "white");
+});
+
+test("tie without selected match picks first in index order", () => {
+  const s = new Session(make(), "caro");
+  playAll(s, ["e4", "e5"]);
+  assert.strictEqual(s.selected, "italian");
+});
+
+test("off-tree explanation is inherited", () => {
+  const s = new Session(make(), "sicilian");
+  playAll(s, ["e4", "c5", "a3"]);
+  const v = s.view();
+  assert.strictEqual(v.node, null);
+  assert.strictEqual(v.explain.node.id, "e4 c5");
+  assert.strictEqual(v.explain.inherited, true);
+});

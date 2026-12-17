@@ -121,6 +121,8 @@ class Session {
 
   reset() {
     this.cursor = 0;
+    this.orientation = this.openings[this.selectedIndex].side;
+    this.userFlipped = false;
   }
 
   goTo(nodeId) {
