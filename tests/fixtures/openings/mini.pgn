@@ -1,0 +1,8 @@
+[Opening "Test Defense"]
+[Side "Black"]
+[Group "e4"]
+[Order "1"]
+[Summary "a; b"]
+[Status "draft"]
+
+1. e4 c5 2. Nf3 { Name: Open. } (2. c3 { Name: Alapin. Note: push d4. }) 2... d6 *

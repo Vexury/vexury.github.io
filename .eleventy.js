@@ -119,6 +119,10 @@ module.exports = function(eleventyConfig) {
       (b.releaseYear - a.releaseYear) || (b.releaseMonth - a.releaseMonth));
   });
 
+  eleventyConfig.addFilter("jsonScript", function(value) {
+    return JSON.stringify(value).replace(/</g, "\\u003c");
+  });
+
   eleventyConfig.addFilter("absoluteUrl", function(url, base) {
     if (!url) return "";
     if (/^https?:\/\//.test(url)) return url;
