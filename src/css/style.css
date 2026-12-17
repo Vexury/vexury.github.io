@@ -3656,8 +3656,9 @@ a.lab-sys-btn:hover .lab-thumb { filter: saturate(1) brightness(0.95); }
 
 /* ─── Openings ───────────────────────────────────────────────────────────── */
 
-/* /openings/: the index, the board and the name panel on top, the selected
-   opening's move tree full width underneath. Without JS the page shows every
+/* /openings/: on a desktop window one screen (see "One screen" below); in
+   between, index, board and name panel on top and the selected opening's move
+   tree full width underneath. Without JS the page shows every
    opening as an indented text list; src/scripts/openings.js swaps it for the
    desk. */
 body.openings .site-wrapper { max-width: 1440px; }
@@ -3991,6 +3992,23 @@ body.openings .site-footer { max-width: 1100px; margin-inline: auto; }
   color: var(--amber);
   box-shadow: inset 0 0 0 1px var(--amber);
 }
+.op-summary {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--glass);
+}
+.op-summary li { padding-left: 1rem; position: relative; }
+.op-summary li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 0.4rem;
+  border-top: 1px solid var(--amber);
+}
 .op-explain {
   margin-top: 1.1rem;
   padding-top: 1rem;
@@ -4207,6 +4225,18 @@ body.openings .site-footer { max-width: 1100px; margin-inline: auto; }
   transition: color 0.2s, border-color 0.2s;
 }
 .op-tree-row .op-mono { font-size: 0.9rem; }
+.op-tree-body { position: relative; }
+.op-tree-mark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 1px solid var(--amber);
+  border-radius: 6px;
+  box-shadow: var(--op-halo);
+  pointer-events: none;
+  visibility: hidden;
+}
+.op-tree-list .op-tree-row.is-current { border-color: transparent; box-shadow: none; }
 .is-path > .op-tree-row { color: var(--core); }
 .op-tree-row.is-current {
   border-color: var(--amber);
@@ -4287,6 +4317,100 @@ body.openings .site-footer { max-width: 1100px; margin-inline: auto; }
   font-size: 0.78rem;
   font-weight: 300;
   color: var(--dim);
+}
+
+/* ── One screen ──
+   On a desktop window the page fits the viewport: index and tree on the left,
+   the board in the middle at the largest square the height allows, name and
+   explanations on the right. Columns scroll inside themselves, the page does
+   not. The footer shrinks to its legal line. */
+@media (min-width: 1140px) and (min-height: 600px) {
+  body.openings { --op-top: 4.6rem; --op-foot: 2.2rem; padding: 0 clamp(1.25rem, 2.5vw, 2.5rem); }
+  body.openings .site-wrapper { max-width: none; }
+  body.openings .site-main { padding-top: var(--op-top); margin-bottom: 0; }
+  body.openings .site-footer {
+    max-width: none;
+    height: var(--op-foot);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-top: 0;
+  }
+  body.openings .footer-logo,
+  body.openings .footer-icon-links { display: none; }
+  body.openings .footer-legal { font-size: 0.72rem; }
+
+  .op-page {
+    --op-gap: 1.25rem;
+    --op-head-h: 2.4rem;
+    --op-ctrl-h: 3.25rem;
+    --op-h: calc(100dvh - var(--op-top) - var(--op-foot));
+    --op-side-l: 260px;
+    --op-side-r: 320px;
+    --bs: min(
+      calc(var(--op-h) - var(--op-head-h) - var(--op-ctrl-h) - 0.75rem),
+      calc(100vw - 2 * clamp(1.25rem, 2.5vw, 2.5rem) - var(--op-side-l) - var(--op-side-r) - 2 * var(--op-gap))
+    );
+    height: var(--op-h);
+    display: flex;
+    flex-direction: column;
+  }
+  .op-head {
+    height: var(--op-head-h);
+    margin: 0;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 1.25rem;
+    overflow: hidden;
+  }
+  .op-head h1 { font-size: 1.35rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 400; }
+  .op-head p { font-size: 0.85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--dim); }
+
+  .op-desk {
+    flex: 1;
+    min-height: 0;
+    grid-template-columns: minmax(var(--op-side-l), 400px) var(--bs) minmax(var(--op-side-r), 480px);
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas:
+      "index board name"
+      "tree  board name";
+    justify-content: center;
+    align-items: stretch;
+    gap: 0.9rem var(--op-gap);
+  }
+  .op-index { grid-area: index; }
+  .op-board-col { grid-area: board; align-self: start; }
+  .op-name {
+    grid-area: name;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar) transparent;
+  }
+  .op-tree {
+    grid-area: tree;
+    grid-column: auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .op-tree-body {
+    flex: 1;
+    min-height: 0;
+    margin-inline: calc(var(--op-pad) * -1);
+    padding-inline: var(--op-pad);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar) transparent;
+  }
+  .op-tree-summary { display: none; }
+  .op-tree-list li { padding-left: calc(var(--depth) * 0.7rem + 0.8rem); }
+  .op-tree-list li::before { left: calc(var(--depth) * 0.7rem); }
+  .op-tree-row { min-height: 1.9rem; padding-block: 0.2rem; }
+  .op-row { padding-block: 0.4rem; }
+  .op-controls { justify-content: center; }
+  .op-credit { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -15,7 +15,8 @@ const OFF = "\u0000off";
 const NOTE_MAX = 320;
 
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const phone = window.matchMedia("(max-width: 640px)");
+// Phones and the one-screen desk show the tree as an indented list.
+const listMode = window.matchMedia("(max-width: 640px), (min-width: 1140px) and (min-height: 600px)");
 
 function el(tag, attrs, parent) {
   const e = document.createElementNS(NS, tag);
@@ -76,6 +77,8 @@ export function createTreeView(pane, { onGo }) {
   const shown = new Map();
   let amberPrev = new Set();
   let moveTween = null;
+  let mark = null;
+  let markPlaced = false;
 
   toggle.addEventListener("click", () => {
     expandAll = !expandAll;
@@ -85,7 +88,7 @@ export function createTreeView(pane, { onGo }) {
     if (args) draw(true);
   });
 
-  phone.addEventListener("change", () => {
+  listMode.addEventListener("change", () => {
     if (args) draw(false);
   });
 
@@ -120,7 +123,7 @@ export function createTreeView(pane, { onGo }) {
   }
 
   function draw(animate) {
-    const wantMode = phone.matches ? "list" : "svg";
+    const wantMode = listMode.matches ? "list" : "svg";
     if (wantMode !== mode) {
       mode = wantMode;
       body.textContent = "";
@@ -128,14 +131,16 @@ export function createTreeView(pane, { onGo }) {
       shown.clear();
       amberPrev = new Set();
       svg = null;
+      mark = null;
+      markPlaced = false;
       animate = false;
     }
-    if (mode === "list") drawList();
+    if (mode === "list") drawList(animate);
     else drawSvg(animate);
   }
 
   // ── Phone: indented list of the visible boxes ──
-  function drawList() {
+  function drawList(animate) {
     const { layout, here, inlineTag } = inputs();
     const kids = new Map(layout.boxes.map((b) => [b.id, []]));
     const roots = [];
@@ -176,6 +181,37 @@ export function createTreeView(pane, { onGo }) {
     roots.forEach(add);
     body.textContent = "";
     body.appendChild(ul);
+    if (!mark) {
+      mark = document.createElement("span");
+      mark.className = "op-tree-mark";
+      mark.setAttribute("aria-hidden", "true");
+    }
+    body.appendChild(mark);
+    placeMark(ul.querySelector(".op-tree-row.is-current") || ul.querySelector(".is-off .op-tag"), animate);
+  }
+
+  // One amber frame glides from row to row; the list column scrolls the
+  // current row into view inside itself.
+  function placeMark(row, animate) {
+    const slow = animate && markPlaced && !reduced();
+    if (!row) {
+      gsap.set(mark, { autoAlpha: 0 });
+      markPlaced = false;
+      return;
+    }
+    const r = row.getBoundingClientRect();
+    const o = body.getBoundingClientRect();
+    const top = r.top - o.top + body.scrollTop;
+    const to = { x: r.left - o.left, y: top, width: r.width, height: r.height, autoAlpha: 1 };
+    if (slow) gsap.to(mark, { ...to, duration: 0.32, ease: "power2.out", overwrite: true });
+    else gsap.set(mark, to);
+    markPlaced = true;
+    const view = body.clientHeight;
+    if (body.scrollHeight <= view) return;
+    const at = body.scrollTop;
+    if (top >= at + 24 && top + r.height <= at + view - 24) return;
+    const y = Math.max(0, Math.min(top - view * 0.3, body.scrollHeight - view));
+    gsap.to(body, { scrollTo: { y, autoKill: true }, duration: slow ? 0.45 : 0, ease: "power2.out", overwrite: true });
   }
 
   // ── Desktop: one SVG ──

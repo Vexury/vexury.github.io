@@ -73,6 +73,9 @@ export function createIndex(root, { onSelect }) {
       if (select && select.value !== slug) select.value = slug;
       paint(changed);
     },
+    refresh() {
+      if (selected !== null) paint(false);
+    },
   };
 }
 
@@ -98,6 +101,18 @@ export function createNamePanel(body, { onJump, nodeOf }) {
       btn.querySelector("span").textContent = unfolded ? "less" : "more";
     }
   });
+
+  // Before the first move the panel introduces the selected opening: its
+  // summary and the first explanation in its tree.
+  function intro(o, line) {
+    const side = o.side === "white" ? "White" : "Black";
+    const summary = o.summary.length
+      ? `<ul class="op-summary">${o.summary.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>`
+      : "";
+    const first = o.nodes.find((n) => SECTIONS.some(([k]) => text(n[k])));
+    return `<h2 class="op-family">${esc(o.opening)}</h2><p class="op-variation"><span>Starting position</span><span class="op-eco">You play ${side}</span></p>${line}${summary}` +
+      (first ? explain(null, { node: first, inherited: true }, null) : "");
+  }
 
   function header(h) {
     if (h.start) return `<h2 class="op-family">Starting position</h2>`;
@@ -155,9 +170,11 @@ export function createNamePanel(body, { onJump, nodeOf }) {
   }
 
   return {
-    render(view, line, cursor, { animate }) {
+    render(view, line, cursor, { animate, opening }) {
       const anchor = view.leftAt && nodeOf ? nodeOf(view.pathIds[view.pathIds.length - 1]) : null;
-      const html = header(view.header) + moves(line, cursor) + explain(view.node, view.explain, anchor);
+      const html = view.header.start && opening && opening.slug
+        ? intro(opening, moves(line, cursor))
+        : header(view.header) + moves(line, cursor) + explain(view.node, view.explain, anchor);
       if (html === last) return;
       const focused = document.activeElement && body.contains(document.activeElement)
         ? document.activeElement.dataset.ply : null;

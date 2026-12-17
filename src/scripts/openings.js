@@ -1,3 +1,4 @@
+import { gsap } from "gsap";
 import { Chess } from "chess.js";
 import { Session } from "./openings/session.js";
 import { resolveMove } from "./openings/moves.js";
@@ -20,6 +21,10 @@ if (desk && data) {
 
   page.querySelector(".op-fallback").remove();
   desk.hidden = false;
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const cols = [".op-index", ".op-board-col", ".op-name", ".op-tree"].map((s) => desk.querySelector(s)).filter((c) => c && !c.hidden);
+    gsap.from(cols, { autoAlpha: 0, y: 14, duration: 0.5, ease: "power2.out", stagger: 0.07, clearProps: "opacity,visibility,transform" });
+  }
 
   const buttons = Object.fromEntries([...desk.querySelectorAll(".op-ctrl")].map((b) => [b.dataset.op, b]));
   let legal = null;
@@ -74,7 +79,7 @@ if (desk && data) {
     board.setOrientation(session.orientation);
     board.set(session.fen(), { lastMove: session.lastMove(), animate });
     if (openings.length) index.render(opening.slug, opening.group);
-    panel.render(view, session.line, session.cursor, { animate: true });
+    panel.render(view, session.line, session.cursor, { animate: true, opening });
     tree.render(openings.length ? opening : null, view, { animate: true });
     buttons.back.disabled = session.cursor === 0;
     buttons.forward.disabled = session.cursor >= session.line.length;
@@ -101,7 +106,8 @@ if (desk && data) {
   });
 
   render(false);
-  if (document.fonts) document.fonts.ready.then(() => tree.refresh());
+  if (document.fonts) document.fonts.ready.then(() => { tree.refresh(); index.refresh(); });
+  window.addEventListener("resize", () => { index.refresh(); tree.refresh(); });
 
   const later = window.requestIdleCallback || ((fn) => setTimeout(fn, 0));
   later(() => {
@@ -110,7 +116,7 @@ if (desk && data) {
       .then((table) => {
         if (!table) return;
         session.names = table;
-        panel.render(session.view(), session.line, session.cursor, { animate: false });
+        panel.render(session.view(), session.line, session.cursor, { animate: false, opening: session.openings[session.selectedIndex] });
       })
       .catch(() => {});
   });
