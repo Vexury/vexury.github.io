@@ -14,7 +14,8 @@ if (desk && data) {
   // Session needs one opening; with none published, an empty tree keeps the
   // board and the name lookup working.
   const list = openings.length ? openings : [{ slug: "", opening: "", side: "white", group: "e4", order: 0, summary: [], nodes: [] }];
-  const hash = decodeURIComponent(location.hash.slice(1));
+  let hash = "";
+  try { hash = decodeURIComponent(location.hash.slice(1)); } catch {}
   const session = new Session(list, hash);
 
   page.querySelector(".op-fallback").remove();
@@ -47,6 +48,7 @@ if (desk && data) {
   });
 
   const panel = createNamePanel(desk.querySelector("[data-op-name]"), {
+    nodeOf: (id) => session.index[session.selectedIndex].byId.get(id),
     onJump: (ply) => {
       const step = Math.abs(ply - session.cursor) === 1;
       act(() => {

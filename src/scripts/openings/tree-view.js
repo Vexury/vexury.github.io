@@ -1,6 +1,7 @@
 import { gsap } from "gsap";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 import { layoutTree } from "./tree-layout.js";
+import { esc } from "./panels.js";
 
 gsap.registerPlugin(ScrollToPlugin);
 
@@ -157,7 +158,7 @@ export function createTreeView(pane, { onGo }) {
         const cur = b.nodeIds.indexOf(here);
         btn.innerHTML =
           `<span class="op-mono">${parts.map((p, i) => `<span class="${i === cur ? "is-here" : cur >= 0 && i > cur ? "is-ahead" : ""}">${p}</span>`).join(" ")}</span>` +
-          (b.name ? `<span class="op-tree-name">${b.name}</span>` : "") +
+          (b.name ? `<span class="op-tree-name">${esc(b.name)}</span>` : "") +
           (b.more ? `<span class="op-more-n">+${b.more}</span>` : "");
         btn.addEventListener("click", () => activate(b));
         li.appendChild(btn);
@@ -405,7 +406,7 @@ export function createTreeView(pane, { onGo }) {
     const fadeIn = fresh.map((b) => boxEls.get(b.id));
     if (animate && !reduced() && fadeIn.length) {
       tl.fromTo(fadeIn, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2, ease: "power1.out" }, move ? 0.1 : 0);
-    } else {
+    } else if (fadeIn.length) {
       gsap.set(fadeIn, { autoAlpha: 1 });
     }
     if (!tl.getChildren().length) tl.kill();

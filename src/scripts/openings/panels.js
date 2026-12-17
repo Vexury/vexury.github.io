@@ -9,7 +9,7 @@ const SECTIONS = [
   ["watch", "Watch out"],
 ];
 
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const text = (v) => (Array.isArray(v) ? v.join(" ") : v || "");
 
 export function moveLabel(ply, san) {
@@ -78,7 +78,7 @@ export function createIndex(root, { onSelect }) {
 
 // Name panel: Lichess name, the line played so far, and the explanation of
 // the current node. Text cross-fades when it changes.
-export function createNamePanel(body, { onJump }) {
+export function createNamePanel(body, { onJump, nodeOf }) {
   let last = "";
   let ghost = null;
   let unfolded = false;
@@ -120,17 +120,26 @@ export function createNamePanel(body, { onJump }) {
     return `<div class="op-moves" role="group" aria-label="Moves">${out}</div>`;
   }
 
-  // The tree truncates notes, so the panel carries them in full.
-  function explain(node, ex) {
+  const fromLine = (n) => `<p class="op-from">From <span class="op-mono">${esc(moveLabel(n.ply, n.san))}</span></p>`;
+
+  // The tree truncates notes, so the panel carries them in full. Off the tree,
+  // the last matching node's note and explanation sit under its move.
+  function explain(node, ex, anchor) {
+    let head = "";
+    if (anchor) {
+      node = anchor;
+      if (SECTIONS.some(([k]) => text(anchor[k]))) ex = { node: anchor, inherited: false };
+      if (anchor.note || (ex && !ex.inherited)) head = fromLine(anchor);
+    }
     const note = node && node.note ? `<p class="op-note">${esc(node.note)}</p>` : "";
     const parts = ex ? SECTIONS.filter(([k]) => text(ex.node[k])) : [];
-    if (!parts.length) return note ? `<div class="op-explain">${note}</div>` : "";
-    const from = ex.inherited ? `<p class="op-from">From <span class="op-mono">${esc(moveLabel(ex.node.ply, ex.node.san))}</span></p>` : "";
+    if (!parts.length) return note ? `<div class="op-explain">${head}${note}</div>` : "";
+    const from = ex.inherited ? fromLine(ex.node) : "";
     const secs = parts.map(([k, title]) => `<section class="op-ex"><h3>${title}</h3><p>${esc(text(ex.node[k]))}</p></section>`).join("");
     const more = parts.length > 1
       ? `<button class="op-more" type="button" data-op-more aria-expanded="false"><span>more</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>`
       : "";
-    return `<div class="op-explain">${note}${from}${secs}${more}</div>`;
+    return `<div class="op-explain">${head}${note}${from}${secs}${more}</div>`;
   }
 
   function crossfade() {
@@ -147,7 +156,8 @@ export function createNamePanel(body, { onJump }) {
 
   return {
     render(view, line, cursor, { animate }) {
-      const html = header(view.header) + moves(line, cursor) + explain(view.node, view.explain);
+      const anchor = view.leftAt && nodeOf ? nodeOf(view.pathIds[view.pathIds.length - 1]) : null;
+      const html = header(view.header) + moves(line, cursor) + explain(view.node, view.explain, anchor);
       if (html === last) return;
       const focused = document.activeElement && body.contains(document.activeElement)
         ? document.activeElement.dataset.ply : null;
