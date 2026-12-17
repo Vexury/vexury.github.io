@@ -3,7 +3,7 @@
 [Group "e4"]
 [Order "8"]
 [Summary "slow, positional games; black's centre not under pressure right away; pressure on the weak f7 pawn; centre control and king safety"]
-[Status "draft"]
+[Status "reviewed"]
 
 1. e4 e5 2. Nf3 Nc6 3. Bc4 {
 Idea: The bishop aims at f7, the weakest point in Black's camp. White gets castled fast and builds the centre later with c3 and d3 or d4.

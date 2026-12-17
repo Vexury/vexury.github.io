@@ -3,7 +3,7 @@
 [Group "e4"]
 [Order "3"]
 [Summary "safe and solid; many ways for White to attack; not much space for Black; slow development"]
-[Status "draft"]
+[Status "reviewed"]
 
 1. e4 c6 {
 Idea: c6 prepares ...d5, so Black hits e4 without shutting in the c8 bishop like in the French. The position is very solid, but Black has less space and develops slowly.

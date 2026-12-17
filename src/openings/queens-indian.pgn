@@ -3,7 +3,7 @@
 [Group "d4"]
 [Order "2"]
 [Summary "the b7 bishop controls e4; solid, quiet positions; the answer when 3.Nf3 avoids the Nimzo pin"]
-[Status "draft"]
+[Status "reviewed"]
 
 1. d4 Nf6 2. c4 e6
 3. Nf3 { Name: Anti-Nimzo.

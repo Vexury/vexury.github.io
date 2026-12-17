@@ -3,7 +3,7 @@
 [Group "e4"]
 [Order "5"]
 [Summary "black opens game; black loses time recapturing; white has more space"]
-[Status "draft"]
+[Status "reviewed"]
 
 1. e4 d5 {
 Idea: d5 hits e4 straight away and opens the centre on move one. Black gets easy development, but the queen or knight that takes back on d5 gets chased.

@@ -3,7 +3,7 @@
 [Group "e4"]
 [Order "9"]
 [Summary "white opens the centre on move 3; space and fast development; black often ends up with doubled c-pawns"]
-[Status "draft"]
+[Status "reviewed"]
 
 1. e4 e5 2. Nf3 Nc6 3. d4 {
 Idea: White opens the centre at once. After 3...exd4 4.Nxd4 the knight sits in the middle of the board and White has more space.

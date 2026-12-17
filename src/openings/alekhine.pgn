@@ -3,7 +3,7 @@
 [Group "e4"]
 [Order "6"]
 [Summary "black has to move knight a lot; tricky, not common; white has space"]
-[Status "draft"]
+[Status "reviewed"]
 
 1. e4 Nf6 {
 Idea: The knight attacks e4 and invites White to chase it with pawns. The pawns gain space, but they also become targets that Black hits later with ...d6, ...g6 and ...Nc6.

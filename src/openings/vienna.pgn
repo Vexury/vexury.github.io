@@ -3,7 +3,7 @@
 [Group "e4"]
 [Order "10"]
 [Summary "white prepares f2-f4 with Nc3; fast attack on the kingside; black has to know the answer ...d5"]
-[Status "draft"]
+[Status "reviewed"]
 
 1. e4 e5 2. Nc3 {
 Idea: The knight covers e4 and d5 before White commits the f-pawn. Then f4 opens the f-file like a King's Gambit, with e4 already protected.

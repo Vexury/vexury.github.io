@@ -3,7 +3,7 @@
 [Group "e4"]
 [Order "7"]
 [Summary "complex play; white has long term pressure; extensive theory; lots of defenses viable"]
-[Status "draft"]
+[Status "reviewed"]
 
 1. e4 e5 2. Nf3 Nc6 3. Bb5 {
 Idea: The bishop attacks the knight that guards e5. There is no threat yet, since 4.Bxc6 dxc6 5.Nxe5 Qd4 wins the pawn back, but the pressure stays for a long time.

@@ -3,7 +3,7 @@
 [Group "d4"]
 [Order "1"]
 [Summary "the pin on c3 fights for e4; Black gives the bishop for doubled pawns; solid, many plans"]
-[Status "draft"]
+[Status "reviewed"]
 
 1. d4 Nf6 2. c4 e6 {
 Watch: Not every White player allows the pin. After 3.Nf3 Black plays 3...b6, the Queen's Indian. 3.g3 is the Catalan. }

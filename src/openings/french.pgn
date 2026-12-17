@@ -3,7 +3,7 @@
 [Group "e4"]
 [Order "2"]
 [Summary "closed and slow games; crucial pawn breaks; Black has less space; Black contests the centre with d7-d5"]
-[Status "draft"]
+[Status "reviewed"]
 
 1. e4 e6 {
 Idea: e6 prepares ...d5, so Black hits e4 with a pawn and builds a solid chain. The price is less space and a c8 bishop stuck behind e6.
