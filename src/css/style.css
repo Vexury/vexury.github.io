@@ -3686,28 +3686,6 @@ body.openings .site-footer { max-width: 1100px; margin-inline: auto; }
   font-variant-numeric: tabular-nums;
 }
 
-.op-head {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0.4rem 2rem;
-  margin-bottom: 1.25rem;
-}
-.op-head h1 {
-  margin: 0;
-  font-weight: 300;
-  font-size: clamp(1.9rem, 3vw, 2.5rem);
-  letter-spacing: 0.02em;
-  line-height: 1.1;
-}
-.op-head p {
-  margin: 0;
-  max-width: 60ch;
-  font-weight: 300;
-  line-height: 1.55;
-  color: var(--glass);
-}
-
 .op-pane {
   background: var(--pane);
   border: 1px solid var(--hair-strong);
@@ -4344,29 +4322,18 @@ body.openings .site-footer { max-width: 1100px; margin-inline: auto; }
 
   .op-page {
     --op-gap: 1.25rem;
-    --op-head-h: 2.4rem;
     --op-ctrl-h: 3.25rem;
     --op-h: calc(100dvh - var(--op-top) - var(--op-foot));
     --op-side-l: 260px;
     --op-side-r: 320px;
     --bs: min(
-      calc(var(--op-h) - var(--op-head-h) - var(--op-ctrl-h) - 0.75rem),
+      calc(var(--op-h) - var(--op-ctrl-h) - 0.75rem),
       calc(100vw - 2 * clamp(1.25rem, 2.5vw, 2.5rem) - var(--op-side-l) - var(--op-side-r) - 2 * var(--op-gap))
     );
     height: var(--op-h);
     display: flex;
     flex-direction: column;
   }
-  .op-head {
-    height: var(--op-head-h);
-    margin: 0;
-    flex-wrap: nowrap;
-    align-items: center;
-    gap: 1.25rem;
-    overflow: hidden;
-  }
-  .op-head h1 { font-size: 1.35rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 400; }
-  .op-head p { font-size: 0.85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--dim); }
 
   .op-desk {
     flex: 1;
