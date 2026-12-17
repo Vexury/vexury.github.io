@@ -186,25 +186,29 @@ export class Board {
       apply();
       return;
     }
-    // The frame shrinks just enough that its turned corners stay inside its
-    // own square, so it never sweeps over the panels.
+    // The frame settles back a little first, turns slowly, then comes forward
+    // again; at 0.7 its turned corners stay inside its own square, so it never
+    // sweeps over the panels.
     const els = this.pieces.map((p) => p.el);
     const turn = { a: 0 };
-    this.turn = gsap.to(turn, {
-      a: 180,
-      duration: 0.42,
-      ease: "power2.inOut",
-      onUpdate: () => {
-        const r = (turn.a * Math.PI) / 180;
-        gsap.set(frame, { rotation: turn.a, scale: 1 / (Math.abs(Math.cos(r)) + Math.abs(Math.sin(r))) });
-        gsap.set(els, { rotation: -turn.a });
-      },
+    this.turn = gsap.timeline({
       onComplete: () => {
         gsap.set(frame, { clearProps: "transform" });
         gsap.set(els, { rotation: 0 });
         apply();
       },
-    });
+    })
+      .to(frame, { scale: 0.7, duration: 0.3, ease: "power2.out" }, 0)
+      .to(turn, {
+        a: 180,
+        duration: 0.7,
+        ease: "power2.inOut",
+        onUpdate: () => {
+          gsap.set(frame, { rotation: turn.a });
+          gsap.set(els, { rotation: -turn.a });
+        },
+      }, 0.08)
+      .to(frame, { scale: 1, duration: 0.32, ease: "power2.inOut" }, 0.56);
   }
 
   markLast(lastMove) {
