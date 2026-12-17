@@ -161,7 +161,7 @@ export class Board {
     }
     this.pieces = kept.map((k) => k.p);
     for (const k of kept) {
-      if (!k.fresh) this.place(k.p, animate);
+      if (!k.fresh) this.place(k.p, animate && k.moved);
     }
     this.markLast(lastMove);
   }

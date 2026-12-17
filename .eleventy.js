@@ -32,12 +32,14 @@ module.exports = function(eleventyConfig) {
 
   // ── Page scripts ──────────────────────────────────────────────────────────
   // home.js (three.js and GSAP, home page only), ambient.js (WebGL floor on the
-  // other pages) and lab.js (the lab page), each bundled and tree-shaken.
+  // other pages), lab.js, tracker.js, ki.js and openings.js (their pages), each
+  // bundled and tree-shaken.
   eleventyConfig.addWatchTarget("./src/scripts/");
+  eleventyConfig.addWatchTarget("./src/openings/");
   eleventyConfig.on("eleventy.before", async () => {
     const esbuild = require("esbuild");
     await esbuild.build({
-      entryPoints: ["src/scripts/home.js", "src/scripts/ambient.js", "src/scripts/lab.js", "src/scripts/tracker.js", "src/scripts/ki.js"],
+      entryPoints: ["src/scripts/home.js", "src/scripts/ambient.js", "src/scripts/lab.js", "src/scripts/tracker.js", "src/scripts/ki.js", "src/scripts/openings.js"],
       outdir: "_site/js",
       bundle: true,
       minify: true,

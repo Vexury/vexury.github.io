@@ -99,3 +99,13 @@ test("unnamed path box with folded children gets a badge", () => {
   assert.ok(nc6 && !nc6.name);
   assert.strictEqual(nc6.more, 3);
 });
+
+test("open unfolds the direct children of a box", () => {
+  const najdorf = "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6";
+  const { boxes } = layoutTree(sicilian, { currentId: najdorf, expandAll: false, open: new Set([najdorf]) });
+  assert.strictEqual(byLabel(boxes, "5...a6").more, 0);
+  assert.ok(byLabel(boxes, "6.Be3"));
+  assert.ok(byLabel(boxes, "6.Bg5"));
+  assert.strictEqual(byLabel(boxes, "6...e5"), undefined);
+  assert.strictEqual(byLabel(boxes, "6.Be3").more, 1);
+});

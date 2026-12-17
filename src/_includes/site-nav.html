@@ -3,10 +3,11 @@
   <div class="nav-links">
     <a href="/" class="nav-link{% if url == '/' %} active{% endif %}">/&nbsp;home</a>
     <div class="nav-group">
-      <a href="/projects/" class="nav-link{% if url == '/projects/' or url contains '/show-tracker' or url contains '/puzzle-hustle/' %} active{% endif %}">/&nbsp;projects</a>
+      <a href="/projects/" class="nav-link{% if url == '/projects/' or url contains '/show-tracker' or url contains '/puzzle-hustle/' or url contains '/openings' %} active{% endif %}">/&nbsp;projects</a>
       <div class="nav-sub">
         <a href="/show-tracker/" class="nav-link nav-link-sub{% if url contains '/show-tracker' %} active{% endif %}">show tracker</a>
         <a href="/projects/puzzle-hustle/" class="nav-link nav-link-sub{% if url contains '/puzzle-hustle/' %} active{% endif %}">puzzle hustle</a>
+        <a href="/openings/" class="nav-link nav-link-sub{% if url contains '/openings' %} active{% endif %}">openings</a>
       </div>
     </div>
     <a href="/lab/" class="nav-link{% if url contains '/lab' %} active{% endif %}">/&nbsp;lab</a>

@@ -1,0 +1,12 @@
+[Opening "Sicilian Defense"]
+[Side "Black"]
+[Group "e4"]
+[Order "1"]
+[Summary "unbalanced games; both sides can attack; play it when you need a win"]
+[Status "draft"]
+
+1. e4 c5 { Idea: c5 fights for d4 from the side and keeps the game unbalanced. } 2. Nf3 { Name: Open. } (2. c3 { Name: Alapin. Note: push d4, but no knight on c3. } d5) 2... d6 (2... Nc6) (2... e6 3. d4 cxd4 4. Nxd4 Nc6 { Name: Taimanov. Note: flexible, less tactical. }) 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 { Name: Najdorf. Note: counterplay on the queenside.
+Idea: a6 keeps Nb5 and Bb5 out and prepares b5.
+White: Be3, f3, Qd2, O-O-O and a kingside pawn storm.
+Black: b5-b4 against the c3 knight, pressure on the c-file and e4.
+Watch: 6.Bg5 e6 7.f4 Qb6 is the Poisoned Pawn. } (5... g6 { Name: Dragon. Note: fianchetto, opposite castling, race. } 6. Be3 Bg7) 6. Be3 { Name: English Attack. } (6. Bg5 { Name: Main Line. }) 6... e5 *

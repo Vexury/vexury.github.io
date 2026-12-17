@@ -1,0 +1,126 @@
+---
+layout: base.html
+title: Openings
+description: "Chess openings I'm learning, as move trees with my plans. The board names any opening you play."
+bodyClass: openings
+---
+
+{%- assign emptyLine = "No openings up yet." -%}
+<div class="op-page">
+  <header class="op-head">
+    <h1>Openings</h1>
+    <p>{{ description }}</p>
+  </header>
+
+  <div class="op-fallback">
+    {%- if openings.size == 0 %}
+    <p class="op-empty">{{ emptyLine }}</p>
+    {%- endif %}
+    {%- for o in openings %}
+    <section class="op-fb">
+      <h2>{{ o.opening | escape }}</h2>
+      {%- if o.summary.size > 0 %}
+      <p class="op-fb-summary">{{ o.summary | join: ", " | escape }}</p>
+      {%- endif %}
+      <ul class="op-fb-list">
+        {%- for b in o.fallback %}
+        <li style="--depth: {{ b.depth }}">
+          <p class="op-fb-line"><span class="op-mono">{{ b.label | escape }}</span>
+            {%- if b.name != "" %} <span class="op-fb-name">{{ b.name | escape }}</span>{% endif %}
+            {%- if b.note != "" %} <span class="op-fb-note">{{ b.note | escape }}</span>{% endif %}</p>
+          {%- if b.idea != "" or b.white != "" or b.black != "" or b.watch != "" %}
+          <dl class="op-fb-explain">
+            {%- if b.idea != "" %}<dt>Idea</dt><dd>{{ b.idea | escape }}</dd>{% endif %}
+            {%- if b.white != "" %}<dt>White wants</dt><dd>{{ b.white | escape }}</dd>{% endif %}
+            {%- if b.black != "" %}<dt>Black wants</dt><dd>{{ b.black | escape }}</dd>{% endif %}
+            {%- if b.watch != "" %}<dt>Watch out</dt><dd>{{ b.watch | escape }}</dd>{% endif %}
+          </dl>
+          {%- endif %}
+        </li>
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endfor %}
+  </div>
+
+  <div class="op-desk" hidden>
+    <nav class="op-index op-pane" aria-label="Openings">
+      {%- if openings.size == 0 %}
+      <p class="op-empty">{{ emptyLine }}</p>
+      {%- else %}
+      <div class="op-chips" role="group" aria-label="First move">
+        <button class="filter-btn op-chip" type="button" data-group="e4" aria-pressed="false">1.e4</button>
+        <button class="filter-btn op-chip" type="button" data-group="d4" aria-pressed="false">1.d4</button>
+      </div>
+      <div class="op-rows">
+        <span class="op-rows-mark" aria-hidden="true"></span>
+        {%- for o in openings %}
+        <button class="op-row" type="button" data-slug="{{ o.slug }}" data-group="{{ o.group }}" aria-pressed="false">
+          <span class="op-row-name">{{ o.opening | escape }}</span>
+          {%- if o.status == "draft" %}<span class="op-draft">draft</span>{% endif %}
+          <span class="op-side" title="{% if o.side == 'white' %}White{% else %}Black{% endif %}">{% if o.side == "white" %}W{% else %}B{% endif %}</span>
+        </button>
+        {%- endfor %}
+      </div>
+      {%- endif %}
+    </nav>
+
+    <div class="op-board-col">
+      {%- if openings.size == 0 %}
+      <p class="op-empty op-empty-narrow">{{ emptyLine }}</p>
+      {%- else %}
+      <label class="op-select">
+        <span class="sr-only">Opening</span>
+        <select data-op-select>
+          {%- for g in (1..2) %}
+          {%- if g == 1 %}{% assign key = "e4" %}{% else %}{% assign key = "d4" %}{% endif %}
+          {%- assign inGroup = openings | where: "group", key %}
+          {%- if inGroup.size > 0 %}
+          <optgroup label="1.{{ key }}">
+            {%- for o in inGroup %}
+            <option value="{{ o.slug }}">{{ o.opening | escape }}{% if o.status == "draft" %} (draft){% endif %}</option>
+            {%- endfor %}
+          </optgroup>
+          {%- endif %}
+          {%- endfor %}
+        </select>
+        <svg class="op-select-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </label>
+      {%- endif %}
+      <div class="op-board-frame">
+        <div class="op-board" data-op-board></div>
+      </div>
+      <div class="op-controls">
+        <button class="op-ctrl" type="button" data-op="flip" aria-label="Flip board" title="Flip board">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="7 3 3 7 7 11"/><path d="M3 7h13a5 5 0 0 1 5 5"/><polyline points="17 21 21 17 17 13"/><path d="M21 17H8a5 5 0 0 1-5-5"/></svg>
+        </button>
+        <button class="op-ctrl" type="button" data-op="back" aria-label="Previous move" title="Previous move">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 5 8 12 15 19"/></svg>
+        </button>
+        <button class="op-ctrl" type="button" data-op="forward" aria-label="Next move" title="Next move">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 5 16 12 9 19"/></svg>
+        </button>
+        <button class="op-ctrl" type="button" data-op="reset" aria-label="Back to the start" title="Back to the start">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="5" x2="6" y2="19"/><polyline points="17 5 10 12 17 19"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <section class="op-name op-pane" aria-label="Position" aria-live="polite">
+      <div class="op-name-body" data-op-name></div>
+    </section>
+
+    <section class="op-tree op-pane" aria-label="Tree"{% if openings.size == 0 %} hidden{% endif %}>
+      <div class="op-tree-head">
+        <h2 class="op-tree-label"><span data-op-tree-name></span> <span class="op-tree-summary" data-op-tree-summary></span></h2>
+        <button class="filter-btn op-toggle" type="button" data-op="expand" aria-pressed="false">expand all</button>
+      </div>
+      <div class="op-tree-body" data-op-tree></div>
+    </section>
+  </div>
+
+  <p class="op-credit">Pieces: Merida by Armando Hernandez Marroquin, GPLv2+. Opening names: lichess.org chess-openings, CC0.</p>
+</div>
+
+<script type="application/json" id="op-data">{{ openings | jsonScript }}</script>
+<script type="module" src="/js/openings.js"></script>

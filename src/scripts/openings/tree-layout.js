@@ -3,6 +3,7 @@ const NODE_H = 26;
 const PITCH = 40;
 const PITCH_NOTE = 52;
 const GAP = 28;
+const NOTE_W = 200;
 
 function compressChains(nodes) {
   const kids = new Map();
@@ -43,7 +44,7 @@ function compressChains(nodes) {
   return boxes;
 }
 
-function layoutTree(nodes, { currentId, expandAll }) {
+function layoutTree(nodes, { currentId, expandAll, open }) {
   const all = compressChains(nodes);
   const boxById = new Map(all.map((b) => [b.id, b]));
   const kids = new Map(all.map((b) => [b.id, []]));
@@ -62,7 +63,8 @@ function layoutTree(nodes, { currentId, expandAll }) {
   for (const b of all) {
     const count = b.parent === null ? 0 : named.get(b.parent);
     named.set(b.id, count + (b.name ? 1 : 0));
-    if (expandAll || count < FOLD_NAMES || path.has(b.id)) visible.add(b.id);
+    const opened = open && b.parent !== null && open.has(b.parent) && visible.has(b.parent);
+    if (expandAll || count < FOLD_NAMES || path.has(b.id) || opened) visible.add(b.id);
   }
 
   const hiddenBelow = (b) =>
@@ -72,7 +74,7 @@ function layoutTree(nodes, { currentId, expandAll }) {
 
   const vis = all.filter((b) => visible.has(b.id));
   const bw = (b) => 8 * b.label.length + 20;
-  const lw = (b) => (b.name ? 9 * b.name.length + 16 : 0);
+  const lw = (b) => Math.max(b.name ? 9 * b.name.length + 16 : 0, b.note ? Math.min(6 * b.note.length, NOTE_W) + 16 : 0);
 
   const depths = Math.max(0, ...vis.map((b) => b.depth)) + 1;
   const colW = new Array(depths).fill(0);
