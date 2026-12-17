@@ -28,6 +28,7 @@ if (desk && data) {
 
   const buttons = Object.fromEntries([...desk.querySelectorAll(".op-ctrl")].map((b) => [b.dataset.op, b]));
   let legal = null;
+  let drawn = false;
 
   const board = new Board(desk.querySelector("[data-op-board]"), {
     pieceUrl: (code) => `/images/pieces/merida/${code}.svg`,
@@ -76,7 +77,8 @@ if (desk && data) {
     legal = null;
     const opening = session.openings[session.selectedIndex];
     const view = session.view();
-    board.setOrientation(session.orientation);
+    board.setOrientation(session.orientation, drawn);
+    drawn = true;
     board.set(session.fen(), { lastMove: session.lastMove(), animate });
     if (openings.length) index.render(opening.slug, opening.group);
     panel.render(view, session.line, session.cursor, { animate: true, opening });

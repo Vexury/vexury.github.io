@@ -17,7 +17,7 @@ const playAll = (s, sans) => sans.forEach((m) => assert.ok(s.play(m)));
 test("start", () => {
   const s = new Session(make());
   assert.deepStrictEqual(s.view().header, { start: true });
-  assert.strictEqual(s.orientation, "black");
+  assert.strictEqual(s.orientation, "white");
   assert.strictEqual(s.view().node, null);
   assert.strictEqual(s.lastMove(), null);
 });
@@ -26,7 +26,7 @@ test("auto switch", () => {
   const s = new Session(make(), "sicilian");
   playAll(s, ["e4", "c6"]);
   assert.strictEqual(s.selected, "caro");
-  assert.strictEqual(s.orientation, "black");
+  assert.strictEqual(s.orientation, "white");
 });
 
 test("tie keeps selection", () => {
@@ -88,16 +88,18 @@ test("truncate on new move", () => {
 
 test("manual flip sticks", () => {
   const s = new Session(make(), "sicilian");
-  assert.strictEqual(s.orientation, "black");
-  s.flip();
   assert.strictEqual(s.orientation, "white");
+  s.flip();
+  assert.strictEqual(s.orientation, "black");
   assert.ok(s.userFlipped);
   playAll(s, ["e4", "c6"]);
   assert.strictEqual(s.selected, "caro");
-  assert.strictEqual(s.orientation, "white");
+  assert.strictEqual(s.orientation, "black");
+  s.select("italian");
+  assert.strictEqual(s.orientation, "black");
 });
 
-test("switch changes orientation when not flipped", () => {
+test("switch keeps white by default", () => {
   const s = new Session(make(), "sicilian");
   playAll(s, ["e4", "e5", "f4"]);
   assert.strictEqual(s.selected, "kings");
@@ -163,9 +165,9 @@ test("no match keeps selection", () => {
 test("reset clears the manual flip", () => {
   const s = new Session(make(), "sicilian");
   s.flip();
-  assert.strictEqual(s.orientation, "white");
-  s.reset();
   assert.strictEqual(s.orientation, "black");
+  s.reset();
+  assert.strictEqual(s.orientation, "white");
   assert.strictEqual(s.userFlipped, false);
   playAll(s, ["e4", "e5", "f4"]);
   assert.strictEqual(s.selected, "kings");

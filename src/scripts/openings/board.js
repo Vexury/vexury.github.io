@@ -166,14 +166,45 @@ export class Board {
     this.markLast(lastMove);
   }
 
-  setOrientation(o) {
+  // Animated, the frame turns half a circle while the pieces turn back so
+  // they stay upright. At the end the board is laid out in the new
+  // orientation, which looks the same as the turned one.
+  setOrientation(o, animate = false) {
+    if (this.turn) this.turn.progress(1);
     if (o === this.orientation) return;
     this.rev++;
     this.closePromo(null);
     this.clearSelection();
-    this.orientation = o;
-    this.layout();
-    for (const p of this.pieces) this.place(p, false);
+    const apply = () => {
+      this.turn = null;
+      this.orientation = o;
+      this.layout();
+      for (const p of this.pieces) this.place(p, false);
+    };
+    const frame = this.el.parentElement;
+    if (!animate || reduced() || !frame) {
+      apply();
+      return;
+    }
+    // The frame shrinks just enough that its turned corners stay inside its
+    // own square, so it never sweeps over the panels.
+    const els = this.pieces.map((p) => p.el);
+    const turn = { a: 0 };
+    this.turn = gsap.to(turn, {
+      a: 180,
+      duration: 0.42,
+      ease: "power2.inOut",
+      onUpdate: () => {
+        const r = (turn.a * Math.PI) / 180;
+        gsap.set(frame, { rotation: turn.a, scale: 1 / (Math.abs(Math.cos(r)) + Math.abs(Math.sin(r))) });
+        gsap.set(els, { rotation: -turn.a });
+      },
+      onComplete: () => {
+        gsap.set(frame, { clearProps: "transform" });
+        gsap.set(els, { rotation: 0 });
+        apply();
+      },
+    });
   }
 
   markLast(lastMove) {

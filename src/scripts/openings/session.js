@@ -23,7 +23,7 @@ class Session {
     this.cursor = 0;
     const start = openings.findIndex((o) => o.slug === initialSlug);
     this.setSelected(start >= 0 ? start : 0);
-    this.orientation = openings[this.selectedIndex].side;
+    this.orientation = "white";
     this.userFlipped = false;
   }
 
@@ -38,13 +38,11 @@ class Session {
     this.setSelected(i);
     this.line = [];
     this.cursor = 0;
-    this.orientation = this.openings[i].side;
-    this.userFlipped = false;
   }
 
   flip() {
     this.orientation = this.orientation === "white" ? "black" : "white";
-    this.userFlipped = true;
+    this.userFlipped = this.orientation === "black";
   }
 
   replay(count) {
@@ -108,7 +106,6 @@ class Session {
     });
     if (best < 0 || best === this.selectedIndex) return;
     this.setSelected(best);
-    if (!this.userFlipped) this.orientation = this.openings[best].side;
   }
 
   back() {
@@ -121,7 +118,7 @@ class Session {
 
   reset() {
     this.cursor = 0;
-    this.orientation = this.openings[this.selectedIndex].side;
+    this.orientation = "white";
     this.userFlipped = false;
   }
 
