@@ -3670,6 +3670,8 @@ body.openings .site-footer { max-width: 1100px; margin-inline: auto; }
   --op-pad: 1.1rem;
   --op-last: rgba(230, 235, 242, 0.42);
   --op-dot: rgba(7, 11, 18, 0.34);
+  --op-coord-on-light: rgba(7, 11, 18, 0.66);
+  --op-coord-on-dark: rgba(230, 235, 242, 0.66);
   --op-scrim: rgba(7, 11, 18, 0.45);
   --op-edge: rgba(167, 178, 194, 0.34);
   --op-path: rgba(167, 178, 194, 0.7);
@@ -3837,9 +3839,24 @@ body.openings .site-footer { max-width: 1100px; margin-inline: auto; }
   user-select: none;
   -webkit-user-select: none;
 }
+.op-board { container-type: inline-size; }
 .op-sq { position: relative; }
 .op-sq--light { background: var(--board-light); }
 .op-sq--dark { background: var(--board-dark); }
+/* Board coordinates sit inside the edge squares, dark on light, light on dark. */
+.op-coord {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: max(9px, 1.75cqi);
+  font-weight: 600;
+  line-height: 1;
+  pointer-events: none;
+  z-index: 1;
+}
+.op-coord--rank { top: 0.25em; left: 0.3em; }
+.op-coord--file { bottom: 0.15em; right: 0.25em; }
+.op-sq--light .op-coord { color: var(--op-coord-on-light); }
+.op-sq--dark .op-coord { color: var(--op-coord-on-dark); }
 .op-sq--last { box-shadow: inset 0 0 0 2px var(--op-last); }
 .op-sq--selected { box-shadow: inset 0 0 0 2px var(--amber); }
 .op-dot {

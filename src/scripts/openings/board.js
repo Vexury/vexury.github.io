@@ -78,6 +78,20 @@ export class Board {
       }
     }
     order.forEach((sq) => this.el.insertBefore(this.squares.get(sq), this.layer));
+    // Ranks on the left edge, files along the bottom, as seen from this side.
+    for (const c of this.el.querySelectorAll(".op-coord")) c.remove();
+    order.forEach((sq, i) => {
+      if (i % 8 === 0) this.coord(sq, sq[1], "op-coord--rank");
+      if (i >= 56) this.coord(sq, sq[0], "op-coord--file");
+    });
+  }
+
+  coord(sq, text, cls) {
+    const span = document.createElement("span");
+    span.className = "op-coord " + cls;
+    span.textContent = text;
+    span.setAttribute("aria-hidden", "true");
+    this.squares.get(sq).appendChild(span);
   }
 
   pos(sq) {
@@ -189,15 +203,19 @@ export class Board {
     // The frame settles back a little first, turns slowly, then comes forward
     // again; at 0.7 its turned corners stay inside its own square, so it never
     // sweeps over the panels.
+    // The coordinates fade out for the turn and come back on the new edges.
     const els = this.pieces.map((p) => p.el);
+    const coords = this.el.querySelectorAll(".op-coord");
     const turn = { a: 0 };
     this.turn = gsap.timeline({
       onComplete: () => {
         gsap.set(frame, { clearProps: "transform" });
         gsap.set(els, { rotation: 0 });
         apply();
+        gsap.from(this.el.querySelectorAll(".op-coord"), { autoAlpha: 0, duration: 0.25, ease: "power1.out" });
       },
     })
+      .to(coords, { autoAlpha: 0, duration: 0.15, ease: "power1.in" }, 0)
       .to(frame, { scale: 0.7, duration: 0.3, ease: "power2.out" }, 0)
       .to(turn, {
         a: 180,
