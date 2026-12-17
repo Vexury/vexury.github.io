@@ -25,18 +25,22 @@ function buildOpening(text, file) {
   const summary = (headers.Summary || "").split(";").map((s) => s.trim()).filter(Boolean);
   const chess = new Chess();
   const nodes = [];
+  const seen = new Set();
 
   const walk = (node, path, parentId) => {
     for (const child of node.children) {
-      const here = [...path, child.san];
+      const attempted = [...path, child.san];
       let ok = null;
       try {
         ok = chess.move(child.san);
       } catch (e) {
         ok = null;
       }
-      if (!ok) fail(`illegal move "${child.san}" after "${path.join(" ") || "(start)"}" (path ${here.join(" ")})`);
+      if (!ok) fail(`illegal move "${child.san}" after "${path.join(" ") || "(start)"}" (path ${attempted.join(" ")})`);
+      const here = [...path, ok.san];
       const id = here.join(" ");
+      if (seen.has(id)) fail(`duplicate move id "${id}"`);
+      seen.add(id);
       const out = { id, parent: parentId, san: ok.san, ply: here.length, key: positionKey(chess) };
       const labels = child.comment ? parseComment(child.comment) : {};
       for (const [k, v] of Object.entries(labels)) {

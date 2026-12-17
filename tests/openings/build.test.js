@@ -68,3 +68,17 @@ test("invalid Side, Group and Order fail", () => {
 test("status defaults to draft", () => {
   assert.strictEqual(buildOpening(withTags(base, "1. e4 *"), "m.pgn").status, "draft");
 });
+
+test("ids use canonical chess.js SAN", () => {
+  const o = buildOpening(withTags(base, "1. e4 e5 2. Nf3 Nc6 3. Bb5 *").replace("Bb5", "Bb5"), "m.pgn");
+  const o2 = buildOpening(withTags(base, "1. e4 d5 2. Bb5 *"), "m.pgn");
+  assert.strictEqual(o2.nodes[2].id, "e4 d5 Bb5+");
+  assert.strictEqual(o2.nodes[2].san, "Bb5+");
+  assert.strictEqual(o.nodes[4].id, "e4 e5 Nf3 Nc6 Bb5");
+});
+
+test("duplicate sibling moves fail", () => {
+  const text = withTags(base, "1. e4 e5 2. Nf3 (2. Nf3 Nc6) 2... Nc6 *");
+  assert.throws(() => buildOpening(text, "mini.pgn"),
+    (e) => e.message.includes("mini.pgn") && e.message.includes("e4 e5 Nf3"));
+});
