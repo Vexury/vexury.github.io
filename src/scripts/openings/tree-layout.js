@@ -65,14 +65,8 @@ function layoutTree(nodes, { currentId, expandAll }) {
     if (expandAll || count < FOLD_NAMES || path.has(b.id)) visible.add(b.id);
   }
 
-  const hiddenBelow = (b) => {
-    let sum = 0;
-    for (const c of kids.get(b.id)) {
-      if (!visible.has(c.id)) sum += subtreeNodes(c);
-      else sum += hiddenBelow(c);
-    }
-    return sum;
-  };
+  const hiddenBelow = (b) =>
+    kids.get(b.id).reduce((s, c) => s + (visible.has(c.id) ? 0 : subtreeNodes(c)), 0);
   const subtreeNodes = (b) =>
     b.nodeIds.length + kids.get(b.id).reduce((s, c) => s + subtreeNodes(c), 0);
 
@@ -117,7 +111,7 @@ function layoutTree(nodes, { currentId, expandAll }) {
     x: xs[b.depth],
     y: ys.get(b.id),
     w: bw(b),
-    more: b.name ? hiddenBelow(b) : 0,
+    more: hiddenBelow(b),
     onPath: path.has(b.id),
   }));
 

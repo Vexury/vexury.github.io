@@ -77,3 +77,25 @@ test("transposition link", () => {
   assert.deepStrictEqual(boxes.map((b) => b.label), ["1.e4 c6", "2.d4 d5 3.Nc3", "2.Nc3 d5 3.d4"]);
   assert.deepStrictEqual(links, [{ from: "e4 c6 Nc3 d5 d4", to: "e4 c6 d4 d5 Nc3" }]);
 });
+
+test("badge only on boxes with a folded direct child", () => {
+  const nodes = buildOpening(
+    tags("1. e4 {Name: A.} e5 2. Nf3 {Name: B.} Nc6 3. Bb5 {Name: C.} a6 4. Ba4 Nf6 *"),
+    "r.pgn",
+  ).nodes;
+  const { boxes } = layoutTree(nodes, opts);
+  assert.strictEqual(byLabel(boxes, "1.e4").more, 0);
+  assert.strictEqual(byLabel(boxes, "1...e5 2.Nf3").more, 5);
+  assert.strictEqual(byLabel(boxes, "3...a6 4.Ba4 Nf6"), undefined);
+});
+
+test("unnamed path box with folded children gets a badge", () => {
+  const nodes = buildOpening(
+    tags("1. e4 {Name: A.} e5 2. Nf3 {Name: B.} Nc6 3. Bb5 (3. Bc4) 3... a6 *"),
+    "u.pgn",
+  ).nodes;
+  const { boxes } = layoutTree(nodes, { currentId: "e4 e5 Nf3 Nc6", expandAll: false });
+  const nc6 = byLabel(boxes, "2...Nc6");
+  assert.ok(nc6 && !nc6.name);
+  assert.strictEqual(nc6.more, 3);
+});
