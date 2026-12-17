@@ -1,0 +1,54 @@
+[Opening "King's Gambit"]
+[Side "White"]
+[Group "e4"]
+[Order "11"]
+[Summary "initiative for White; risky; White king exposed"]
+[Status "draft"]
+
+1. e4 e5 2. f4 {
+Idea: White gives up the f-pawn to pull Black's e-pawn away from the centre. If Black takes, White plays d4 next and uses the open f-file against f7.
+Watch: The e1-h4 diagonal is open now. ...Qh4+ comes up in many lines, so keep the king and g3 covered. }
+2... exf4 { Name: Accepted.
+Idea: Black takes the pawn and often tries to hold it with ...g5.
+White: Nf3 against ...Qh4+, then d4 and Bxf4 to win the pawn back with a big centre. Castle short and use the f-file.
+Black: Keep the f4 pawn, or give it back with ...d5 at the right moment to free the pieces. }
+  ( 2... d5 { Name: Falkbeer.
+    Idea: Black ignores the gambit and hits back in the centre. }
+    3. exd5 { Note: Only move.
+    Watch: 3.fxe5 runs into 3...Qh4+ 4.g3 Qxe4+, which forks the king and the h1 rook. Take on d5. }
+    3... exf4 4. Nf3 { Idea: This is the same position as 2...exf4 3.Nf3 d5 4.exd5, the Modern line. } )
+  ( 2... Bc5 { Name: Classical.
+    Idea: Black declines and puts the bishop on the g1-a7 diagonal. It covers g1, so White cannot castle short yet.
+    White: Nf3, Nc3, Bc4 and d3, then chase the c5 bishop with Na4 to make castling possible.
+    Watch: 3.fxe5 loses to 3...Qh4+ 4.g3 Qxe4+, forking the king and the h1 rook. }
+    3. Nf3 d6 4. Nc3 Nf6 5. Bc4 Nc6 6. d3 Bg4
+    7. Na4 { Idea: The knight goes after the c5 bishop. Once it is gone, White can castle short. }
+    7... Bb6 8. Nxb6 axb6 )
+3. Nf3 { Idea: The knight covers h4 against ...Qh4+ and supports d4. }
+  ( 3. Bc4 { Name: Bishop's Gambit.
+    Idea: The bishop aims at f7. White allows ...Qh4+, because the king can step to f1 and the queen gets chased later.
+    Black: ...Nf6 and ...d5 open the centre while the white king is still in the middle. }
+    3... Nf6 4. Nc3 c6 5. Bb3 d5 6. exd5 cxd5 7. d4 Bd6
+    8. Nge2 { Idea: The knight goes to e2 to help win back f4. Then White castles and uses the f-file. } )
+3... g5 { Idea: ...g5 holds the f4 pawn and threatens ...g4 to kick the knight.
+White: Hit the pawn chain at once with h4. }
+  ( 3... d6 { Name: Fischer.
+    Idea: ...d6 takes e5 away from the knight, so the Kieseritzky jump to e5 is gone. Black follows with ...g5 and keeps the pawn.
+    White: d4 and h4 to break up the g5 and f4 pawns, then win back f4. }
+    4. d4 g5 5. h4 g4
+    6. Ng1 { Idea: The knight has to go back because e5 is covered. White develops with Nc3 and Nge2 and wins back f4 later. }
+    6... Bh6 7. Nc3 )
+  ( 3... d5 { Name: Modern.
+    Idea: Black gives the pawn back at once to open lines and develop fast.
+    White: Take on d5, develop and castle. The f4 pawn falls later to d4 and Bxf4. }
+    4. exd5 Nf6 5. Bc4 Nxd5 6. O-O Be6 7. Bb3 )
+4. h4 g4
+5. Ne5 { Name: Kieseritzky.
+Idea: The knight jumps to e5 and eyes f7 and g4. White wins back material with Nxg4 or Bxf4.
+Black: ...Nf6, ...d5 and ...Bd6 chase the knight and get the pieces out fast.
+Watch: 5.Ng5 is the Allgaier. After 5...h6 the knight has to give itself up on f7. }
+5... Nf6 6. Bc4 d5 7. exd5 Bd6 8. d4
+8... Nh5 { Idea: The knight on h5 guards the f4 pawn. }
+9. O-O { Idea: White castles and puts the rook behind f4. }
+9... O-O
+*

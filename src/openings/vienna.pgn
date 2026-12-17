@@ -1,0 +1,31 @@
+[Opening "Vienna Game"]
+[Side "White"]
+[Group "e4"]
+[Order "10"]
+[Summary "white prepares f2-f4 with Nc3; fast attack on the kingside; black has to know the answer ...d5"]
+[Status "draft"]
+
+1. e4 e5 2. Nc3 {
+Idea: The knight covers e4 and d5 before White commits the f-pawn. Then f4 opens the f-file like a King's Gambit, with e4 already protected.
+Watch: Black mostly answers 2...Nf6 or 2...Nc6. The plan differs: f4 right away against 2...Nf6, Bc4 and d3 first against 2...Nc6. }
+2... Nf6
+  ( 2... Nc6 { Name: Max Lange Defense. }
+    3. Bc4 { Idea: Against 2...Nc6 an early f4 gets messy after ...exf4 and ...g5. White develops the bishop first and keeps f4 for later. }
+    3... Nf6 4. d3 { Watch: Besides 4...Na5, Black often plays 4...Bc5 or 4...Bb4. Against 4...Bc5, 5.f4 is the main move. Against 4...Bb4, 5.Ne2 lets White take back on c3 with the knight. }
+    4... Na5 { Idea: Black trades off the c4 bishop.
+    White: Take back with the d-pawn, castle and use the open d-file. f4 is still available later.
+    Black: The bishop pair and a solid centre with ...Bc5 and ...d6. }
+    5. Nge2 Nxc4 6. dxc4 Bc5 7. O-O d6 8. Qd3 Be6 )
+3. f4 { Name: Vienna Gambit.
+Idea: White offers the f-pawn to open the f-file and gain space in the centre.
+White: Take on e5, kick the e4 knight and use the f-file and the extra space.
+Black: Hit back with ...d5 at once and put the knight on e4.
+Watch: Club players often grab 3...exf4. Then 4.e5 kicks the knight back to g8, and White gets Nf3 and d4 with a big centre. }
+3... d5 { Idea: Black's main answer opens the centre before White is castled. }
+4. fxe5 Nxe4 5. Nf3 { Idea: White develops and holds e5. The e4 knight looks strong but has few safe squares. }
+5... Be7 6. Qe2 { Idea: The queen hits the e4 knight, so it has to decide. After 6...Nxc3 7.dxc3 the d-file and the c1 bishop open up. }
+6... Nxc3 7. dxc3 c5 8. Bf4 Nc6 9. O-O-O { Idea: White castles long and puts the rook on d1 against d5.
+White: Push h4 and g4 and attack on the kingside while the e5 pawn cramps Black.
+Black: Play on the queenside with ...Qa5 and the c-pawn. }
+9... Be6
+*

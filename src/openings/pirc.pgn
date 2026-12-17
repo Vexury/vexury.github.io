@@ -1,0 +1,56 @@
+[Opening "Pirc Defense"]
+[Side "Black"]
+[Group "e4"]
+[Order "4"]
+[Summary "Black has freedom; Black defends actively; White has many good options"]
+[Status "draft"]
+
+1. e4 d6 {
+Idea: Black lets White build a big centre and plans to hit it later with pieces and pawn breaks. The king goes to g8 behind a fianchetto.
+Watch: Black must not just sit there. Without ...e5 or ...c5 at the right moment, White's centre rolls forward with e5 or f4-f5. }
+2. d4 Nf6 { Idea: The knight hits e4 at once, so White has to defend it. }
+3. Nc3 g6 { Name: Main. Note: Fianchetto on g7, expand on the queenside later (...a6 or ...c6 into ...b5), pawn break ...e5.
+Idea: The bishop goes to g7, Black castles short and waits for the right moment to hit the centre.
+White: Choose a setup. f4 for the big centre, Be3 and Qd2 for an attack, or quiet Nf3 and Be2.
+Black: Castle, then ...c6 and ...b5 on the queenside, or ...e5 and ...c5 against the centre. }
+4. f4 { Name: Austrian Attack. Note: White grabs the centre, Black punishes.
+Idea: With three pawns on d4, e4 and f4 White wants e5 or f5 and a kingside attack.
+White: Nf3, Bd3 and O-O, then push in the centre or go for the black king.
+Black: Hit the centre fast with ...c5 or ...e5 while White is still developing. Pawns that run too far become targets. }
+  ( 4. Be3 { Name: 150 Attack. Note: White creates a battery, exploits the dark squares.
+    Idea: Be3 and Qd2 aim at h6 to trade the g7 bishop with Bh6. White can castle long and storm with h4, or play Bd3 and Nf3 and castle short as in this tree.
+    Black: Fast queenside play with ...c6 and ...b5. Keep the king in the centre until White commits.
+    Watch: Castling short early walks into Bh6 and h4-h5. }
+    4... c6
+    ( 4... Bg7 5. Qd2 c6 6. Bh6 Bxh6 7. Qxh6 Qa5 )
+    5. Qd2 b5 6. Bd3 Nbd7 7. Nf3 e5 8. O-O Bb7 )
+  ( 4. Nf3 { Name: Classical. Note: Robust, hard to counter, hard to win.
+    Idea: White develops normally with Be2 and O-O and keeps a small edge in space without an early attack.
+    Black: ...c6, ...a5 and ...Na6-b4, or ...Bg4 to trade a defender of d4, then ...e5. }
+    4... Bg7 5. Be2
+    ( 5. Be3 O-O 6. Qd2 c6 7. Bh6 b5 8. Bd3 )
+    5... O-O 6. O-O c6 7. a4 a5 8. h3 Na6 9. Be3 Nb4 10. Nd2 )
+  ( 4. Bg5 { Name: Byrne. Note: White wants f2-f4, a battery with Qd2, or both.
+    Idea: The bishop eyes f6 and e7, and Qd2 adds the battery for Bh6 later. f4 can follow.
+    Black: Ask the bishop with ...h6, then ...g5 and ...Nh5 to win the bishop pair. The price is a loose kingside. ...c6 and ...b5 is the quieter plan. }
+    4... Bg7
+    ( 4... c6 5. Qd2 b5 6. Bd3 Nbd7 )
+    5. Qd2
+    ( 5. Nf3 O-O 6. Qd2 )
+    5... h6 6. Bh4 g5 7. Bg3 Nh5 8. O-O-O Nc6 )
+  ( 4. g3 { Name: Sveshnikov. Note: White plays Nge2, positional play.
+    Idea: The g2 bishop backs up e4. The knight goes to e2, so the f-pawn stays free for f4 later.
+    Black: ...e5 at once, then ...Nc6 or ...c6 against the centre. }
+    4... Bg7 5. Bg2 O-O 6. Nge2 e5 7. h3 Nc6 8. Be3 exd4 9. Nxd4 Bd7 )
+4... Bg7 5. Nf3
+  ( 5. a3 { Idea: A waiting move. It keeps the knight out of b4 and makes ...c5 less attractive, since after dxc5 Qa5 White has b4. Black just castles. }
+    5... O-O 6. Nf3 Na6 )
+  ( 5. Bd3 { Idea: Another move order. After 5...O-O 6.Nf3 the game is back in the main line. }
+    5... O-O 6. Nf3 )
+5... O-O { Idea: This is the calm main move. Black castles first and hits the centre with ...c5 a few moves later. }
+  ( 5... c5 { Idea: Black hits d4 at once, before White has castled.
+    Watch: The main line is 6.Bb5+ Bd7 7.e5 Ng4 8.e6 fxe6 9.Ng5 Bxb5 10.Nxe6, and the knight forks the queen on d8 and the bishop on g7. That line is pure theory, so only play 5...c5 if you know it. }
+    6. Bb5+ Bd7 7. e5 Ng4 8. e6 fxe6 9. Ng5 Bxb5 10. Nxe6 )
+6. Bd3 Na6 { Idea: The knight supports ...c5 from a6 and can go to b4 to hit the d3 bishop. }
+7. O-O c5 8. d5 Bg4 9. Bc4 Nc7 10. h3
+*

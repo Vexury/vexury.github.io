@@ -1,0 +1,64 @@
+[Opening "Italian Game"]
+[Side "White"]
+[Group "e4"]
+[Order "8"]
+[Summary "slow, positional games; black's centre not under pressure right away; pressure on the weak f7 pawn; centre control and king safety"]
+[Status "draft"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 {
+Idea: The bishop aims at f7, the weakest point in Black's camp. White gets castled fast and builds the centre later with c3 and d3 or d4.
+Watch: Black has two main answers, 3...Bc5 and 3...Nf6. Against 3...Nf6 this tree goes 4.Ng5, and that only works if you know the lines that follow. }
+3... Bc5 { Name: Giuoco Piano.
+Idea: Black copies White and puts the bishop on the diagonal toward f2.
+White: Prepare d4 with c3, or build up slowly with d3, O-O, Re1 and Nbd2.
+Black: Castle, hold e5 with ...d6 and keep the bishop safe from c3, d4 and b4. }
+  ( 3... Nf6 { Name: Two Knights.
+    Idea: Black attacks e4 at once and lets White go after f7.
+    White: 4.Ng5 hits f7 with knight and bishop together.
+    Black: Block the c4 bishop with ...d5, then fight for the initiative. }
+    4. Ng5 { Idea: Knight and bishop both hit f7. Black has to block with ...d5 or go for the Traxler.
+    Watch: The knight has now moved twice. If the attack on f7 runs out, White is behind in development. }
+    4... d5
+    ( 4... Bc5 { Name: Traxler.
+      Idea: Black ignores f7 and hits f2 instead.
+      Watch: 5.Nxf7 runs into ...Bxf2+ and a wild position that Traxler players know by heart. 5.Bxf7+ Ke7 6.Bd5 is calmer, and the black king can no longer castle. }
+      5. Bxf7+ Ke7 6. Bd5 Rf8 )
+    5. exd5 Na5 { Note: Correct.
+    Idea: The knight chases the c4 bishop. Black gives a pawn for fast development and open lines. }
+    ( 5... Nxd5 { Note: Blunder.
+      Watch: This allows 6.Nxf7, the Fried Liver. The black king has to walk out to e6. }
+      6. Nxf7 { Name: Fried Liver.
+      Idea: White gives the knight to drag the king into the open. After 7.Qf3+ Ke6 8.Nc3 the pinned d5 knight is the target.
+      White: Castle, play d4 and bring every piece against d5 and the king. }
+      6... Kxf7 7. Qf3+ Ke6 8. Nc3 Nb4 9. O-O c6 10. d4 )
+    6. Bb5+ { Idea: The check saves the attacked bishop with tempo. After ...c6 dxc6 bxc6 White is a pawn up and Black has the initiative.
+    White: Keep the pawn, castle and get the knight back into play.
+    Black: Kick the knights with ...h6 and ...e4 and use the lead in development. }
+    6... c6 7. dxc6 bxc6 8. Be2 h6 9. Nf3 e4 10. Ne5 Bd6 )
+4. c3 { Idea: c3 prepares d4 and b4 and gives the bishop a way back to c2. }
+  ( 4. d3 { Name: Giuoco Pianissimo. Note: Same setup, c3 comes later.
+    Idea: After 4...Nf6 5.O-O d6 6.c3 the game is back in the main line. }
+    4... Nf6 5. O-O d6 6. c3 )
+  ( 4. b4 { Name: Evans Gambit.
+    Idea: White gives the b-pawn to win time. c3 and d4 follow with tempo on the bishop, and White gets a big centre and fast development.
+    Black: Take the pawn and hold on to it, or decline with ...Bb6. }
+    4... Bxb4 { Name: Evans Gambit Accepted. }
+    ( 4... Bb6 { Name: Evans Gambit Declined.
+      Idea: Black keeps the bishop on its diagonal and refuses the pawn.
+      White: a4 threatens a5 and traps the bishop, so Black has to make room with ...a6 or ...a5. }
+      5. a4 a6 6. Nc3 Nf6 7. Nd5 )
+    5. c3 Ba5 6. d4 { Idea: d4 opens lines toward the black king before it can castle. }
+    6... d6
+    ( 6... exd4 { Idea: Black takes a second pawn. White castles before taking back on d4, and Black frees the position with ...Nge7 and ...d5. }
+      7. O-O Nge7 8. cxd4 d5 9. exd5 Nxd5 )
+    7. Qb3 { Idea: The queen and the c4 bishop both hit f7. 7...Qd7 is the standard defence. }
+    7... Qd7 8. O-O Bb6 9. Nbd2 Na5 { Idea: Black chases the queen and goes after the c4 bishop, White's best attacker. }
+    10. Qc2 )
+4... Nf6 5. d3 { Name: Giuoco Pianissimo.
+Idea: White keeps the centre closed. Both sides regroup for a long time before anything opens.
+White: O-O, Re1, h3 and Nbd2-f1-g3, then d4 or a kingside push at the right moment.
+Black: ...a6 and ...Ba7 keep the bishop out of reach of d4 and b4. ...h6 stops Bg5. }
+5... d6 6. O-O a6 7. a4 Ba7 { Idea: On a7 the bishop is safe from d4 and b4 and still looks at f2. }
+8. Re1 O-O 9. h3 { Idea: h3 keeps the black knight and bishop off g4. }
+9... h6 10. Nbd2
+*

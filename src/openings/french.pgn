@@ -1,0 +1,65 @@
+[Opening "French Defense"]
+[Side "Black"]
+[Group "e4"]
+[Order "2"]
+[Summary "closed and slow games; crucial pawn breaks; Black has less space; Black contests the centre with d7-d5"]
+[Status "draft"]
+
+1. e4 e6 {
+Idea: e6 prepares ...d5, so Black hits e4 with a pawn and builds a solid chain. The price is less space and a c8 bishop stuck behind e6.
+Watch: The c8 bishop is the French problem piece. Plan early how to free it with ...b6 and ...Ba6, or trade it with ...Bd7 and ...Bb5. }
+2. d4
+  ( 2. d3 { Name: King's Indian Attack. Note: Rare. White fianchettoes and castles kingside.
+    Idea: It is a King's Indian with the colours reversed. White plays Nd2, Ngf3, g3, Bg2 and O-O, then e5 and an attack on the kingside.
+    Black: Take space with ...d5, ...c5 and ...Nc6, castle short and push the queenside pawns with ...b5 and ...a5.
+    Watch: Once e5 kicks the f6 knight, White brings pieces over with Nf1, h4 and Bf4. Keep a defender near the king before going all in on the queenside. }
+    2... d5 3. Nd2 Nf6 4. Ngf3 c5 5. g3 Nc6 6. Bg2 Be7 7. O-O O-O 8. Re1 b5 9. e5 Nd7 10. Nf1 a5 )
+  ( 2. Qe2 { Name: Chigorin. Note: Rare.
+    Idea: The queen stops ...d5 for a move, because after exd5 the e6 pawn is pinned to the king. White wants a slow game in King's Indian Attack style.
+    Black: Switch to ...c5 and ...Nc6, then ...g6 and ...Bg7 to fight for d4. }
+    2... c5 { Note: 2...d5 is bad.
+    Watch: After 2...d5 3.exd5 the e6 pawn is pinned, so 3...exd5 is illegal. Black has to take with the queen and loses time. }
+    3. Nf3 Nc6 4. g3 g6 5. Bg2 Bg7 6. O-O Nge7 7. c3 O-O 8. d3 d6 )
+  ( 2. Nc3 { Note: Rare.
+    Idea: Mostly a move-order trick. After 2...d5 3.d4 the game is back in the 3.Nc3 main line. }
+    2... d5 3. d4 )
+  ( 2. Nf3 { Note: Rare.
+    Idea: Mostly a move-order trick. After 2...d5 3.Nc3 Nf6 4.e5 Nfd7 5.d4 c5 it is a Steinitz with Nf3 instead of f4. }
+    2... d5 3. Nc3 Nf6 4. e5 Nfd7 5. d4 c5 )
+2... d5 { Note: Only move.
+Idea: d5 attacks e4. White has to choose: defend it with Nc3 or Nd2, push past with e5, or trade with exd5. }
+3. Nc3 { Idea: The knight defends e4 and keeps all options open. It also walks into the Winawer pin with ...Bb4. }
+  ( 3. Nd2 { Name: Tarrasch. Note: Solid play, small, safe advantage.
+    Idea: The knight defends e4 from d2, so there is no pin with ...Bb4, and the c-pawn stays free to go to c3.
+    White: After 3...Nf6 4.e5 Nfd7 build the chain with Bd3, c3 and Ne2, and keep a small lasting edge.
+    Black: Break the chain with ...c5 and ...f6. Black gets free piece play but often a weak e6 pawn. }
+    3... Nf6 4. e5 Nfd7 5. Bd3 c5 6. c3 Nc6 7. Ne2 cxd4 8. cxd4 f6 9. exf6 Nxf6 10. Nf3 Bd6 )
+  ( 3. e5 { Name: Advance. Note: Closed position, Black plays on the queenside, White on the kingside.
+    Idea: White grabs space and locks the centre. The d4 pawn is the base of the chain, so that is where Black hits.
+    White: Hold d4 with c3 and Nf3, then use the extra space on the kingside.
+    Black: Pile up on d4 with ...c5, ...Nc6 and ...Qb6, later ...Nge7-f5. }
+    3... c5 4. c3 Nc6 5. Nf3 Qb6 { Watch: Against 6.Bd3 cxd4 7.cxd4 do not grab with 7...Nxd4. After 8.Nxd4 Qxd4 9.Bb5+ the queen on d4 falls to the queen on d1. }
+    6. a3 c4 7. Nbd2 Na5 8. Rb1 Bd7 9. h4 Ne7 )
+  ( 3. exd5 { Name: Exchange. Note: Equal position, likely draw, Black is slightly better.
+    Idea: The pawns are symmetrical and the c8 bishop is free at last. White gives up any real try for an edge.
+    Black: Develop fast, put the c8 bishop on g4 and fight for the e-file. Black has the easier game. }
+    3... exd5 4. Nf3 Nf6 5. Bd3 Bd6 6. O-O O-O 7. Bg5 Bg4 8. Nbd2 Nbd7 9. c3 c6 10. Qc2 Qc7 )
+3... Bb4 { Name: Winawer.
+Idea: The bishop pins the c3 knight and adds pressure on e4. Black is ready to give up the bishop for the knight and double White's c-pawns. }
+  ( 3... Nf6 4. Bg5 { Name: Classical. Note: White expands on the kingside and in the centre.
+    Idea: The bishop pins the f6 knight, so e4 is under less pressure. After 4...Be7 5.e5 the knight goes back to d7 and White follows with f4.
+    White: Trade the dark bishops, then f4, Nf3 and long castling, with play on the kingside.
+    Black: Hit the chain with ...c5 and ...Nc6, and later ...f6. }
+    ( 4. e5 { Name: Steinitz.
+      Idea: White kicks the knight away at once and backs up e5 with f4 and Nf3. At master level this is played more often than 4.Bg5.
+      White: Be3, Qd2 and long castling, then a kingside attack.
+      Black: Hit d4 with ...c5 and ...Nc6, put the bishop on c5 after ...cxd4, then go for the white king with ...a6 and ...b5. }
+      4... Nfd7 5. f4 c5 6. Nf3 Nc6 7. Be3 cxd4 8. Nxd4 Bc5 9. Qd2 O-O 10. O-O-O a6 )
+    4... Be7 5. e5 Nfd7 6. Bxe7 Qxe7 7. f4 O-O 8. Nf3 c5 9. Qd2 Nc6 10. dxc5 Nxc5 )
+4. e5 { Name: Winawer Advance. Note: Imbalances, tricky lines.
+Idea: White locks the centre and keeps the dark squares on the kingside. After ...c5, a3 and ...Bxc3+ White has the bishop pair and doubled c-pawns, Black the better structure.
+White: Use the bishops and the queen against the black kingside, with Qg4 at once.
+Black: Hit d4 with ...c5, ...Nc6 and ...Qc7, then go after the weak c3 and a3 pawns. }
+4... c5 5. a3 Bxc3+ 6. bxc3 Ne7 7. Qg4 { Watch: The queen hits g7. This tree castles with 7...O-O. 7...Qc7 8.Qxg7 Rg8 gives up the kingside for fast counterplay, and that line is pure theory. }
+7... O-O 8. Bd3 Nbc6 9. Qh5 Ng6 10. Nf3 Qc7
+*

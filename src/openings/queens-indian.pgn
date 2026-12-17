@@ -1,0 +1,25 @@
+[Opening "Queen's Indian Defense"]
+[Side "Black"]
+[Group "d4"]
+[Order "2"]
+[Summary "the b7 bishop controls e4; solid, quiet positions; the answer when 3.Nf3 avoids the Nimzo pin"]
+[Status "draft"]
+
+1. d4 Nf6 2. c4 e6
+3. Nf3 { Name: Anti-Nimzo.
+Idea: The knight goes to f3 instead of c3, so ...Bb4 would pin nothing. }
+3... b6 {
+Idea: Black puts the bishop on b7 to control e4 and the long diagonal.
+White: Fianchetto with g3 and Bg2 to block the b7 bishop, then Nc3 and a fight for e4.
+Black: Keep e4 under control with ...Bb7, ...Ne4 and ...f5, then break with ...c5 or ...d5. }
+4. g3 { Name: Fianchetto.
+Idea: The g2 bishop blocks the long diagonal against the b7 bishop. }
+  ( 4. a3 { Name: Petrosian.
+    Idea: a3 stops ...Bb4, so White can play Nc3 without a pin.
+    Black: ...Bb7 and ...d5. After cxd5 Nxd5 the knight trades itself on c3. }
+    4... Bb7 5. Nc3 d5 6. cxd5 Nxd5 7. Qc2 Nxc3 8. bxc3 Be7 9. e4 O-O 10. Bd3 c5 )
+  ( 4. Nc3 Bb4 { Idea: Now the bishop pins after all. The game is the Nimzo-Indian, Three Knights line. } )
+4... Bb7 5. Bg2 Be7 6. O-O O-O 7. Nc3
+7... Ne4 { Idea: Black trades a pair of knights and keeps a grip on e4. }
+8. Qc2 Nxc3 9. Qxc3 c5 10. Rd1
+*

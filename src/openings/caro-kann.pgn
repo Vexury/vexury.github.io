@@ -1,0 +1,84 @@
+[Opening "Caro-Kann Defense"]
+[Side "Black"]
+[Group "e4"]
+[Order "3"]
+[Summary "safe and solid; many ways for White to attack; not much space for Black; slow development"]
+[Status "draft"]
+
+1. e4 c6 {
+Idea: c6 prepares ...d5, so Black hits e4 without shutting in the c8 bishop like in the French. The position is very solid, but Black has less space and develops slowly.
+Watch: In the Main Line and the Advance, a common mistake is ...e6 before the c8 bishop is out. Get it to f5 first. }
+2. d4
+  ( 2. Nc3 d5 3. Nf3 { Name: Two Knights.
+    Idea: White develops both knights first and keeps d3 or d4 for later.
+    White: After ...Bxf3 White has the bishop pair and the queen on f3. Then d3, Bd2 and a slow push with g4 on the kingside.
+    Black: Trade with ...Bg4 and ...Bxf3, then ...e6 and ...Nf6 for a solid French-like setup where the bad bishop is already gone.
+    Watch: After 4.h3 take on f3 at once. 4...Bh5 5.exd5 cxd5 6.Bb5+ Nc6 7.g4 Bg6 8.Ne5 is unpleasant for Black. }
+    3... Bg4 4. h3 Bxf3 5. Qxf3 e6
+    ( 5... Nf6 6. d3 e6 )
+    6. d3 Nf6 7. Bd2 Nbd7 8. g4 h6 )
+  ( 2. Nf3 d5 3. Nc3 { Note: Transposes to the Two Knights. } )
+2... d5 { Idea: d5 attacks e4. White can defend it with Nc3 or Nd2, back it up with f3, push past with e5, or trade with exd5. }
+3. Nc3
+  ( 3. Nd2 { Idea: Same idea as 3.Nc3. After 3...dxe4 4.Nxe4 the game is back in the 3.Nc3 lines. }
+    3... dxe4 4. Nxe4 )
+  ( 3. f3 { Name: Fantasy.
+    Idea: White backs up e4 with a pawn and keeps a big centre. The price is a weak e3 square and a slow kingside, since the g1 knight has lost f3.
+    Black: ...e6, ...Bb4 and ...Ne7, then hit the centre with ...c5 or ...dxe4. }
+    3... e6 4. Nc3 Bb4 5. Bf4 Ne7 6. Qd3 b6 7. Ne2 )
+  ( 3. e5 { Name: Advance.
+    Idea: White grabs space and takes f6 away from the knight. Unlike in the French, Black gets the c8 bishop out with ...Bf5 first and only then plays ...e6.
+    White: Pick a plan. Quiet development with Nf3 and Be2, or h4 and g4 to chase the bishop.
+    Black: ...Bf5 and ...e6, then ...c5 to hit d4, with ...Nc6 and ...Ne7 behind it. }
+    3... Bf5 4. Nf3 { Name: Short. Note: Positional.
+    Idea: White develops calmly with Be2 and O-O and keeps the space.
+    Black: ...Nd7, ...Ne7 and ...h6 so the bishop keeps h7 as a retreat. Later ...c5, or ...g5 for kingside space. }
+    ( 4. h4 { Name: Tal. Note: Chase the bishop.
+      Idea: White wants h5 and g4 to push the bishop around and win time.
+      Black: 4...h5 stops the h-pawn at once. The g5 square gets weak, but the bishop stays on f5. }
+      4... h5 5. c4 e6 6. Nc3 Ne7 7. Nge2 Nd7 8. Ng3 Bg6 )
+    ( 4. Nc3 { Name: Shirov. Note: g4 possible.
+      Idea: White plays g4 to kick the bishop, then Nge2 and h4 for a big kingside attack.
+      Black: Hit back fast with ...c5 against d4. Both sides need to know the line, since it gets sharp quickly. }
+      4... e6 5. g4 Bg6 6. Nge2 c5 7. h4 h5 8. Nf4 Bh7 9. Nxh5 Nc6 10. dxc5 Bxc5 )
+    4... e6 5. Be2 Nd7 6. O-O Ne7 7. Nbd2 h6 8. Nb3 g5 9. a4 Bg7 )
+  ( 3. exd5 { Name: Exchange.
+    Idea: White gets the half-open e-file, Black the half-open c-file. White chooses between c4 (Panov Attack) for an isolated pawn game and the quiet Bd3. }
+    3... cxd5 4. c4 { Name: Panov Attack.
+    Idea: After c4 and cxd5 White usually ends up with an isolated d4 pawn. That gives quick piece play and attacking chances, while Black aims at the d4 pawn.
+    White: Nc3, Nf3, Bd3 and castle, then attack on the kingside with the d4 pawn as support.
+    Black: Blockade d5 with a piece, trade pieces and go after d4 in the endgame. }
+    ( 4. Bd3 { Idea: The quiet Exchange. White uses the half-open e-file and the b1-h7 diagonal, and hopes for play on the kingside.
+      Black: Develop with ...Nc6, ...Nf6 and ...Bg4, and get the c8 bishop out before ...e6. }
+      4... Nc6 5. c3 Nf6 6. Bf4 Bg4 7. Qb3 Qd7 8. Nd2 e6 9. Ngf3 Bd6 10. Bxd6 Qxd6 )
+    4... Nf6 5. Nc3 e6 6. Nf3 Be7 7. cxd5 Nxd5 8. Bd3 Nc6 9. O-O O-O 10. Re1 Bf6 )
+3... dxe4 { Idea: Black gives up the centre for a moment to free the pieces. After 4.Nxe4 Black chooses how to develop: ...Bf5, ...Nd7 or ...Nf6. }
+4. Nxe4 Bf5 { Name: Main Line.
+Idea: The bishop comes out before ...e6 closes it in. White gains time by hitting it with Ng3 and h4-h5.
+White: Ng3, h4 and h5 to push the bishop back to h7, then Bd3 to trade it, long castling and more space.
+Black: Trade the light bishops, then ...e6, ...Ngf6 and ...Qc7. The position stays solid.
+Watch: Answer 6.h4 with ...h6. Otherwise 7.h5 hits the bishop while h7 is still blocked by Black's own pawn. }
+  ( 4... Nd7 { Name: Karpov.
+    Idea: Black prepares ...Ngf6, so that after Nxf6 a knight takes back and the pawns stay intact.
+    White: Keep the extra space and develop. Ng5 or Bc4 aim at f7 and e6.
+    Black: ...Ngf6, then ...e6 or ...Bf5 and ...Bg4, and ...c5 to hit d4.
+    Watch: Against 5.Qe2 never play 5...Ngf6, because 6.Nd6 is mate. }
+    5. Nf3
+    ( 5. Ng5 { Watch: The knight eyes f7 and e6. Do not kick it with 5...h6, since 6.Ne6 is a known trap. Develop first and play ...h6 only after Qe2. }
+      5... Ngf6 6. Bd3 e6 7. N1f3 Bd6 8. Qe2 h6 9. Ne4 Nxe4 10. Qxe4 )
+    5... Ngf6 6. Nxf6+
+    ( 6. Ng3 e6 7. Bd3 c5 8. O-O cxd4 9. Nxd4 Bc5 10. Nb3 Be7 )
+    6... Nxf6 7. Ne5 Be6 8. Be2 g6 9. O-O Bg7 10. c4 )
+  ( 4... Nf6 { Idea: Black offers a knight trade on f6 and accepts broken pawns for open lines and quick development. }
+    5. Nxf6+ exf6 { Name: Tartakower.
+    Idea: Taking with the e-pawn keeps the king safe and frees the f8 bishop. In return White has a healthy queenside majority.
+    White: Simple development and castling, then use the extra queenside pawn in the endgame.
+    Black: Fast development with ...Bd6, ...O-O and ...Re8, and play for piece activity before the endgame comes. }
+    ( 5... gxf6 { Name: Bronstein-Larsen.
+      Idea: Taking with the g-pawn ruins the kingside structure but opens the g-file and keeps a pawn on e7 to cover d6 and f6.
+      White: Develop quietly, castle short and go after the loose black pawns.
+      Black: ...Bf5, ...e6 and ...Qc7, castle long and use the g-file against the white king. }
+      6. c3 Bf5 7. Nf3 e6 8. g3 Nd7 9. Bg2 )
+    6. c3 Bd6 7. Bd3 O-O 8. Qc2 Re8+ 9. Ne2 h5 )
+5. Ng3 Bg6 6. h4 h6 7. Nf3 Nd7 8. h5 Bh7 9. Bd3 Bxd3 10. Qxd3 e6
+*

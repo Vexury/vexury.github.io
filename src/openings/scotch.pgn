@@ -1,0 +1,35 @@
+[Opening "Scotch Game"]
+[Side "White"]
+[Group "e4"]
+[Order "9"]
+[Summary "white opens the centre on move 3; space and fast development; black often ends up with doubled c-pawns"]
+[Status "draft"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 {
+Idea: White opens the centre at once. After 3...exd4 4.Nxd4 the knight sits in the middle of the board and White has more space.
+White: Develop quickly, often trade on c6 and use the extra space.
+Black: Hit the d4 knight and e4, and use the open lines for the pieces. }
+3... exd4 4. Nxd4 {
+Watch: Besides 4...Nf6 and 4...Bc5 club players like 4...Qh4, which attacks e4. The main line is 5.Nc3 Bb4 6.Be2. If Black then takes on e4, White gets fast development and Nb5 against c7. }
+4... Nf6 { Name: Schmidt.
+Idea: The knight hits e4.
+White: 5.Nxc6 bxc6 6.e5 kicks the knight and takes space.
+Black: Attack e5 with ...Qe7 and ...d6. Black gets the bishop pair and open lines in return for the damaged pawns. }
+  ( 4... Bc5 { Name: Classical.
+    Idea: The bishop hits the d4 knight and looks at f2.
+    White: 5.Nxc6 takes the knight off before ...Qf6 adds pressure.
+    Black: Fast development, ...Qf6 and ...Ne7, and quick castling. }
+    5. Nxc6 Qf6 { Watch: ...Qxf2 is mate, and the c6 knight is attacked too. 6.Qd2 covers f2 and lets Black take back on c6. }
+    6. Qd2 dxc6 7. Nc3 Be6 8. Na4 { Idea: The knight goes after the c5 bishop, Black's best piece. }
+    8... Rd8 9. Bd3 Bd4 10. O-O )
+5. Nxc6 bxc6 6. e5 { Name: Mieses.
+Idea: e5 kicks the knight and gains space. Most of the game turns around this pawn.
+Black: Attack e5 and undermine it with ...d6 and ...f6. }
+6... Qe7 { Idea: The queen pins e5 to the white king, so exf6 is not possible. 7.Qe2 breaks the pin, and the knight goes to d5. }
+7. Qe2 Nd5 8. c4 { Idea: c4 kicks the knight again. Black chooses between ...Ba6, which pins c4 to the queen, and ...Nb6. }
+8... Ba6
+  ( 8... Nb6 { Idea: The knight drops back, and ...Qe6 next hits the c4 pawn. }
+    9. Nc3 Qe6 10. Qe4 )
+9. b3 { Idea: b3 protects c4 for good. The queen on e2 still blocks the f1 bishop, so White frees it later with g3 and Bg2, or moves the queen to f2. }
+9... g6 10. f4 d6
+*

@@ -1,0 +1,41 @@
+[Opening "Scandinavian Defense"]
+[Side "Black"]
+[Group "e4"]
+[Order "5"]
+[Summary "black opens game; black loses time recapturing; white has more space"]
+[Status "draft"]
+
+1. e4 d5 {
+Idea: d5 hits e4 straight away and opens the centre on move one. Black gets easy development, but the queen or knight that takes back on d5 gets chased.
+Watch: Most players take with 2.exd5. Have an answer ready for 2.Nc3 too. }
+2. exd5
+  ( 2. Nc3 { Idea: White keeps the e-pawn and develops instead of taking.
+    Black: Gain space with ...d4, then ...e5 and ...Be6. }
+    2... d4 3. Nce2 e5 4. Ng3 Be6 5. Nf3 f6 6. Bb5+ c6 7. Ba4 )
+2... Qxd5 {
+Idea: The queen takes back at once and Black has the pawn back. The price is time, since Nc3 hits the queen next move.
+White: Develop with tempo on the queen, then use the extra space for a quick attack.
+Black: Put the queen on a safe square and develop fast with ...Nf6, ...c6 and a bishop outside the pawn chain. }
+  ( 2... Nf6 { Idea: Black takes back on d5 with the knight a move later. The queen stays home, so there is less time lost.
+    White: Hold on to the pawn with c4, or give it back and grab the centre with d4.
+    Black: Win the pawn back, then develop and hit the white centre. }
+    3. d4 { Idea: White lets the pawn go and takes the centre. Black takes back with the knight and often fianchettoes with ...g6 and ...Bg7. }
+    ( 3. c4 { Watch: 3...c6 gives up a pawn if White keeps it with 4.dxc6. 4.d4 is the usual reply and leads into the Panov Attack of the Caro-Kann. }
+      3... c6 4. d4 cxd5 5. Nc3 e6 6. Nf3 Bb4 7. cxd5 Nxd5 8. Bd2 Nc6 9. Bd3 O-O 10. O-O )
+    ( 3. Bb5+ { Idea: The check gains time before Black wins back the pawn. 3...Bd7 blocks, and the knight takes on d5 next.
+      Black: Take back with the knight, then ...Bf5 and ...e6 for a calm setup. }
+      3... Bd7 4. Be2 Nxd5 5. d4 Bf5 6. Nf3 e6 7. O-O Be7 8. a3 O-O 9. c4 Nb6 10. Nc3 )
+    3... Nxd5 4. Nf3 g6 5. c4 Nb6 6. Nc3 Bg7 7. c5 Nd5 8. Bc4 c6 9. O-O O-O )
+3. Nc3 Qa5 { Note: Black plays c6 for Qc7.
+Idea: From a5 the queen pins the c3 knight once White plays d4. Black follows with ...Nf6, ...c6 and ...Bf5. The pawn on c6 gives the queen a way back to c7 later.
+White: Develop with Bc4 and Bd2, then look for a knight jump from c3 that uncovers an attack on the queen.
+Watch: Once the bishop is on d2, check Nd5 and Nb5 before every move. The queen has few squares on a5. }
+  ( 3... Qd8 { Idea: The queen goes all the way home, where nothing can chase it. It is passive but solid.
+    Black: ...Nf6, ...Bg4 and ...c6, then ...e6 and a quiet setup like the Caro-Kann. }
+    4. d4 Nf6 5. Nf3 Bg4 6. h3 Bxf3 7. Qxf3 c6 8. Be3 e6 9. Bd3 Nbd7 10. O-O )
+  ( 3... Qd6 { Note: Black castles queenside.
+    Idea: The queen stays central on d6. Black plays ...a6, ...Nf6, ...Bg4 and ...Nc6, then castles long.
+    Watch: Nb5 hits the queen and c7 at the same time. An early ...a6 takes b5 away from the knight. }
+    4. d4 Nf6 5. Nf3 a6 6. g3 Bg4 7. Bg2 Nc6 8. O-O O-O-O 9. d5 Ne5 10. Bf4 Nxf3+ )
+4. d4 Nf6 5. Nf3 c6 6. Bc4 Bf5 7. Bd2 e6 8. Qe2 Bb4 9. O-O-O Nbd7 10. a3 Bxc3 11. Bxc3 Qc7
+*

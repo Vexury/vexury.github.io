@@ -1,0 +1,63 @@
+[Opening "Ruy López"]
+[Side "White"]
+[Group "e4"]
+[Order "7"]
+[Summary "complex play; white has long term pressure; extensive theory; lots of defenses viable"]
+[Status "draft"]
+
+1. e4 e5 2. Nf3 Nc6 3. Bb5 {
+Idea: The bishop attacks the knight that guards e5. There is no threat yet, since 4.Bxc6 dxc6 5.Nxe5 Qd4 wins the pawn back, but the pressure stays for a long time.
+White: Castle, play c3 and d4 for a big centre, and keep the bishop on the a2-g8 diagonal after it drops back.
+Watch: Black has many defences. The Berlin and the Marshall are the two that need the most preparation. }
+3... a6 { Idea: Black asks the bishop right away. White usually retreats to a4 and keeps the pressure on c6 for later. }
+  ( 3... Nf6 { Name: Berlin.
+    Idea: Black counterattacks e4 straight away instead of asking the bishop.
+    White: Castle and let Black take on e4. 5.d4 wins the pawn back and opens the centre. }
+    4. O-O
+    ( 4. d3 { Name: Anti-Berlin.
+      Idea: White covers e4 with a pawn and avoids the Berlin endgame. The game stays slow and full of pieces.
+      White: c3, O-O, Nbd2 and Re1, then the knight goes via f1 to g3. }
+      4... Bc5 5. c3 O-O 6. O-O d6 7. Nbd2 a6 8. Ba4 Ba7 9. h3 Ne7 10. Re1 Ng6 )
+    ( 4. Nc3 { Name: Four Knights: Spanish.
+      Idea: White covers e4 with the knight and the game turns into a quiet Four Knights.
+      White: Castle, d3, then Bg5 to pin the f6 knight. }
+      4... Bb4 5. O-O O-O 6. d3 d6 7. Bg5 Bxc3 8. bxc3 Qe7 9. Re1 Nd8 10. d4 Ne6 )
+    4... Nxe4 5. d4 { Note: exd4 is bad.
+    Watch: After 5...exd4 6.Re1 the e4 knight is pinned to the black king. Black usually plays 5...Nd6. }
+    5... Nd6 6. Bxc6 dxc6 7. dxe5 Nf5 { Note: Now queen trade.
+    Idea: 8.Qxd8+ Kxd8 gives the Berlin endgame. Black has lost the right to castle and has doubled c-pawns, but keeps the bishop pair.
+    White: Use the kingside pawn majority and the cramping pawn on e5. h3, Nc3 and Rd1 are the usual moves. }
+    8. Qxd8+ Kxd8 9. Nc3 Ke8 10. h3 h5 )
+  ( 3... f5 { Name: Schliemann-Jaenisch Gambit.
+    Idea: Black hits e4 with the f-pawn and wants to attack down the f-file.
+    White: 4.Nc3, take back on e4 with the knight, develop and castle. The open f-file also exposes the black king.
+    Watch: 4.exf5 lets Black play 4...e4 with tempo on the f3 knight. }
+    4. Nc3 fxe4 5. Nxe4 Nf6 6. Nxf6+ Qxf6 7. Qe2 Be7 8. Bxc6 bxc6 9. Nxe5 Qe6 10. d4 )
+4. Ba4
+  ( 4. Bxc6 { Name: Exchange.
+    Idea: White gives up the bishop pair for a better pawn structure. In an endgame the white kingside majority can make a passed pawn, and Black's doubled c-pawns cannot.
+    White: Castle, play d4 and steer toward a queen trade.
+    Watch: After 5.O-O Bg4 6.h3 h5, leave the bishop alone. 7.hxg4 hxg4 opens the h-file for Black's rook and queen. }
+    4... dxc6 { Note: Only move. }
+    5. O-O f6 6. d4 exd4 7. Nxd4 c5 8. Nb3 Qxd1 9. Rxd1 Bg4 10. f3 Be6 )
+4... Nf6 5. O-O { Name: Main.
+Idea: White castles and does not defend e4. If Black takes, Re1 or d4 wins it back while the black king is still in the centre.
+White: c3 and d4 for a big centre, then the b1 knight goes d2, f1 and g3. }
+5... Be7 { Name: Closed.
+Idea: Black defends calmly and lets White keep the centre for now.
+White: Re1, c3, h3 and d4, then the knight goes via d2 and f1 to g3 for play on the kingside.
+Watch: After 8.c3 Black can play the Marshall gambit 8...d5. Know the main line before you allow it. }
+  ( 5... Nxe4 { Name: Open.
+    Idea: Black takes the pawn and gets free piece play. White opens the centre with 6.d4 while the black king is still on e8.
+    White: Take on e5 with the d-pawn, then c3 and Nbd2 to go after the e4 knight.
+    Black: ...b5, ...d5 and ...Be6 hold the knight on e4. }
+    6. d4 b5 7. Bb3 d5 8. dxe5 Be6 9. Nbd2 Nc5 10. c3 Be7 )
+6. Re1 b5 7. Bb3 O-O 8. c3 d5 { Name: Marshall Attack. Note: Black gambits a pawn but attacks White.
+Idea: Black gives up the e5 pawn for fast development and an attack on the white king.
+White: Take the pawn, bring the rook back to e1 and develop with Be3 and Nd2. Against ...Qh4, g3 keeps the king safe.
+Watch: Black's queen and bishops aim at h2 and h3. Do not grab more material while the queenside is still undeveloped. }
+  ( 8... d6 { Idea: The usual Closed setup. Black keeps e5 solid and plays on the queenside with ...Na5 and ...c5.
+    White: h3 stops ...Bg4. Then d4 and Nbd2-f1-g3 for play on the kingside. }
+    9. h3 Na5 10. Bc2 c5 11. d4 Qc7 12. Nbd2 )
+9. exd5 Nxd5 10. Nxe5 Nxe5 11. Rxe5 c6 12. d4 Bd6
+*

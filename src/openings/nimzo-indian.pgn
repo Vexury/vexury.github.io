@@ -1,0 +1,51 @@
+[Opening "Nimzo-Indian Defense"]
+[Side "Black"]
+[Group "d4"]
+[Order "1"]
+[Summary "the pin on c3 fights for e4; Black gives the bishop for doubled pawns; solid, many plans"]
+[Status "draft"]
+
+1. d4 Nf6 2. c4 e6 {
+Watch: Not every White player allows the pin. After 3.Nf3 Black plays 3...b6, the Queen's Indian. 3.g3 is the Catalan. }
+3. Nc3 Bb4 {
+Idea: The bishop pins the c3 knight, so e4 is hard for White to play. Black is ready to take on c3 and leave White with doubled c-pawns.
+White: Get the bishop pair and build a centre with f3 and e4 later. a3 asks the bishop at once.
+Black: Control e4 with ...Ne4, ...b6 and ...Bb7, and go after the doubled c-pawns with ...c5, ...Nc6 and ...b6. }
+4. e3 { Name: Rubinstein.
+Idea: White develops quietly with Bd3, Nf3 and castles. If Black takes on c3, White takes back with the b-pawn.
+Black: Castle, then hit the centre with ...d5 and ...c5. }
+  ( 4. Qc2 { Name: Classical.
+    Idea: The queen covers c3, so after ...Bxc3 White takes back with the queen and gets no doubled pawns. White keeps the bishop pair.
+    Black: Castle, take on c3 after a3, then ...b6 and ...Bb7 for the light squares and e4.
+    Watch: Here ...Bxc3 does not double White's pawns. Only trade when a3 forces it or when it wins time. }
+    4... O-O 5. a3 Bxc3+ 6. Qxc3 b6 7. Bg5 Bb7 8. f3 h6 9. Bh4 d5 10. e3 )
+  ( 4. Nf3 { Name: Three Knights.
+    Idea: Normal development. White keeps Bg5 ready to pin the f6 knight. }
+    4... b6 { Idea: ...b6 and ...Bb7 aim at e4, like in the Queen's Indian. }
+    5. Bg5 Bb7 6. e3 h6 7. Bh4 g5 8. Bg3
+    8... Ne4 { Idea: After ...g5 the knight jumps to e4. Black takes on c3 next and White's pawns get doubled. }
+    9. Qc2 Bxc3+ 10. bxc3 d6 )
+  ( 4. f3 { Name: Kmoch.
+    Idea: White prepares e4 at once and ignores the pin.
+    Black: Hit the centre with ...d5 and ...c5 before e4 comes. }
+    4... d5 5. a3 Bxc3+ 6. bxc3 c5 7. cxd5 Nxd5 8. dxc5
+    8... Qa5 { Idea: The queen hits c3 and wins back the c5 pawn later. }
+    9. e4 Ne7 10. Be3 )
+  ( 4. a3 { Name: Sämisch.
+    Idea: White forces the trade on c3 and takes the bishop pair. The doubled pawns support a big centre with e3, Bd3 and e4.
+    Black: ...c5, ...Nc6 and ...b6, then ...Ba6 and ...Na5 against the weak c4 pawn. }
+    4... Bxc3+ 5. bxc3 c5 6. e3 Nc6 7. Bd3 O-O 8. Ne2 b6 9. e4
+    9... Ne8 { Idea: The knight steps away from a Bg5 pin and makes room for ...f5 against White's kingside push. }
+    10. O-O )
+4... O-O
+  ( 4... c5 { Idea: Black hits d4 right away. }
+    5. Bd3 Nc6 6. Nf3 Bxc3+ 7. bxc3
+    7... d6 { Name: Hübner.
+    Idea: Black gives up the bishop and closes the centre with ...e5. In a closed position the c3 and c4 pawns are targets and the white bishops have little scope.
+    White: Open the position for the bishops with e4 and f4, or push d5 and attack on the kingside.
+    Black: ...e5 and castle, then ...b6 and ...Na5 against c4. }
+    8. O-O e5 9. Nd2 O-O 10. Rb1 )
+5. Bd3 d5 6. Nf3 c5 7. O-O Nc6 8. a3 Bxc3 9. bxc3
+9... dxc4 { Idea: Black takes on c4 so the white bishop has to move again. Next come ...Qc7 and ...e5. }
+10. Bxc4 Qc7
+*
