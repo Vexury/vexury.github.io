@@ -213,7 +213,9 @@ export function createTreeView(pane, { onGo }) {
     const at = body.scrollTop;
     if (top >= at + 24 && top + r.height <= at + view - 24) return;
     const y = Math.max(0, Math.min(top - view * 0.3, body.scrollHeight - view));
-    gsap.to(body, { scrollTo: { y, autoKill: true }, duration: slow ? 0.45 : 0, ease: "power2.out", overwrite: true });
+    // "auto" only replaces an earlier scroll: overwrite: true would also kill the
+    // fade-in of an opening switch that is running on the same element.
+    gsap.to(body, { scrollTo: { y, autoKill: true }, duration: slow ? 0.45 : 0, ease: "power2.out", overwrite: "auto" });
   }
 
   // ── Desktop: one SVG ──
@@ -461,7 +463,7 @@ export function createTreeView(pane, { onGo }) {
     const at = scroller.scrollLeft;
     if (left >= at + 16 && right <= at + view - 16) return;
     const x = Math.max(0, Math.min(left - view * 0.25, scroller.scrollWidth - view));
-    gsap.to(scroller, { scrollTo: { x, autoKill: true }, duration: animate && !reduced() ? 0.4 : 0, ease: "power2.out", overwrite: true });
+    gsap.to(scroller, { scrollTo: { x, autoKill: true }, duration: animate && !reduced() ? 0.4 : 0, ease: "power2.out", overwrite: "auto" });
   }
 
   function setHead(opening) {
