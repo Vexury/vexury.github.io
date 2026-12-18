@@ -3904,7 +3904,7 @@ body.openings .site-footer { max-width: 1100px; margin-inline: auto; }
 .op-promo-btn:focus-visible { background: var(--op-control-hover) !important; }
 .op-promo-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
 
-/* Move controls sit centred under the board, flip hangs at its right edge. */
+/* Reset hangs at the board's left edge, flip at its right, the move buttons sit centred. */
 .op-controls {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -3918,6 +3918,7 @@ body.openings .site-footer { max-width: 1100px; margin-inline: auto; }
   display: flex;
   gap: 0.6rem;
 }
+.op-ctrl--reset { grid-column: 1; justify-self: start; }
 .op-ctrl--flip { grid-column: 3; justify-self: end; }
 .op-ctrl {
   display: inline-grid;
