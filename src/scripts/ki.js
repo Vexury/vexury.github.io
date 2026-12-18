@@ -154,8 +154,8 @@ function swapStage(from, to) {
 const textOf = (step) => [...step.children]
   .filter((el) => !el.dataset.b || el.dataset.b === body.dataset.branch)
   .reduce((n, el) => n + el.textContent.trim().length, 0);
-const readTime = (step) => gsap.utils.clamp(3.2, 7.5, 1.4 + textOf(step) * 0.05);
-const extra = { inbox: [0, 0.8, 0, 1], doc: [0, 1, 0], ask: [0, 0, 1.5, 0], day: [0, 2.5] };
+const readTime = (step) => gsap.utils.clamp(2.3, 5.5, 0.9 + textOf(step) * 0.035);
+const extra = { inbox: [0, 0.6, 0, 0.8], doc: [0, 0.8, 0], ask: [0, 0, 1.2, 0], day: [0, 2] };
 
 function goTo(i) {
   tl?.kill();
