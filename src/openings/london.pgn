@@ -3,7 +3,7 @@
 [Group "d4"]
 [Order "3"]
 [Summary "white's quiet system with Bf4, e3, c3 and Nd2; the same setup against everything; black hits d4 with ...c5 and trades off the f4 bishop with ...Bd6"]
-[Status "draft"]
+[Status "reviewed"]
 
 1. d4 Nf6 2. Bf4 { Name: London.
 Idea: The bishop comes out before e3 so it is not shut in. White then plays e3, c3, Nd2, Ngf3 and Bd3, nearly the same setup against anything.

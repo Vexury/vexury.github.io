@@ -3,7 +3,7 @@
 [Group "e4"]
 [Order "12"]
 [Summary "white's answer to 1...c5 without open Sicilian theory; c3 prepares d4 and a full pawn centre; quiet development, black's usual plans don't fit"]
-[Status "draft"]
+[Status "reviewed"]
 
 1. e4 c5 2. c3 { Name: Alapin.
 Idea: c3 prepares d4, and if Black takes on d4 the c-pawn takes back. White gets two pawns in the centre and skips the open Sicilian, where Black knows more theory.

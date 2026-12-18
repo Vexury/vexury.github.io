@@ -3,7 +3,7 @@
 [Group "e4"]
 [Order "13"]
 [Summary "white's answer to the French; e5 locks the centre and takes space; hold d4, attack on the kingside; black's c8 bishop stays bad"]
-[Status "draft"]
+[Status "reviewed"]
 
 1. e4 e6 2. d4 d5 3. e5 { Name: Advance.
 Idea: e5 locks the centre and takes space. Black's c8 bishop is shut in behind e6, and the f6 square is gone for the knight.

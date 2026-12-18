@@ -3,7 +3,7 @@
 [Group "e4"]
 [Order "14"]
 [Summary "white's answer to the Caro-Kann; e5 takes space and the f6 square; calm development with Nf3, Be2 and castling; little theory to learn"]
-[Status "draft"]
+[Status "reviewed"]
 
 1. e4 c6 2. d4 d5 3. e5 { Name: Advance.
 Idea: e5 takes space and the f6 square from the knight. Unlike the French, Black gets the c8 bishop out with ...Bf5 before ...e6, so the bishop is not the problem here.
