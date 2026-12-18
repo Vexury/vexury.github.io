@@ -184,7 +184,7 @@ body[data-branch="handwerk"] [data-b]:not([data-b="handwerk"]) { display: none !
   opacity: 1; visibility: visible; transform: none;
   transition: opacity 0.5s var(--ease) 0.15s, transform 0.7s var(--ease) 0.15s, visibility 0s;
 }
-.js .act-stage { grid-area: stage; align-self: center; }
+.js .act-stage { grid-area: stage; align-self: center; min-height: var(--stage-h, 0); }
 .js .act ~ .act .act-stage { opacity: 0; visibility: hidden; }
 .act.is-resetting * { transition: none !important; }
 
@@ -308,14 +308,15 @@ body[data-branch="handwerk"] [data-b]:not([data-b="handwerk"]) { display: none !
 .inv-sum span:nth-child(even), .inv-sum strong:last-child { text-align: right; }
 .inv-sum strong { color: var(--ink); font-weight: 600; }
 .inv-note {
-  margin: 0 1.1rem; padding: 0.8rem 1rem; border-radius: var(--radius-sm);
+  margin: 0 1.1rem; padding: 0 1rem; border-radius: var(--radius-sm);
   background: var(--accent-soft); border: 1px solid #F6D9AE;
-  opacity: 0; transform: translateY(10px);
-  transition: opacity 0.5s var(--ease), transform 0.6s var(--ease);
+  display: grid; grid-template-rows: 0fr; opacity: 0;
+  transition: grid-template-rows 0.6s var(--ease), opacity 0.5s, padding 0.6s var(--ease);
 }
+.inv-note > * { overflow: hidden; min-height: 0; }
 .inv-note strong { display: block; font-size: 0.85rem; color: var(--accent-ink); margin-bottom: 0.2rem; }
 .inv-note p { color: var(--ink); font-size: 0.875rem; }
-.act-doc[data-state="2"] .inv-note { opacity: 1; transform: none; }
+.act-doc[data-state="2"] .inv-note { grid-template-rows: 1fr; opacity: 1; padding: 0.8rem 1rem; }
 .inv-status { display: flex; align-items: center; gap: 0.5rem; padding: 0.9rem 1.35rem 1.1rem; color: var(--ink-3); font-size: 0.85rem; opacity: 0; transition: opacity 0.4s 0.3s; }
 .inv-status .dot { --hue: var(--accent); }
 .act-doc[data-state="2"] .inv-status { opacity: 1; }
@@ -543,7 +544,7 @@ section > h2 { font-size: clamp(2rem, 3.4vw, 3rem); margin-bottom: 2.75rem; max-
 
 /* ── Without JS: show every stage in its final state ────────────── */
 .no-js .mail .tag, .no-js .mail .dot, .no-js .inv-check, .no-js .inv-status, .no-js .sources li, .no-js .draft, .no-js .approved { opacity: 1; transform: none; }
-.no-js .inv-note { opacity: 1; transform: none; }
+.no-js .inv-note { grid-template-rows: 1fr; opacity: 1; padding: 0.8rem 1rem; }
 
 /* ── Narrow screens: stage sticks on top, text scrolls below ────── */
 @media (max-width: 920px) {
@@ -556,6 +557,7 @@ section > h2 { font-size: clamp(2rem, 3.4vw, 3rem); margin-bottom: 2.75rem; max-
   .js .player { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; grid-template-areas: "nav" "cap" "stage"; row-gap: 1.25rem; }
   .no-js .act { grid-template-columns: minmax(0, 1fr); row-gap: 1.5rem; }
   .js .step, .js .act-stage { align-self: start; }
+  .act-stage { align-items: flex-start; }
   .step { gap: 0.6rem; max-width: none; }
   .step h2 { font-size: 1.4rem; }
   .step p:not(.clock) { font-size: 1rem; }
@@ -625,8 +627,20 @@ section > h2 { font-size: clamp(2rem, 3.4vw, 3rem); margin-bottom: 2.75rem; max-
   .bars { height: 88px; }
 }
 
+@media (min-width: 921px) and (max-height: 720px) {
+  .inv-label small, .stat-detail { display: none; }
+  .mail:nth-child(n+12) { display: none; }
+  .bars { height: 72px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  /* No playback: a station is a tab that shows its end state and all of its steps. */
+  .play { display: none; }
+  .js .act.is-current .act-steps { grid-area: cap; align-self: center; display: flex; flex-direction: column; gap: 1.6rem; }
+  .js .act.is-current .step { opacity: 1; visibility: visible; transform: none; align-self: flex-start; }
+  .js .act.is-current .clock { font-size: 1.9rem; }
+  .js .act.is-current .step h2 { font-size: 1.4rem; }
   *, *::before, *::after { transition-duration: 0.01ms !important; transition-delay: 0s !important; }
   .net-orbit, .net-status i { animation: none; }
 }

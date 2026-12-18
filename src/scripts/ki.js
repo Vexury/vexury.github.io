@@ -15,6 +15,7 @@ const acts = [...document.querySelectorAll(".act")];
 const stations = [...document.querySelectorAll("[data-go]")];
 const fills = stations.map((b) => b.querySelector(".fill i"));
 const playBtn = document.querySelector(".play");
+const player = document.querySelector(".player");
 const activeOf = (act) => act.querySelector(`.act-stage [data-b="${body.dataset.branch}"]`);
 
 // ── Player state ────────────────────────────────────────────────────
@@ -112,6 +113,27 @@ function resetAct(act) {
   act.classList.remove("is-resetting");
 }
 
+// The stage keeps the height of the tallest card in its end state, so a card that grows never moves the page.
+function measureStage() {
+  if (flip) { flip.progress(1).kill(); flip = null; }
+  let max = 0;
+  acts.forEach((act) => {
+    const ui = activeOf(act);
+    if (!ui) return;
+    const state = act.dataset.state;
+    const grouped = ui.classList.contains("is-grouped");
+    act.classList.add("is-resetting");
+    act.dataset.state = act.querySelectorAll(".step").length;
+    ui.classList.remove("is-grouped");
+    max = Math.max(max, ui.offsetHeight);
+    act.dataset.state = state;
+    ui.classList.toggle("is-grouped", grouped);
+    void ui.offsetHeight;
+    act.classList.remove("is-resetting");
+  });
+  player.style.setProperty("--stage-h", `${max}px`);
+}
+
 function swapStage(from, to) {
   const out = acts[from].querySelector(".act-stage");
   const inn = acts[to].querySelector(".act-stage");
@@ -129,7 +151,10 @@ function swapStage(from, to) {
 }
 
 // ── Playback: one short timeline per station ────────────────────────
-const readTime = (step) => gsap.utils.clamp(3.2, 7.5, 1.4 + step.innerText.length * 0.05);
+const textOf = (step) => [...step.children]
+  .filter((el) => !el.dataset.b || el.dataset.b === body.dataset.branch)
+  .reduce((n, el) => n + el.textContent.trim().length, 0);
+const readTime = (step) => gsap.utils.clamp(3.2, 7.5, 1.4 + textOf(step) * 0.05);
 const extra = { inbox: [0, 0.8, 0, 1], doc: [0, 1, 0], ask: [0, 0, 1.5, 0], day: [0, 2.5] };
 
 function goTo(i) {
@@ -144,6 +169,12 @@ function goTo(i) {
   const act = acts[i];
   swapStage(from, i);
   resetAct(act);
+  if (reduced.matches) {
+    tl = null;
+    gsap.set(fills[i], { scaleX: 1 });
+    applyState(act, act.querySelectorAll(".step").length);
+    return;
+  }
   setStep(act, 1);
 
   tl = gsap.timeline({ paused: true, onComplete: () => (i < acts.length - 1 ? goTo(i + 1) : finish()) });
@@ -177,6 +208,9 @@ playBtn.addEventListener("click", () => {
 stations.forEach((b, i) => b.addEventListener("click", () => { userPaused = false; goTo(i); }));
 
 resetAct(acts[0]);
+measureStage();
+ScrollTrigger.addEventListener("refreshInit", measureStage);
+if (reduced.matches) goTo(0);
 ScrollTrigger.create({
   trigger: ".player",
   start: "top 75%",
