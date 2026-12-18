@@ -32,6 +32,8 @@ if (desk && data) {
 
   const board = new Board(desk.querySelector("[data-op-board]"), {
     pieceUrl: (code) => `/images/pieces/merida/${code}.svg`,
+    ranks: desk.querySelector("[data-op-ranks]"),
+    files: desk.querySelector("[data-op-files]"),
     targets: (from) => {
       if (!legal) legal = new Chess(session.fen());
       return legal.moves({ square: from, verbose: true }).map((m) => m.to);

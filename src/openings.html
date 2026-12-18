@@ -88,8 +88,12 @@ bodyClass: openings
         <svg class="op-select-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
       </label>
       {%- endif %}
-      <div class="op-board-frame">
-        <div class="op-board" data-op-board></div>
+      <div class="op-board-wrap">
+        <div class="op-ranks" data-op-ranks aria-hidden="true"></div>
+        <div class="op-board-frame">
+          <div class="op-board" data-op-board></div>
+        </div>
+        <div class="op-files" data-op-files aria-hidden="true"></div>
       </div>
       <div class="op-controls">
         <button class="op-ctrl" type="button" data-op="flip" aria-label="Flip board" title="Flip board">
