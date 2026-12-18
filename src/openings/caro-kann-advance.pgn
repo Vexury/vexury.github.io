@@ -1,0 +1,24 @@
+[Opening "Advance Caro-Kann"]
+[Side "White"]
+[Group "e4"]
+[Order "14"]
+[Summary "white's answer to the Caro-Kann; e5 takes space and the f6 square; calm development with Nf3, Be2 and castling; little theory to learn"]
+[Status "draft"]
+
+1. e4 c6 2. d4 d5 3. e5 { Name: Advance.
+Idea: e5 takes space and the f6 square from the knight. Unlike the French, Black gets the c8 bishop out with ...Bf5 before ...e6, so the bishop is not the problem here.
+White: Develop calmly with Nf3, Be2 and castling, keep the e5 pawn, and play c3 or c4 later.
+Black: ...Bf5, ...e6, then ...c5 against d4, with ...Nd7 and ...Ne7 behind it. }
+3... Bf5
+  ( 3... c5 { Idea: Black hits d4 at once and gives up a move, since the c-pawn moves twice. }
+    4. dxc5 { Idea: White takes and keeps the pawn as long as it is safe. Black spends time winning it back. }
+    4... e6 5. Nf3 Bxc5 6. Bd3 { Idea: Normal development with an extra move. The bishop on d3 points at the kingside. }
+    6... Ne7 7. O-O Nbc6 8. Nbd2 )
+4. Nf3 { Name: Short.
+Idea: White develops quietly and keeps the space. No sharp theory, just good piece play. }
+4... e6 5. Be2 { Idea: Be2 and castling. The bishop stays out of reach of ...Bxd3 trades. }
+5... Nd7
+  ( 5... c5 6. Be3 { Idea: Be3 adds a defender to d4 and eyes c5. If Black takes on d4, Nxd4 keeps the knight in the centre and hits the f5 bishop. } )
+6. O-O Ne7 7. Nbd2 { Idea: The knight heads for b3, where it covers d4 and looks at c5. }
+7... h6 8. Nb3 { Watch: Black often goes ...g5 to grab kingside space. Then White hits back in the centre with c4, not on the kingside. }
+*

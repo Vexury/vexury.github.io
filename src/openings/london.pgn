@@ -1,0 +1,24 @@
+[Opening "London System"]
+[Side "Black"]
+[Group "d4"]
+[Order "3"]
+[Summary "white's quiet system with Bf4, e3, c3 and Nd2; the same setup against everything; black hits d4 with ...c5 and trades off the f4 bishop with ...Bd6"]
+[Status "draft"]
+
+1. d4 Nf6 2. Bf4 { Name: London.
+Idea: The bishop comes out before e3 so it is not shut in. White then plays e3, c3, Nd2, Ngf3 and Bd3, nearly the same setup against anything.
+White: Build the pyramid d4, e3, c3, then Ne5 and sometimes f4 or h4 for a kingside attack.
+Black: The same plan every time: ...e6, ...c5 against d4, ...d5, ...Nc6 and ...Bd6 to trade off the f4 bishop. Without that bishop the London has little left.
+Watch: The same setup also comes via 2.Nf3 and 3.Bf4. Two lookalikes need their own answer: 2.Nc3 with Bf4 is the Jobava London, 2.Bg5 is the Trompowsky. }
+  ( 2. Nf3 { Note: The usual move order of London players who also want to avoid other systems. }
+    2... e6 3. Bf4 c5 4. e3 Nc6 5. c3 d5 6. Nbd2 Bd6 { Note: The same position as the main line after 6...Bd6. } )
+2... e6
+3. e3 c5 { Idea: c5 hits d4 at once. The bishop has left c1, so b2 is loose, and ...Qb6 can join the pressure later. }
+4. c3 { Idea: c3 supports d4. This is the normal London answer. }
+4... Nc6 5. Nd2 d5 6. Ngf3 Bd6 { Idea: The bishop offers a trade on f4. If White takes, ...Qxd6 develops the queen. If White steps back, the bishop still covers e5. }
+7. Bg3 { Idea: White keeps the bishop and gives up control of e5 a little. }
+  ( 7. Bxd6 Qxd6 { Idea: The London bishop is gone, and Black has nothing left to fear. }
+    8. Bd3 e5 { Idea: With the bishops traded, ...e5 frees Black's game and opens the c8 bishop. After 9.dxe5 Nxe5 10.Nxe5 Qxe5 Black is fine. } )
+7... O-O 8. Bd3 b6 { Idea: b6 and ...Bb7 put the last minor piece on the long diagonal. }
+9. O-O Bb7 10. Ne5 { Watch: The knight on e5 with Qf3 or f4 behind it is White's attack. Take it off with ...Bxe5, or challenge it with ...Ne7 and ...Nd7, and the attack is gone. }
+*

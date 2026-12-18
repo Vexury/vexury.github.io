@@ -1,0 +1,25 @@
+[Opening "Advance French"]
+[Side "White"]
+[Group "e4"]
+[Order "13"]
+[Summary "white's answer to the French; e5 locks the centre and takes space; hold d4, attack on the kingside; black's c8 bishop stays bad"]
+[Status "draft"]
+
+1. e4 e6 2. d4 d5 3. e5 { Name: Advance.
+Idea: e5 locks the centre and takes space. Black's c8 bishop is shut in behind e6, and the f6 square is gone for the knight.
+White: Hold d4 with c3 and Nf3, castle, then use the space on the kingside.
+Black: Everything goes against d4: ...c5, ...Nc6, ...Qb6 and later ...Nge7-f5.
+Watch: Count attackers and defenders on d4 every move. As long as d4 holds, White has the easier game. }
+3... c5 4. c3 { Idea: c3 supports d4. If Black takes on d4, the c-pawn takes back and the chain stays intact. }
+4... Nc6
+  ( 4... Qb6 5. Nf3 Nc6 { Note: Back to the main line by another order. } )
+5. Nf3 Qb6 { Idea: The queen joins the attack on d4 and looks at b2. }
+6. a3 { Idea: a3 prepares b4 to grab space on the queenside. If Black answers ...c4, the queenside is closed and White plays on the kingside. }
+  ( 6. Bd3 { Name: Milner-Barry.
+    Idea: White develops and lets the d4 pawn go for time and attacking chances.
+    Watch: After 6...cxd4 7.cxd4 Nxd4? 8.Nxd4 Qxd4 9.Bb5+ the bishop checks and the queen on d1 takes the queen on d4. Club players fall for this often. }
+    6... cxd4 7. cxd4 Bd7 8. O-O Nxd4 9. Nxd4 Qxd4 10. Nc3 { Idea: White is a pawn down but far ahead in development. Qe2, Rd1 and Nb5 come with tempo against the queen. } )
+6... c4 7. Nbd2 Na5 8. Rb1 { Idea: Rb1 prepares b4 anyway. Black's knight on a5 hits b3 but is far from the kingside. }
+8... Bd7 9. h4 { Idea: With the queenside closed, White takes kingside space with h4 and h5. }
+9... Ne7 10. h5
+*

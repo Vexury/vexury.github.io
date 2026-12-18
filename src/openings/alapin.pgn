@@ -1,0 +1,23 @@
+[Opening "Alapin Sicilian"]
+[Side "White"]
+[Group "e4"]
+[Order "12"]
+[Summary "white's answer to 1...c5 without open Sicilian theory; c3 prepares d4 and a full pawn centre; quiet development, black's usual plans don't fit"]
+[Status "draft"]
+
+1. e4 c5 2. c3 { Name: Alapin.
+Idea: c3 prepares d4, and if Black takes on d4 the c-pawn takes back. White gets two pawns in the centre and skips the open Sicilian, where Black knows more theory.
+White: d4 next, then Nf3, Bd3 or Bc4, and castle. The b1 knight has lost c3, so it comes out via d2 or a3.
+Black: Hit e4 before d4 is supported, with ...Nf6 or ...d5.
+Watch: Against 2...d6 3.d4 Nf6 do not push on autopilot. 4.dxc5 is a trap: after 4...Nxe4? 5.Qa4+ the queen picks up the e4 knight. }
+2... Nf6 { Idea: The knight hits e4, and c3 has taken the natural way to defend it. }
+  ( 2... d5 { Idea: Black opens the centre at once. After 3.exd5 Qxd5 the queen sits in the middle, and there is no knight on c3 to chase it.
+    White: d4 and Nf3, then Be2 and castle. Black's early queen gives White time. }
+    3. exd5 Qxd5 4. d4 Nf6 5. Nf3 Bg4 6. Be2 e6 7. h3 { Idea: h3 asks the bishop to decide before White castles. }
+    7... Bh5 8. O-O Nc6 9. Be3 cxd4 10. cxd4 { Idea: White has an isolated pawn on d4 but free pieces. Play for Nc3, Qb3 and pressure on b7 and the d-file. } )
+  ( 2... e6 3. d4 d5 4. e5 { Note: This is the Advance French, with c3 already in. Use that tree from here. } )
+3. e5 { Idea: The pawn kicks the knight before it can settle. White gains space and time. }
+3... Nd5 4. d4 cxd4 5. Nf3 { Idea: White develops first. The pawn on d4 can be taken back later with the c-pawn or the queen. }
+5... Nc6 6. Bc4 { Idea: The bishop hits the d5 knight, which has no good square. }
+6... Nb6 7. Bb3 d5 8. exd6 Qxd6 9. O-O Be6 10. Bxe6 Qxe6 { Idea: White is ahead in development and takes back on d4 next with cxd4 or Nxd4. Play for quick Na3-b5 and the open centre. }
+*
