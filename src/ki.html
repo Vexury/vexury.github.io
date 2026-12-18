@@ -49,6 +49,9 @@ permalink: /ai/
     <symbol id="i-steth" viewBox="0 0 24 24"><path d="M6 3.5H4.8v5a4.7 4.7 0 0 0 9.4 0v-5H13"/><path d="M9.5 13.2v1.8a5 5 0 0 0 10 0v-2"/><circle cx="19.5" cy="11" r="2"/></symbol>
     <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0 5 5l-1.2-3.8zM14.7 6.3a4.5 4.5 0 0 0-5.6 5.6L3.8 17.2a1.9 1.9 0 0 0 2.7 2.7l5.3-5.3a4.5 4.5 0 0 0 5.6-5.6"/></symbol>
     <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.8v12.4a.8.8 0 0 0 1.2.7l9.6-6.2a.8.8 0 0 0 0-1.4L9.2 5.1a.8.8 0 0 0-1.2.7z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor" stroke="none"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4"/><path d="M4.5 4v4.5H9"/></symbol>
     <symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375M6.003 5.125A3 3 0 0 0 6.401 6.5M3.477 10.896a4 4 0 0 1 .585-.396M19.938 10.5a4 4 0 0 1 .585.396M6 18a4 4 0 0 1-1.967-.516M19.967 17.484A4 4 0 0 1 18 18"/></symbol>
   </svg>
 
@@ -114,7 +117,8 @@ permalink: /ai/
       </ul>
     </section>
 
-    <section class="story-head" aria-labelledby="story-h">
+    <section class="story" aria-labelledby="story-h">
+    <div class="story-head">
       <h2 id="story-h">Beispiel: ein Dienstag mit KI</h2>
       <div class="switch switch-lg" role="group" aria-label="Beispielbetrieb">
         {%- for b in ki.branches %}
@@ -122,11 +126,26 @@ permalink: /ai/
         {%- endfor %}
       </div>
       <p class="fine">Namen, Mails und Beträge sind erfunden.</p>
-    </section>
+    </div>
 
-    <section class="act act-inbox" data-act="inbox" data-state="0" aria-label="Ein Tag mit KI: Posteingang">
+    <div class="player">
+      <div class="track" role="group" aria-label="Stationen des Tages">
+        <button type="button" class="play" data-mode="play" aria-label="Abspielen">
+          <svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg>
+          <svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg>
+          <svg class="i-replay" aria-hidden="true"><use href="#i-replay"/></svg>
+        </button>
+        <ol>
+          <li><button type="button" data-go="0" aria-current="step"><span class="fill"><i></i></span><time>07:45</time><span>Posteingang</span></button></li>
+          <li><button type="button" data-go="1"><span class="fill"><i></i></span><time>10:00</time><span>Rechnung</span></button></li>
+          <li><button type="button" data-go="2"><span class="fill"><i></i></span><time>12:00</time><span>Anfrage</span></button></li>
+          <li><button type="button" data-go="3"><span class="fill"><i></i></span><time>17:00</time><span>Tagesstand</span></button></li>
+        </ol>
+      </div>
+
+    <div class="act act-inbox is-current" data-act="inbox" data-state="0">
       <div class="act-steps">
-        <div class="step" data-step="1">
+        <div class="step is-active" data-step="1">
           <p class="clock">07:45</p>
           {%- for b in ki.branches %}
           <div class="v" data-b="{{ b.id }}">
@@ -179,9 +198,9 @@ permalink: /ai/
         </div>
         {%- endfor %}
       </div>
-    </section>
+    </div>
 
-    <section class="act act-doc" data-act="doc" data-state="0" aria-label="Ein Tag mit KI: Rechnungsprüfung">
+    <div class="act act-doc" data-act="doc" data-state="0">
       <div class="act-steps">
         <div class="step" data-step="1">
           <p class="clock">10:00</p>
@@ -235,9 +254,9 @@ permalink: /ai/
         </div>
         {%- endfor %}
       </div>
-    </section>
+    </div>
 
-    <section class="act act-ask" data-act="ask" data-state="0" aria-label="Ein Tag mit KI: Antwort mit Freigabe">
+    <div class="act act-ask" data-act="ask" data-state="0">
       <div class="act-steps">
         <div class="step" data-step="1">
           <p class="clock">12:00</p>
@@ -286,9 +305,9 @@ permalink: /ai/
         </div>
         {%- endfor %}
       </div>
-    </section>
+    </div>
 
-    <section class="act act-day" data-act="day" data-state="0" aria-label="Ein Tag mit KI: Tagesstand">
+    <div class="act act-day" data-act="day" data-state="0">
       <div class="act-steps">
         <div class="step" data-step="1">
           <p class="clock">17:00</p>
@@ -341,6 +360,8 @@ permalink: /ai/
         </div>
         {%- endfor %}
       </div>
+    </div>
+    </div>
     </section>
 
     <section class="bridge">

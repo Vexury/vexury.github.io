@@ -11,7 +11,21 @@ const head = document.querySelector(".k-head");
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 const narrow = window.matchMedia("(max-width: 920px)");
 
+const acts = [...document.querySelectorAll(".act")];
+const stations = [...document.querySelectorAll("[data-go]")];
+const fills = stations.map((b) => b.querySelector(".fill i"));
+const playBtn = document.querySelector(".play");
 const activeOf = (act) => act.querySelector(`.act-stage [data-b="${body.dataset.branch}"]`);
+
+// ── Player state ────────────────────────────────────────────────────
+let current = 0;
+let tl = null;
+let started = false;
+let finished = false;
+let userPaused = false;
+let inView = false;
+let flip = null;
+const fx = [];
 
 // ── Sample business switch ──────────────────────────────────────────
 function setBranch(id) {
@@ -19,23 +33,19 @@ function setBranch(id) {
   body.dataset.branch = id;
   document.querySelectorAll("[data-set-branch]").forEach((b) =>
     b.setAttribute("aria-pressed", String(b.dataset.setBranch === id)));
-  document.querySelectorAll(".act").forEach((act) => {
-    const state = Number(act.dataset.state);
-    act.dataset.state = "";
-    applyState(act, state, false);
-  });
+  if (started) goTo(current);
+  else resetAct(acts[current]);
   ScrollTrigger.refresh();
 }
 document.querySelectorAll("[data-set-branch]").forEach((b) =>
   b.addEventListener("click", () => setBranch(b.dataset.setBranch)));
 
-// ── Story acts: each step sets the state of its act's stage ─────────
-let flip;
+// ── Stage effects that CSS can't do alone ───────────────────────────
 function groupInbox(act, grouped, animate) {
   const ui = activeOf(act);
   if (!ui || ui.classList.contains("is-grouped") === grouped) return;
   if (flip) { flip.progress(1).kill(); flip = null; }
-  if (!animate || reduced.matches || narrow.matches) {
+  if (!animate || narrow.matches) {
     ui.classList.toggle("is-grouped", grouped);
     return;
   }
@@ -52,67 +62,133 @@ function groupInbox(act, grouped, animate) {
   });
 }
 
-function countUp(act) {
-  const ui = activeOf(act);
-  if (!ui) return;
-  ui.querySelectorAll(".stat-n").forEach((el, i) => {
+function countUp(act, animate) {
+  activeOf(act)?.querySelectorAll(".stat-n").forEach((el, i) => {
     const end = Number(el.dataset.n);
-    if (reduced.matches) { el.textContent = end; return; }
+    if (!animate) { el.textContent = end; return; }
     const o = { v: 0 };
-    gsap.to(o, {
+    fx.push(gsap.to(o, {
       v: end, duration: 1.2, delay: i * 0.12, ease: "power2.out",
       onUpdate: () => { el.textContent = Math.round(o.v); },
-    });
+    }));
   });
 }
 
-function applyState(act, n, animate = true) {
-  if (Number(act.dataset.state) === n && act.dataset.state !== "") return;
-  const prev = Number(act.dataset.state) || 0;
-  act.dataset.state = n;
-  act.querySelectorAll(".step").forEach((s) =>
-    s.classList.toggle("is-active", Number(s.dataset.step) === n));
+function setStep(act, n) {
+  act.querySelectorAll(".step").forEach((s) => s.classList.toggle("is-active", Number(s.dataset.step) === n));
+}
 
-  if (act.dataset.act === "inbox") groupInbox(act, n >= 3, animate);
-  if (act.dataset.act === "day" && n >= 1 && (prev === 0 || !animate)) countUp(act);
-  if (act.dataset.act === "ask" && n >= 2 && prev < 2 && animate && !reduced.matches) {
-    const lines = activeOf(act)?.querySelectorAll(".draft-text p");
-    if (lines) gsap.fromTo(lines, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.18, delay: 0.5, ease: "power2.out" });
+function applyState(act, n) {
+  const prev = Number(act.dataset.state) || 0;
+  const motion = !reduced.matches;
+  act.dataset.state = n;
+  setStep(act, Math.max(n, 1));
+  const ui = activeOf(act);
+  if (!ui) return;
+  if (act.dataset.act === "inbox") {
+    if (n === 1 && prev === 0 && motion) {
+      fx.push(gsap.fromTo(ui.querySelectorAll(".mail"), { opacity: 0, y: -14 },
+        { opacity: 1, y: 0, duration: 0.6, stagger: 0.07, ease: "power3.out", clearProps: "opacity,transform" }));
+    }
+    groupInbox(act, n >= 3, motion);
+  }
+  if (act.dataset.act === "day" && n >= 1 && prev === 0) countUp(act, motion);
+  if (act.dataset.act === "ask" && n >= 2 && prev < 2 && motion) {
+    fx.push(gsap.fromTo(ui.querySelectorAll(".draft-text p"), { opacity: 0, y: 6 },
+      { opacity: 1, y: 0, duration: 0.5, stagger: 0.18, delay: 0.5, ease: "power2.out" }));
   }
 }
 
-const mm = gsap.matchMedia();
-mm.add({ wide: "(min-width: 921px)", small: "(max-width: 920px)" }, (ctx) => {
-  const line = ctx.conditions.wide ? "55%" : "75%";
-  document.querySelectorAll(".act").forEach((act) => {
-    act.querySelectorAll(".step").forEach((step) => {
-      const n = Number(step.dataset.step);
-      ScrollTrigger.create({
-        trigger: step,
-        start: `top ${line}`,
-        end: `bottom ${line}`,
-        onToggle: (self) => { if (self.isActive) applyState(act, n); },
-        onLeave: () => { if ((Number(act.dataset.state) || 0) < n) applyState(act, n); },
-        onLeaveBack: () => { if (n === 1 && act.dataset.act !== "inbox") applyState(act, 0); },
-      });
-    });
+// Back to the start of a station without playing its transitions backwards.
+function resetAct(act) {
+  fx.splice(0).forEach((t) => t.progress(1).kill());
+  if (flip) { flip.progress(1).kill(); flip = null; }
+  act.classList.add("is-resetting");
+  act.dataset.state = 0;
+  const ui = activeOf(act);
+  ui?.classList.remove("is-grouped");
+  if (ui && act.dataset.act === "inbox" && !reduced.matches) gsap.set(ui.querySelectorAll(".mail"), { opacity: 0 });
+  void document.body.offsetHeight;
+  act.classList.remove("is-resetting");
+}
+
+function swapStage(from, to) {
+  const out = acts[from].querySelector(".act-stage");
+  const inn = acts[to].querySelector(".act-stage");
+  acts.forEach((a, j) => { a.classList.toggle("is-current", j === to); if (j !== to) setStep(a, 0); });
+  if (reduced.matches) {
+    gsap.set(out, { autoAlpha: 0, overwrite: true });
+    gsap.set(inn, { autoAlpha: 1, overwrite: true });
+    return;
+  }
+  if (from !== to) gsap.to(out, { autoAlpha: 0, y: -10, filter: "blur(6px)", duration: 0.3, ease: "power2.in", overwrite: true });
+  gsap.fromTo(inn, { autoAlpha: 0, y: 16, filter: "blur(6px)" }, {
+    autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.7, ease: "expo.out",
+    delay: from !== to ? 0.2 : 0.05, overwrite: true, clearProps: "transform,filter",
   });
+}
+
+// ── Playback: one short timeline per station ────────────────────────
+const readTime = (step) => gsap.utils.clamp(3.2, 7.5, 1.4 + step.innerText.length * 0.05);
+const extra = { inbox: [0, 0.8, 0, 1], doc: [0, 1, 0], ask: [0, 0, 1.5, 0], day: [0, 2.5] };
+
+function goTo(i) {
+  tl?.kill();
+  const from = current;
+  current = i;
+  started = true;
+  finished = false;
+  stations.forEach((b, j) => (j === i ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current")));
+  fills.forEach((f, j) => gsap.set(f, { scaleX: j < i ? 1 : 0 }));
+
+  const act = acts[i];
+  swapStage(from, i);
+  resetAct(act);
+  setStep(act, 1);
+
+  tl = gsap.timeline({ paused: true, onComplete: () => (i < acts.length - 1 ? goTo(i + 1) : finish()) });
+  let t = 0.35;
+  act.querySelectorAll(".step").forEach((step, k) => {
+    tl.call(applyState, [act, k + 1], t);
+    t += readTime(step) + (extra[act.dataset.act][k + 1] || 0);
+  });
+  tl.fromTo(fills[i], { scaleX: 0 }, { scaleX: 1, duration: t, ease: "none" }, 0);
+  sync();
+}
+
+function finish() {
+  finished = true;
+  sync();
+}
+
+function sync() {
+  const playing = started && !finished && !userPaused && inView;
+  tl?.paused(!playing);
+  const mode = finished ? "replay" : (!started || userPaused) ? "play" : "pause";
+  playBtn.dataset.mode = mode;
+  playBtn.setAttribute("aria-label", { play: "Abspielen", pause: "Pause", replay: "Nochmal abspielen" }[mode]);
+}
+
+playBtn.addEventListener("click", () => {
+  if (!started || finished) { userPaused = false; goTo(finished ? 0 : current); return; }
+  userPaused = !userPaused;
+  sync();
+});
+stations.forEach((b, i) => b.addEventListener("click", () => { userPaused = false; goTo(i); }));
+
+resetAct(acts[0]);
+ScrollTrigger.create({
+  trigger: ".player",
+  start: "top 75%",
+  end: "bottom 15%",
+  onToggle: (self) => {
+    inView = self.isActive;
+    if (inView && !started && !reduced.matches) goTo(0);
+    else sync();
+  },
 });
 
-// The mails drop into the inbox the first time it comes into view.
 if (!reduced.matches) {
-  const inboxAct = document.querySelector(".act-inbox");
-  ScrollTrigger.create({
-    trigger: inboxAct,
-    start: "top 80%",
-    once: true,
-    onEnter: () => {
-      const ui = activeOf(inboxAct);
-      gsap.from(ui.querySelectorAll(".mail"), {
-        opacity: 0, y: -14, duration: 0.6, stagger: 0.07, ease: "power3.out", clearProps: "opacity,transform",
-      });
-    },
-  });
   gsap.from(".refs > ul > li", { opacity: 0, x: 16, duration: 0.7, stagger: 0.09, ease: "power3.out", delay: 0.2, clearProps: "opacity,transform" });
   ScrollTrigger.batch(".offer-steps li", {
     start: "top 85%",
