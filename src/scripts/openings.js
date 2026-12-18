@@ -102,9 +102,11 @@ if (desk && data) {
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     const t = e.target;
     if (t.closest && t.closest("input, select, textarea, [contenteditable]")) return;
-    if (e.key === "ArrowLeft") act(() => session.back(), true);
-    else if (e.key === "ArrowRight") act(() => session.forward(), true);
-    else if (e.key === "Home") act(() => session.reset(), false);
+    const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (key === "ArrowLeft" || key === "a") act(() => session.back(), true);
+    else if (key === "ArrowRight" || key === "d") act(() => session.forward(), true);
+    else if (key === "Home" || key === "r") act(() => session.reset(), false);
+    else if (key === "f") act(() => session.flip(), false);
     else return;
     e.preventDefault();
   });
