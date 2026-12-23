@@ -1158,8 +1158,8 @@
     "image": "https://image.tmdb.org/t/p/w342/ezUtb9m5DeLwL2gxi4gktzNCvQv.jpg",
     "distributor": "Oscilloscope",
     "runtimeMinutes": 89,
-    "rating": null,
-    "status": "watchlist"
+    "rating": 8,
+    "status": "watched"
   },
   {
     "id": "triangle",
