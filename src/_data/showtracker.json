@@ -1170,8 +1170,8 @@
     "image": "https://image.tmdb.org/t/p/w342/cRlMrbc4Iof7vN0ZqHwJnMBYBLi.jpg",
     "distributor": "Icon",
     "runtimeMinutes": 99,
-    "rating": null,
-    "status": "watchlist"
+    "rating": 8,
+    "status": "watched"
   },
   {
     "id": "the-others",
