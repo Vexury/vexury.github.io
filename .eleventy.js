@@ -121,6 +121,8 @@ module.exports = function(eleventyConfig) {
       (b.releaseYear - a.releaseYear) || (b.releaseMonth - a.releaseMonth));
   });
 
+  eleventyConfig.addFilter("toFixed", (value, digits) => Number(value).toFixed(digits));
+
   eleventyConfig.addFilter("jsonScript", function(value) {
     return JSON.stringify(value).replace(/</g, "\\u003c");
   });

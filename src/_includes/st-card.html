@@ -5,6 +5,12 @@
   </div>
   <h3>{{ e.title }}</h3>
   <p class="st-meta">{% render "st-meta.html", e: e %}</p>
+  {%- if e.status == "watchlist" and e.imdb %}
+  <p class="st-scores">
+    <span title="IMDb rating">IMDb <b>{{ e.imdb | toFixed: 1 }}</b></span>
+    {%- if e.rottenTomatoes %}<span title="Rotten Tomatoes, critics">RT <b>{{ e.rottenTomatoes }}%</b></span>{% endif -%}
+  </p>
+  {%- endif %}
   {%- if e.distributor or e.production %}
   <p class="st-by">{% render "st-by.html", e: e %}</p>
   {%- endif %}

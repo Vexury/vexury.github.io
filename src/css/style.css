@@ -3139,6 +3139,19 @@ html[data-paper] .cvp-tagline { font-size: 0.85rem; font-weight: 400; color: var
   text-overflow: ellipsis;
 }
 
+.st-scores {
+  margin: 0.2rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.6rem;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-2xs);
+  color: var(--dim);
+}
+
+.st-scores b { font-weight: 500; color: var(--core); }
+
 .st-by {
   margin: 0.2rem 0 0;
   display: flex;

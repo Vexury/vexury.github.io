@@ -889,6 +889,8 @@
     "image": "https://image.tmdb.org/t/p/w342/psyKejP91PdgSNMPqYjy6p4gpwQ.jpg",
     "distributor": "Sony",
     "runtimeMinutes": 94,
+    "imdb": 7.4,
+    "rottenTomatoes": 95,
     "rating": null,
     "status": "watchlist"
   },
@@ -978,6 +980,8 @@
     "seasons": 1,
     "episodes": 8,
     "avgEpisodeMinutes": 57,
+    "imdb": 7.1,
+    "rottenTomatoes": 94,
     "rating": null,
     "status": "watchlist"
   },
@@ -1020,6 +1024,8 @@
     "seasons": 1,
     "episodes": 10,
     "avgEpisodeMinutes": 39,
+    "imdb": 8,
+    "rottenTomatoes": 98,
     "rating": null,
     "status": "watchlist"
   },
@@ -1046,6 +1052,8 @@
     "seasons": 2,
     "episodes": 16,
     "avgEpisodeMinutes": 53,
+    "imdb": 8,
+    "rottenTomatoes": 97,
     "rating": null,
     "status": "watchlist"
   },
@@ -1060,6 +1068,8 @@
     "seasons": 1,
     "episodes": 8,
     "avgEpisodeMinutes": 49,
+    "imdb": 7.6,
+    "rottenTomatoes": 82,
     "rating": null,
     "status": "watchlist"
   },
@@ -1074,6 +1084,8 @@
     "seasons": 1,
     "episodes": 8,
     "avgEpisodeMinutes": 46,
+    "imdb": 7,
+    "rottenTomatoes": 100,
     "rating": null,
     "status": "watchlist"
   },
@@ -1088,6 +1100,8 @@
     "seasons": 3,
     "episodes": 30,
     "avgEpisodeMinutes": 53,
+    "imdb": 8.1,
+    "rottenTomatoes": 92,
     "rating": null,
     "status": "watchlist"
   },
@@ -1102,6 +1116,8 @@
     "seasons": 4,
     "episodes": 39,
     "avgEpisodeMinutes": 58,
+    "imdb": 7.6,
+    "rottenTomatoes": 91,
     "rating": null,
     "status": "watchlist"
   },
@@ -1116,6 +1132,8 @@
     "seasons": 2,
     "episodes": 20,
     "avgEpisodeMinutes": 45,
+    "imdb": 7.8,
+    "rottenTomatoes": 87,
     "rating": null,
     "status": "watchlist"
   },
@@ -1131,6 +1149,8 @@
       "Intrepid Pictures"
     ],
     "runtimeMinutes": 152,
+    "imdb": 7.3,
+    "rottenTomatoes": 79,
     "rating": null,
     "status": "watchlist"
   },
@@ -1146,6 +1166,8 @@
       "Intrepid Pictures"
     ],
     "runtimeMinutes": 104,
+    "imdb": 6.5,
+    "rottenTomatoes": 91,
     "rating": null,
     "status": "watchlist"
   },
@@ -1182,6 +1204,8 @@
     "image": "https://image.tmdb.org/t/p/w342/p8g1vlTvpM6nr2hMMiZ1fUlKF0D.jpg",
     "distributor": "Dimension Films",
     "runtimeMinutes": 101,
+    "imdb": 7.6,
+    "rottenTomatoes": 85,
     "rating": null,
     "status": "watchlist"
   },
@@ -1194,6 +1218,140 @@
     "image": "https://image.tmdb.org/t/p/w342/uhviyknTT5cEQXbn6vWIqfM4vGm.jpg",
     "distributor": "Warner Bros.",
     "runtimeMinutes": 153,
+    "imdb": 8.2,
+    "rottenTomatoes": 81,
+    "rating": null,
+    "status": "watchlist"
+  },
+  {
+    "id": "timecrimes",
+    "title": "Timecrimes",
+    "type": "movie",
+    "releaseMonth": 6,
+    "releaseYear": 2008,
+    "image": "https://image.tmdb.org/t/p/w342/svQmmEyXbMMPKGvj2PYxi72tXwY.jpg",
+    "distributor": "Karbo Vantas",
+    "runtimeMinutes": 92,
+    "imdb": 7.1,
+    "rottenTomatoes": 90,
+    "rating": null,
+    "status": "watchlist"
+  },
+  {
+    "id": "the-invitation",
+    "title": "The Invitation",
+    "type": "movie",
+    "releaseMonth": 4,
+    "releaseYear": 2016,
+    "distributor": "Drafthouse Films",
+    "runtimeMinutes": 100,
+    "imdb": 6.6,
+    "rottenTomatoes": 90,
+    "rating": null,
+    "status": "watchlist"
+  },
+  {
+    "id": "predestination",
+    "title": "Predestination",
+    "type": "movie",
+    "releaseMonth": 8,
+    "releaseYear": 2014,
+    "image": "https://image.tmdb.org/t/p/w342/kvzYw2CBCPnrLWGSwsYyoS0lFcH.jpg",
+    "distributor": "Pinnacle Films",
+    "runtimeMinutes": 97,
+    "imdb": 7.4,
+    "rottenTomatoes": 84,
+    "rating": null,
+    "status": "watchlist"
+  },
+  {
+    "id": "the-endless",
+    "title": "The Endless",
+    "type": "movie",
+    "releaseMonth": 4,
+    "releaseYear": 2018,
+    "distributor": "Well Go USA",
+    "runtimeMinutes": 111,
+    "imdb": 6.5,
+    "rottenTomatoes": 92,
+    "rating": null,
+    "status": "watchlist"
+  },
+  {
+    "id": "lake-mungo",
+    "title": "Lake Mungo",
+    "type": "movie",
+    "releaseMonth": 6,
+    "releaseYear": 2008,
+    "distributor": "Arclight Films",
+    "runtimeMinutes": 88,
+    "imdb": 6.2,
+    "rottenTomatoes": 96,
+    "rating": null,
+    "status": "watchlist"
+  },
+  {
+    "id": "identity",
+    "title": "Identity",
+    "type": "movie",
+    "releaseMonth": 4,
+    "releaseYear": 2003,
+    "distributor": "Sony",
+    "runtimeMinutes": 90,
+    "imdb": 7.3,
+    "rottenTomatoes": 63,
+    "rating": null,
+    "status": "watchlist"
+  },
+  {
+    "id": "memento",
+    "title": "Memento",
+    "type": "movie",
+    "releaseMonth": 3,
+    "releaseYear": 2001,
+    "distributor": "Newmarket",
+    "runtimeMinutes": 113,
+    "imdb": 8.4,
+    "rottenTomatoes": 93,
+    "rating": null,
+    "status": "watchlist"
+  },
+  {
+    "id": "the-prestige",
+    "title": "The Prestige",
+    "type": "movie",
+    "releaseMonth": 10,
+    "releaseYear": 2006,
+    "distributor": "Buena Vista",
+    "runtimeMinutes": 130,
+    "imdb": 8.5,
+    "rottenTomatoes": 77,
+    "rating": null,
+    "status": "watchlist"
+  },
+  {
+    "id": "arrival",
+    "title": "Arrival",
+    "type": "movie",
+    "releaseMonth": 11,
+    "releaseYear": 2016,
+    "distributor": "Paramount",
+    "runtimeMinutes": 116,
+    "imdb": 7.9,
+    "rottenTomatoes": 94,
+    "rating": null,
+    "status": "watchlist"
+  },
+  {
+    "id": "the-cabin-in-the-woods",
+    "title": "The Cabin in the Woods",
+    "type": "movie",
+    "releaseMonth": 4,
+    "releaseYear": 2012,
+    "distributor": "Lionsgate",
+    "runtimeMinutes": 95,
+    "imdb": 7,
+    "rottenTomatoes": 92,
     "rating": null,
     "status": "watchlist"
   }
