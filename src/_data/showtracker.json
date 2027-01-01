@@ -1262,8 +1262,8 @@
     "runtimeMinutes": 97,
     "imdb": 7.4,
     "rottenTomatoes": 84,
-    "rating": null,
-    "status": "watchlist"
+    "rating": 7,
+    "status": "watched"
   },
   {
     "id": "the-endless",
